@@ -1,0 +1,72 @@
+%PDF-1.4
+1 0 obj
+<</Type/Catalog/Pages 2 0 R>>
+endobj
+2 0 obj
+<</Type/Pages/Count 1/Kids[3 0 R]>>
+endobj
+3 0 obj
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F1 5 0 R>>>>/Contents 4 0 R>>
+endobj
+4 0 obj
+<</Length 1781>>
+stream
+BT
+/F1 10 Tf
+13 TL
+56 740 Td
+(VIKRAM KUMAR) Tj
+T* (Hyderabad, Telangana  -  vikram@example.dev  -  +91-99887-66554) Tj
+T* (github.com/vikramk  -  vikram.dev) Tj
+T* () Tj
+T* (SUMMARY) Tj
+T* (Backend engineer \(3 years\) specialising in Python web services on GCP.) Tj
+T* (Maintainer of a popular open-source FastAPI extension \(4.8k GitHub stars\).) Tj
+T* (Track record of shipping low-latency, well-tested systems and mentoring) Tj
+T* (junior engineers.) Tj
+T* () Tj
+T* (EXPERIENCE) Tj
+T* (Backend Engineer, Postman  -  Bengaluru / Remote  -  Aug 2022 to Present) Tj
+T* (- Designed and shipped the FastAPI collection-runner API on GCP Cloud Run,) Tj
+T* (  Cloud SQL Postgres, and Pub/Sub. Serves 2M+ runs/day.) Tj
+T* (- Cut cold-start latency 65% via asyncio connection pooling and tuned) Tj
+T* (  Cloud Run min-instances per region.) Tj
+T* (- Migrated a legacy Django monolith module to FastAPI with zero downtime;) Tj
+T* (  led the design doc and on-call rotation.) Tj
+T* (- Mentored 4 interns; 2 received full-time return offers.) Tj
+T* () Tj
+T* (OPEN SOURCE) Tj
+T* (- Maintainer of fastapi-pagination-pro \(4.8k GitHub stars\). Used by ~600) Tj
+T* (  production projects; ships a release every ~6 weeks.) Tj
+T* (- Active contributor to FastAPI core \(12 merged PRs\) and SQLAlchemy.) Tj
+T* () Tj
+T* (EDUCATION) Tj
+T* (B.Tech, Computer Science and Engineering  -  IIIT Hyderabad) Tj
+T* (2018 to 2022, CGPA 9.1/10. Department rank 4. Dean's list every semester.) Tj
+T* () Tj
+T* (SKILLS) Tj
+T* (Python, FastAPI, Django, asyncio, PostgreSQL, Redis, GCP \(Cloud Run,) Tj
+T* (Cloud SQL, Pub/Sub, BigQuery, GKE\), Docker, Terraform, pytest, mypy,) Tj
+T* (OpenTelemetry, Linux.) Tj
+T* () Tj
+T* (COMPENSATION) Tj
+T* (Current CTC: 38 LPA  -  Notice period: 60 days \(negotiable\)) Tj
+ET
+endstream
+endobj
+5 0 obj
+<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000054 00000 n 
+0000000105 00000 n 
+0000000217 00000 n 
+0000002047 00000 n 
+trailer
+<</Size 6/Root 1 0 R>>
+startxref
+2110
+%%EOF

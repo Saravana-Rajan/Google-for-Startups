@@ -1,0 +1,44 @@
+{% extends "_base.html" %}
+{% block subject %}Welcome to {{ company_name }} - Day 1 instructions{% endblock %}
+{% block body %}
+<h2 style="margin:0 0 12px 0; color:#0b3a82; font-size:22px;">Welcome to the team, {{ candidate_name }}!</h2>
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  We are delighted to have you joining <strong>{{ company_name }}</strong> as <strong>{{ job_title }}</strong>. Here is everything you need for a smooth Day 1.
+</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f9fafb; border-radius:8px; padding:16px; margin:0 0 20px 0;">
+  <tr>
+    <td style="padding:6px 0; color:#374151; width:160px;"><strong>Reporting time</strong></td>
+    <td style="padding:6px 0;">{{ extra_context.get("reporting_time", "9:30 AM IST") }}</td>
+  </tr>
+  <tr>
+    <td style="padding:6px 0; color:#374151;"><strong>Office</strong></td>
+    <td style="padding:6px 0;">{{ extra_context.get("office_address", "Bengaluru HQ, Outer Ring Road, Bengaluru 560103") }}</td>
+  </tr>
+  <tr>
+    <td style="padding:6px 0; color:#374151;"><strong>HR buddy</strong></td>
+    <td style="padding:6px 0;">{{ extra_context.get("hr_buddy", "Will reach out at 9:00 AM IST on Day 1") }}</td>
+  </tr>
+</table>
+<p style="margin:0 0 12px 0; line-height:1.6;"><strong>Please carry:</strong></p>
+<ul style="margin:0 0 16px 18px; padding:0; line-height:1.7;">
+  <li>Original PAN, Aadhaar, and passport (if available)</li>
+  <li>Photocopies of all education certificates</li>
+  <li>Relieving and experience letters from previous employers</li>
+  <li>3 passport-size photographs</li>
+  <li>Cancelled cheque or bank statement for salary account setup</li>
+</ul>
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  Day 1 will cover orientation, IT setup (laptop and SSO), benefits enrollment, and lunch with your team.
+</p>
+{% if next_round_url %}
+<p style="margin:0 0 24px 0;">
+  <a href="{{ next_round_url }}" style="display:inline-block; padding:12px 22px; background:#0b3a82; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:600;">
+    Open Onboarding Portal
+  </a>
+</p>
+{% endif %}
+<p style="margin:24px 0 0 0; line-height:1.6;">
+  See you on Day 1,<br />
+  People Operations, {{ company_name }}
+</p>
+{% endblock %}

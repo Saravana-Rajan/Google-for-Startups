@@ -1,0 +1,55 @@
+{% extends "_base.html" %}
+{% block subject %}Your offer letter from {{ company_name }}{% endblock %}
+{% block body %}
+<h2 style="margin:0 0 12px 0; color:#0b3a82; font-size:22px;">Congratulations, {{ candidate_name }}!</h2>
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  We are thrilled to formally extend an offer for the <strong>{{ job_title }}</strong> role at <strong>{{ company_name }}</strong>.
+</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f9fafb; border-radius:8px; padding:16px; margin:0 0 20px 0;">
+  <tr>
+    <td style="padding:6px 0; color:#374151; width:160px;"><strong>Role</strong></td>
+    <td style="padding:6px 0;">{{ job_title }}</td>
+  </tr>
+  {% if extra_context.get("offer_lpa") %}
+  <tr>
+    <td style="padding:6px 0; color:#374151;"><strong>Total CTC</strong></td>
+    <td style="padding:6px 0;">Rs. {{ extra_context["offer_lpa"] }} LPA (full break-up in the letter)</td>
+  </tr>
+  {% endif %}
+  {% if extra_context.get("joining_bonus_inr") %}
+  <tr>
+    <td style="padding:6px 0; color:#374151;"><strong>Joining bonus</strong></td>
+    <td style="padding:6px 0;">Rs. {{ extra_context["joining_bonus_inr"] }} (one-time, taxable)</td>
+  </tr>
+  {% endif %}
+  {% if extra_context.get("location") %}
+  <tr>
+    <td style="padding:6px 0; color:#374151;"><strong>Base location</strong></td>
+    <td style="padding:6px 0;">{{ extra_context["location"] }}</td>
+  </tr>
+  {% endif %}
+  {% if extra_context.get("joining_date") %}
+  <tr>
+    <td style="padding:6px 0; color:#374151;"><strong>Tentative joining</strong></td>
+    <td style="padding:6px 0;">{{ extra_context["joining_date"] }}</td>
+  </tr>
+  {% endif %}
+</table>
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  Your formal offer letter is attached as a DocuSign envelope. It includes the full LPA breakdown (fixed pay, variable, ESOPs, retiral contributions), benefits, leave policy, and standard terms.
+</p>
+{% if next_round_url %}
+<p style="margin:0 0 24px 0;">
+  <a href="{{ next_round_url }}" style="display:inline-block; padding:12px 22px; background:#0b3a82; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:600;">
+    Review and e-Sign Offer
+  </a>
+</p>
+{% endif %}
+<p style="margin:0 0 12px 0; line-height:1.6;">
+  Please complete the e-signature within <strong>5 business days</strong>. Reach out to your HR partner with any questions before then.
+</p>
+<p style="margin:24px 0 0 0; line-height:1.6;">
+  Looking forward to having you with us,<br />
+  Talent Acquisition, {{ company_name }}
+</p>
+{% endblock %}

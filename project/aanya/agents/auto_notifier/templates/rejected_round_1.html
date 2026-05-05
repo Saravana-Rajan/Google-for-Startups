@@ -1,0 +1,27 @@
+{% extends "_base.html" %}
+{% block subject %}Update on your application to {{ company_name }}{% endblock %}
+{% block body %}
+<h2 style="margin:0 0 12px 0; color:#0b3a82; font-size:20px;">Dear {{ candidate_name }},</h2>
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  Thank you for taking the time to apply for the <strong>{{ job_title }}</strong> role at <strong>{{ company_name }}</strong> and for completing our MCQ screening round.
+</p>
+{% if round_score is not none %}
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  Your MCQ score was <strong>{{ "%.1f"|format(round_score) }} / 100</strong>. After careful review against this year's bar, we are unable to take your candidature forward at this time.
+</p>
+{% else %}
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  After careful review against this year's bar, we are unable to take your candidature forward at this time.
+</p>
+{% endif %}
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  This is in no way a reflection of your overall ability. Hiring decisions are tight calls, and we encourage you to keep building. You are welcome to <strong>re-apply after six months</strong>; our system will surface your profile fresh at that point.
+</p>
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  We wish you the very best for your job search and your career.
+</p>
+<p style="margin:24px 0 0 0; line-height:1.6;">
+  Warm regards,<br />
+  Talent Acquisition, {{ company_name }}
+</p>
+{% endblock %}

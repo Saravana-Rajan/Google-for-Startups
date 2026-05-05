@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Priya Sharma",
+    "email": "priya.sharma@example.com",
+    "profile_url": "https://github.com/priyasharma-py",
+    "headline": "Python developer. Open source contributor to FastAPI.",
+    "location": "Bangalore, India",
+    "skills": ["Python", "FastAPI", "PostgreSQL", "AsyncIO"],
+    "public_repos": 47,
+    "followers": 312,
+    "top_repo": "fastapi-rate-limit"
+  },
+  {
+    "name": "Vikram Kumar",
+    "email": "vikram.kumar@example.com",
+    "profile_url": "https://github.com/vikram-kumar-dev",
+    "headline": "Backend engineer working with Python and Go.",
+    "location": "Bangalore",
+    "skills": ["Python", "Go", "gRPC", "Kubernetes"],
+    "public_repos": 28,
+    "followers": 144,
+    "top_repo": "py-grpc-helpers"
+  },
+  {
+    "name": "Tarun Bose",
+    "email": "tarun.bose@example.com",
+    "profile_url": "https://github.com/tarunbose",
+    "headline": "Open source Python and ML enthusiast.",
+    "location": "Bengaluru, India",
+    "skills": ["Python", "PyTorch", "Hugging Face", "Transformers"],
+    "public_repos": 65,
+    "followers": 510,
+    "top_repo": "tiny-transformer"
+  },
+  {
+    "name": "Aishwarya Hegde",
+    "email": "aishwarya.hegde@example.com",
+    "profile_url": "https://github.com/aishwarya-hegde",
+    "headline": "Backend dev | Python | Cloud",
+    "location": "Bangalore, IN",
+    "skills": ["Python", "Django", "GCP", "Docker"],
+    "public_repos": 22,
+    "followers": 88,
+    "top_repo": "django-gcp-deploy"
+  },
+  {
+    "name": "Mohit Khurana",
+    "email": "mohit.khurana@example.com",
+    "profile_url": "https://github.com/mohitkhurana",
+    "headline": "Polyglot developer. Python and Rust.",
+    "location": "Bengaluru, Karnataka, India",
+    "skills": ["Python", "Rust", "WASM", "FastAPI"],
+    "public_repos": 41,
+    "followers": 220,
+    "top_repo": "py-rust-bridge"
+  }
+]

@@ -1,0 +1,37 @@
+{% extends "_base.html" %}
+{% block subject %}Tech Interview 1 cleared - Tech Interview 2 next at {{ company_name }}{% endblock %}
+{% block body %}
+<h2 style="margin:0 0 12px 0; color:#0b3a82; font-size:22px;">Excellent show, {{ candidate_name }}!</h2>
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  Your Technical Interview 1 for the <strong>{{ job_title }}</strong> role at <strong>{{ company_name }}</strong> went very well.
+</p>
+{% if round_score is not none %}
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  Interview score: <strong>{{ "%.1f"|format(round_score) }} / 100</strong>. The panel was particularly impressed by the depth of your responses.
+</p>
+{% endif %}
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  <strong>Next round:</strong> Technical Interview 2 (virtual, ~75 minutes). Expect a deeper system design discussion and an architecture trade-off conversation with a senior engineer.
+</p>
+{% if next_round_datetime %}
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  Scheduled for <strong>{{ next_round_datetime.strftime("%A, %d %B %Y at %I:%M %p IST") }}</strong>.
+</p>
+{% endif %}
+{% if interviewer_name %}
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  Your interviewer: <strong>{{ interviewer_name }}</strong>.
+</p>
+{% endif %}
+{% if next_round_url %}
+<p style="margin:0 0 24px 0;">
+  <a href="{{ next_round_url }}" style="display:inline-block; padding:12px 22px; background:#0b3a82; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:600;">
+    Join Interview
+  </a>
+</p>
+{% endif %}
+<p style="margin:24px 0 0 0; line-height:1.6;">
+  Wishing you the very best,<br />
+  Talent Acquisition, {{ company_name }}
+</p>
+{% endblock %}

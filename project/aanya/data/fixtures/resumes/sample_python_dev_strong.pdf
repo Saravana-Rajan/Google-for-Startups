@@ -1,0 +1,67 @@
+%PDF-1.4
+1 0 obj
+<</Type/Catalog/Pages 2 0 R>>
+endobj
+2 0 obj
+<</Type/Pages/Count 1/Kids[3 0 R]>>
+endobj
+3 0 obj
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F1 5 0 R>>>>/Contents 4 0 R>>
+endobj
+4 0 obj
+<</Length 1549>>
+stream
+BT
+/F1 10 Tf
+13 TL
+56 740 Td
+(PRIYA SHARMA) Tj
+T* (Bengaluru, Karnataka  -  priya.sharma@example.com  -  +91-98765-43210) Tj
+T* (github.com/priyasharma) Tj
+T* () Tj
+T* (SUMMARY) Tj
+T* (Backend engineer with 4 years of experience building Python microservices) Tj
+T* (on AWS. Strong in FastAPI, PostgreSQL, and asynchronous systems. Owns) Tj
+T* (services end-to-end from design through on-call.) Tj
+T* () Tj
+T* (EXPERIENCE) Tj
+T* (Senior Backend Engineer, Razorpay  -  Bengaluru  -  Jul 2023 to Present) Tj
+T* (- Lead developer on FastAPI merchant-onboarding service handling 8M req/day.) Tj
+T* (- Cut p95 latency from 420ms to 140ms via asyncio and connection pooling.) Tj
+T* (- Migrated PostgreSQL schemas with zero downtime using logical replication.) Tj
+T* (- Designed partitioning strategy for a 1.2 billion row table.) Tj
+T* (- Owns CI/CD on GitHub Actions and AWS ECS Fargate deployments.) Tj
+T* () Tj
+T* (Software Engineer, Freshworks  -  Chennai  -  Jun 2021 to Jun 2023) Tj
+T* (- Built async data ingestion pipelines \(asyncio, aiohttp\) feeding ClickHouse.) Tj
+T* (- Wrote and maintained 600+ tests; raised coverage from 41% to 88%.) Tj
+T* () Tj
+T* (EDUCATION) Tj
+T* (B.Tech, Computer Science and Engineering  -  IIT Bombay  -  2017 to 2021) Tj
+T* (CGPA 8.5/10) Tj
+T* () Tj
+T* (SKILLS) Tj
+T* (Python, FastAPI, Django, PostgreSQL, Redis, AWS \(ECS, RDS, S3, Lambda\),) Tj
+T* (Docker, Kubernetes, GitHub Actions, pytest, asyncio, SQLAlchemy, Linux.) Tj
+T* () Tj
+T* (COMPENSATION) Tj
+T* (Current CTC: 32 LPA  -  Notice period: 60 days) Tj
+ET
+endstream
+endobj
+5 0 obj
+<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000054 00000 n 
+0000000105 00000 n 
+0000000217 00000 n 
+0000001815 00000 n 
+trailer
+<</Size 6/Root 1 0 R>>
+startxref
+1878
+%%EOF

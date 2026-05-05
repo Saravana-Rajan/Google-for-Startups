@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block subject %}{{ company_name }}{% endblock %}</title>
+</head>
+<body style="margin:0; padding:0; background:#f4f6f8; font-family: 'Helvetica Neue', Arial, sans-serif; color:#1f2937;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f8; padding:24px 0;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background:#ffffff; border-radius:12px; overflow:hidden; box-shadow:0 1px 4px rgba(15,23,42,0.06);">
+          <tr>
+            <td style="background:#0b3a82; padding:20px 28px;">
+              <h1 style="margin:0; color:#ffffff; font-size:20px; letter-spacing:0.3px;">
+                {{ company_name }}
+              </h1>
+              <p style="margin:4px 0 0 0; color:#cfe0ff; font-size:13px;">
+                Hiring updates from Aanya, your AI hiring partner
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:28px;">
+              {% block body %}{% endblock %}
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:18px 28px; background:#f9fafb; color:#6b7280; font-size:12px; border-top:1px solid #e5e7eb;">
+              You are receiving this email because you applied to a role at {{ company_name }}.
+              <br />
+              {{ company_name }} | Bengaluru, Karnataka, India | All amounts in INR (Rs.) unless otherwise noted.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

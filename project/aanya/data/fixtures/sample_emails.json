@@ -1,0 +1,54 @@
+[
+  {
+    "from_name": "Nikhil Verma",
+    "from_email": "nikhil.verma@example.com",
+    "subject": "Application for Python Developer role - Nikhil Verma",
+    "body": "Dear Hiring Team,\n\nPlease find my resume attached for the Python Developer opening in Bengaluru. I have 5 years of experience working with Django and FastAPI.\n\nRegards,\nNikhil",
+    "received_at": "2026-05-04T10:15:00+05:30",
+    "phone": "+91-9900221144",
+    "resume_url": "gs://hiring-platform-475109/inbox/nikhil_verma_resume.pdf",
+    "headline": "Python Developer with 5 years of experience",
+    "location": "Bengaluru, India",
+    "skills": ["Python", "Django", "FastAPI", "PostgreSQL"],
+    "experience_years": 5.0
+  },
+  {
+    "from_name": "Ritu Agarwal",
+    "from_email": "ritu.agarwal@example.com",
+    "subject": "Application for Senior Python Engineer",
+    "body": "Hi,\n\nApplying for the Senior Python role. I have 8 years of backend experience including async, microservices, and AWS.\n\nThanks,\nRitu",
+    "received_at": "2026-05-04T11:42:00+05:30",
+    "phone": "+91-9886553321",
+    "resume_url": "gs://hiring-platform-475109/inbox/ritu_agarwal_resume.pdf",
+    "headline": "Senior Python Engineer | 8 years",
+    "location": "Bengaluru, India",
+    "skills": ["Python", "FastAPI", "AWS", "Kubernetes", "PostgreSQL"],
+    "experience_years": 8.0
+  },
+  {
+    "from_name": "Harsh Vardhan",
+    "from_email": "harsh.vardhan@example.com",
+    "subject": "Application for Python developer Bangalore",
+    "body": "Hello,\n\nI'm a Python developer with 2 years of experience. Resume attached.\n\nBest,\nHarsh",
+    "received_at": "2026-05-04T15:20:00+05:30",
+    "phone": "+91-9845221100",
+    "resume_url": "gs://hiring-platform-475109/inbox/harsh_vardhan_resume.pdf",
+    "headline": "Junior Python Developer",
+    "location": "Bengaluru, India",
+    "skills": ["Python", "Flask", "MySQL"],
+    "experience_years": 2.0
+  },
+  {
+    "from_name": "Lakshmi Pillai",
+    "from_email": "lakshmi.pillai@example.com",
+    "subject": "Application for Python Developer role",
+    "body": "Dear Sir/Madam,\n\nPlease consider my application for the Python Developer role. I have 6 years of experience with Django and ML pipelines.\n\nRegards,\nLakshmi",
+    "received_at": "2026-05-04T16:05:00+05:30",
+    "phone": "+91-9886112233",
+    "resume_url": "gs://hiring-platform-475109/inbox/lakshmi_pillai_resume.pdf",
+    "headline": "Python Developer | ML pipelines",
+    "location": "Bengaluru, India",
+    "skills": ["Python", "Django", "Airflow", "Pandas"],
+    "experience_years": 6.0
+  }
+]

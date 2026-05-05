@@ -1,0 +1,24 @@
+{% extends "_base.html" %}
+{% block subject %}Update on your application to {{ company_name }}{% endblock %}
+{% block body %}
+<h2 style="margin:0 0 12px 0; color:#0b3a82; font-size:20px;">Dear {{ candidate_name }},</h2>
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  Thank you for the open and thoughtful HR conversation for the <strong>{{ job_title }}</strong> role at <strong>{{ company_name }}</strong>. Reaching the final stage in our process is a real signal of your strengths.
+</p>
+{% if round_score is not none %}
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  HR round score: <strong>{{ "%.1f"|format(round_score) }} / 100</strong>. After weighing fit on compensation expectations, location, and timing, we are unable to extend an offer for this role.
+</p>
+{% else %}
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  After weighing fit on compensation expectations, location, and timing, we are unable to extend an offer for this role.
+</p>
+{% endif %}
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  This is rarely about the candidate; it is almost always about timing and team-shape. We would warmly encourage you to <strong>re-apply after six months</strong> - your profile will move quickly through our pipeline next time.
+</p>
+<p style="margin:24px 0 0 0; line-height:1.6;">
+  With sincere appreciation,<br />
+  Talent Acquisition, {{ company_name }}
+</p>
+{% endblock %}

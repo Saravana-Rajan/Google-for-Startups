@@ -1,0 +1,48 @@
+{% extends "_base.html" %}
+{% block subject %}Your interview at {{ company_name }} is scheduled{% endblock %}
+{% block body %}
+<h2 style="margin:0 0 12px 0; color:#0b3a82; font-size:22px;">Hello {{ candidate_name }},</h2>
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  Your interview for the <strong>{{ job_title }}</strong> role at <strong>{{ company_name }}</strong> has been scheduled. Here are the details so you can plan accordingly.
+</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f9fafb; border-radius:8px; padding:16px; margin:0 0 20px 0;">
+  <tr>
+    <td style="padding:6px 0; color:#374151; width:120px;"><strong>Round</strong></td>
+    <td style="padding:6px 0;">{{ round_type|default("Interview", true)|capitalize }}</td>
+  </tr>
+  {% if next_round_datetime %}
+  <tr>
+    <td style="padding:6px 0; color:#374151;"><strong>Date &amp; time</strong></td>
+    <td style="padding:6px 0;">{{ next_round_datetime.strftime("%A, %d %B %Y at %I:%M %p IST") }}</td>
+  </tr>
+  {% endif %}
+  {% if interviewer_name %}
+  <tr>
+    <td style="padding:6px 0; color:#374151;"><strong>Interviewer</strong></td>
+    <td style="padding:6px 0;">{{ interviewer_name }}</td>
+  </tr>
+  {% endif %}
+  <tr>
+    <td style="padding:6px 0; color:#374151;"><strong>Format</strong></td>
+    <td style="padding:6px 0;">Virtual (Google Meet) - audio and video on, please</td>
+  </tr>
+  <tr>
+    <td style="padding:6px 0; color:#374151;"><strong>Duration</strong></td>
+    <td style="padding:6px 0;">~60-75 minutes</td>
+  </tr>
+</table>
+{% if next_round_url %}
+<p style="margin:0 0 24px 0;">
+  <a href="{{ next_round_url }}" style="display:inline-block; padding:12px 22px; background:#0b3a82; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:600;">
+    Add to Calendar
+  </a>
+</p>
+{% endif %}
+<p style="margin:0 0 12px 0; line-height:1.6;">
+  Please join from a quiet space with a stable internet connection. Carrying a notebook for rough work is welcome.
+</p>
+<p style="margin:24px 0 0 0; line-height:1.6;">
+  See you soon,<br />
+  Talent Acquisition, {{ company_name }}
+</p>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "_base.html" %}
+{% block subject %}All rounds cleared - offer letter on its way from {{ company_name }}{% endblock %}
+{% block body %}
+<h2 style="margin:0 0 12px 0; color:#0b3a82; font-size:22px;">Welcome aboard, {{ candidate_name }}!</h2>
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  We are delighted to share that you have cleared every round of our hiring process for the
+  <strong>{{ job_title }}</strong> role at <strong>{{ company_name }}</strong>.
+</p>
+{% if round_score is not none %}
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  HR round score: <strong>{{ "%.1f"|format(round_score) }} / 100</strong>. The team is unanimous about extending an offer.
+</p>
+{% endif %}
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  <strong>What happens next:</strong>
+</p>
+<ul style="margin:0 0 16px 18px; padding:0; line-height:1.7;">
+  <li>You will receive a formal offer letter (with your full LPA breakdown in INR) within 24 hours.</li>
+  <li>The letter will arrive via DocuSign for e-signature.</li>
+  <li>Once signed, our onboarding team will reach out with joining day instructions.</li>
+</ul>
+{% if next_round_url %}
+<p style="margin:0 0 24px 0;">
+  <a href="{{ next_round_url }}" style="display:inline-block; padding:12px 22px; background:#0b3a82; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:600;">
+    View Offer Portal
+  </a>
+</p>
+{% endif %}
+<p style="margin:24px 0 0 0; line-height:1.6;">
+  Congratulations once again,<br />
+  Talent Acquisition, {{ company_name }}
+</p>
+{% endblock %}

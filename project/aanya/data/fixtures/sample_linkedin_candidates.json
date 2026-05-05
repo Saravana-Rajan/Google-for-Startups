@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Priya Sharma",
+    "email": "priya.sharma@example.com",
+    "phone": "+91-9845012345",
+    "profile_url": "https://www.linkedin.com/in/priya-sharma-py",
+    "headline": "Senior Python Developer at Flipkart",
+    "location": "Bengaluru, Karnataka, India",
+    "skills": ["Python", "Django", "FastAPI", "PostgreSQL", "AWS"],
+    "experience_years": 6.5,
+    "current_company": "Flipkart",
+    "summary": "6+ years building scalable Python backends for e-commerce."
+  },
+  {
+    "name": "Vikram Kumar",
+    "email": "vikram.kumar@example.com",
+    "phone": "+91-9844512321",
+    "profile_url": "https://www.linkedin.com/in/vikramkumar-dev",
+    "headline": "Backend Engineer | Python, Go",
+    "location": "Bengaluru, Karnataka, India",
+    "skills": ["Python", "Go", "Kubernetes", "gRPC", "Redis"],
+    "experience_years": 4.0,
+    "current_company": "Razorpay",
+    "summary": "Microservices and payment systems."
+  },
+  {
+    "name": "Anjali Reddy",
+    "email": "anjali.reddy@example.com",
+    "phone": "+91-9886123456",
+    "profile_url": "https://www.linkedin.com/in/anjalireddy-py",
+    "headline": "Python + ML Engineer at Swiggy",
+    "location": "Bengaluru, Karnataka, India",
+    "skills": ["Python", "TensorFlow", "Airflow", "Spark", "GCP"],
+    "experience_years": 5.0,
+    "current_company": "Swiggy",
+    "summary": "ML pipelines and recommendation systems."
+  },
+  {
+    "name": "Rohan Mehta",
+    "email": "rohan.mehta@example.com",
+    "phone": "+91-9900112233",
+    "profile_url": "https://www.linkedin.com/in/rohan-mehta-engineer",
+    "headline": "Full-Stack Python Developer",
+    "location": "Bengaluru, Karnataka, India",
+    "skills": ["Python", "Flask", "React", "MongoDB"],
+    "experience_years": 3.0,
+    "current_company": "Freshworks",
+    "summary": "Full-stack development across Python and JavaScript."
+  },
+  {
+    "name": "Sneha Iyer",
+    "email": "sneha.iyer@example.com",
+    "phone": "+91-9900445566",
+    "profile_url": "https://www.linkedin.com/in/sneha-iyer-data",
+    "headline": "Data Engineer | Python, Spark",
+    "location": "Bengaluru, Karnataka, India",
+    "skills": ["Python", "PySpark", "Kafka", "Snowflake", "Airflow"],
+    "experience_years": 7.0,
+    "current_company": "Myntra",
+    "summary": "Data platforms and ETL at scale."
+  },
+  {
+    "name": "Aditya Nair",
+    "email": "aditya.nair@example.com",
+    "phone": "+91-9845987654",
+    "profile_url": "https://www.linkedin.com/in/aditya-nair-py",
+    "headline": "Python Developer at Zerodha",
+    "location": "Bengaluru, Karnataka, India",
+    "skills": ["Python", "FastAPI", "PostgreSQL", "Docker"],
+    "experience_years": 4.5,
+    "current_company": "Zerodha",
+    "summary": "Trading platform backend engineering."
+  },
+  {
+    "name": "Kavya Menon",
+    "email": "kavya.menon@example.com",
+    "phone": "+91-9886778899",
+    "profile_url": "https://www.linkedin.com/in/kavya-menon-py",
+    "headline": "Senior Software Engineer | Python, Cloud",
+    "location": "Bengaluru, Karnataka, India",
+    "skills": ["Python", "AWS", "Terraform", "Lambda", "DynamoDB"],
+    "experience_years": 8.0,
+    "current_company": "Atlassian",
+    "summary": "Cloud-native Python services."
+  },
+  {
+    "name": "Arjun Patel",
+    "email": "arjun.patel@example.com",
+    "phone": "+91-9844009988",
+    "profile_url": "https://www.linkedin.com/in/arjun-patel-dev",
+    "headline": "Python Backend Developer",
+    "location": "Bengaluru, Karnataka, India",
+    "skills": ["Python", "Django", "Celery", "RabbitMQ"],
+    "experience_years": 3.5,
+    "current_company": "PhonePe",
+    "summary": "Asynchronous job processing and APIs."
+  }
+]

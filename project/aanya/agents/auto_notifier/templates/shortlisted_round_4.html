@@ -1,0 +1,37 @@
+{% extends "_base.html" %}
+{% block subject %}Tech Interview 2 cleared - HR round next at {{ company_name }}{% endblock %}
+{% block body %}
+<h2 style="margin:0 0 12px 0; color:#0b3a82; font-size:22px;">Brilliant, {{ candidate_name }}!</h2>
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  You have cleared Technical Interview 2 for the <strong>{{ job_title }}</strong> role at <strong>{{ company_name }}</strong>. The technical bar is officially cleared.
+</p>
+{% if round_score is not none %}
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  Interview score: <strong>{{ "%.1f"|format(round_score) }} / 100</strong>. Strong design instincts and clear communication.
+</p>
+{% endif %}
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  <strong>Final step:</strong> a conversation with our HR partner to walk you through compensation (LPA breakdown), benefits, location, notice period, and any questions you may have.
+</p>
+{% if next_round_datetime %}
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  Scheduled for <strong>{{ next_round_datetime.strftime("%A, %d %B %Y at %I:%M %p IST") }}</strong>.
+</p>
+{% endif %}
+{% if interviewer_name %}
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  HR partner: <strong>{{ interviewer_name }}</strong>.
+</p>
+{% endif %}
+{% if next_round_url %}
+<p style="margin:0 0 24px 0;">
+  <a href="{{ next_round_url }}" style="display:inline-block; padding:12px 22px; background:#0b3a82; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:600;">
+    Join HR Round
+  </a>
+</p>
+{% endif %}
+<p style="margin:24px 0 0 0; line-height:1.6;">
+  Looking forward,<br />
+  Talent Acquisition, {{ company_name }}
+</p>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "_base.html" %}
+{% block subject %}Update on your application to {{ company_name }}{% endblock %}
+{% block body %}
+<h2 style="margin:0 0 12px 0; color:#0b3a82; font-size:20px;">Dear {{ candidate_name }},</h2>
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  Thank you for the conversation in Technical Interview 1 for the <strong>{{ job_title }}</strong> role at <strong>{{ company_name }}</strong>. The panel enjoyed engaging with you.
+</p>
+{% if round_score is not none %}
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  Interview score: <strong>{{ "%.1f"|format(round_score) }} / 100</strong>. After deliberation, we have decided not to move ahead with the next technical round.
+</p>
+{% else %}
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  After deliberation, we have decided not to move ahead with the next technical round.
+</p>
+{% endif %}
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  This call rests on a narrow set of expectations specific to this opening. Please do not read it as a verdict on your craft. You are welcome to <strong>re-apply after six months</strong>; in the interim, our team wishes you continued growth in your work.
+</p>
+<p style="margin:24px 0 0 0; line-height:1.6;">
+  Warm regards,<br />
+  Talent Acquisition, {{ company_name }}
+</p>
+{% endblock %}

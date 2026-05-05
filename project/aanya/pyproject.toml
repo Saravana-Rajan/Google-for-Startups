@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aanya"
+version = "0.1.0"
+description = "Aanya - autonomous multi-agent AI hiring and onboarding platform (Google for Startups AI Agents Challenge, Track 1)."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Aanya Team" },
+]
+keywords = ["adk", "gemini", "vertex-ai", "hiring", "agents", "fastapi"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+]
+
+dependencies = [
+    "google-adk>=0.1.0",
+    "google-cloud-firestore",
+    "google-cloud-storage",
+    "google-cloud-aiplatform",
+    "fastapi",
+    "uvicorn[standard]",
+    "python-multipart",
+    "sendgrid",
+    "jinja2",
+    "requests",
+    "python-dotenv",
+    "pydantic>=2.0",
+    "email-validator",
+    "feedparser",
+    "pypdf",
+    "reportlab",
+    "httpx",
+    "google-api-python-client",
+    "google-auth",
+    "google-auth-oauthlib",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "ruff",
+    "mypy",
+]
+
+[project.urls]
+Homepage = "https://github.com/"
+Spec = "../../PROJECT_SPEC.md"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agents*", "backend*", "mcp_servers*"]
+exclude = ["tests*", "frontend*", "infra*", "data*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true

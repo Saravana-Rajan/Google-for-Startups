@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Naukri Job Applications - Python Developer Bangalore</title>
+    <link>https://www.naukri.com/jobapi/v3/applications/feed?skill=python&amp;location=bangalore</link>
+    <description>Latest applicants for Python Developer roles in Bengaluru</description>
+    <language>en-in</language>
+    <lastBuildDate>Tue, 05 May 2026 09:00:00 +0530</lastBuildDate>
+
+    <item>
+      <title>Ishaan Gupta - Python Developer (5 yrs) - Bengaluru</title>
+      <link>https://www.naukri.com/profile/ishaan-gupta-12345</link>
+      <description>Python, Django, REST APIs, PostgreSQL. 5 years experience. Currently at Infosys.</description>
+      <author>ishaan.gupta@example.com</author>
+      <category>Python Developer</category>
+      <pubDate>Tue, 05 May 2026 08:45:00 +0530</pubDate>
+      <guid isPermaLink="false">naukri-app-12345</guid>
+    </item>
+
+    <item>
+      <title>Meera Joshi - Senior Python Engineer (7 yrs) - Bengaluru</title>
+      <link>https://www.naukri.com/profile/meera-joshi-22113</link>
+      <description>Python, FastAPI, microservices, GCP. 7 years experience. Currently at TCS.</description>
+      <author>meera.joshi@example.com</author>
+      <category>Senior Python Engineer</category>
+      <pubDate>Tue, 05 May 2026 08:30:00 +0530</pubDate>
+      <guid isPermaLink="false">naukri-app-22113</guid>
+    </item>
+
+    <item>
+      <title>Karthik Subramanian - Python Backend Developer (4 yrs) - Bengaluru</title>
+      <link>https://www.naukri.com/profile/karthik-subramanian-33002</link>
+      <description>Python, Flask, MySQL, Docker, AWS. 4 years experience. Currently at Wipro.</description>
+      <author>karthik.subramanian@example.com</author>
+      <category>Python Backend Developer</category>
+      <pubDate>Tue, 05 May 2026 08:15:00 +0530</pubDate>
+      <guid isPermaLink="false">naukri-app-33002</guid>
+    </item>
+
+    <item>
+      <title>Divya Bhatia - Python + Data Engineer (6 yrs) - Bengaluru</title>
+      <link>https://www.naukri.com/profile/divya-bhatia-44021</link>
+      <description>Python, PySpark, Airflow, Snowflake. 6 years experience. Currently at Mu Sigma.</description>
+      <author>divya.bhatia@example.com</author>
+      <category>Data Engineer</category>
+      <pubDate>Mon, 04 May 2026 19:50:00 +0530</pubDate>
+      <guid isPermaLink="false">naukri-app-44021</guid>
+    </item>
+
+    <item>
+      <title>Sandeep Rao - Python Developer (3 yrs) - Bengaluru</title>
+      <link>https://www.naukri.com/profile/sandeep-rao-55109</link>
+      <description>Python, Django, Celery, Redis. 3 years experience. Currently at Mindtree.</description>
+      <author>sandeep.rao@example.com</author>
+      <category>Python Developer</category>
+      <pubDate>Mon, 04 May 2026 18:10:00 +0530</pubDate>
+      <guid isPermaLink="false">naukri-app-55109</guid>
+    </item>
+
+    <item>
+      <title>Pooja Krishnan - Python Developer (4 yrs) - Bengaluru</title>
+      <link>https://www.naukri.com/profile/pooja-krishnan-66087</link>
+      <description>Python, FastAPI, React, AWS. 4 years experience. Currently at HCL.</description>
+      <author>pooja.krishnan@example.com</author>
+      <category>Python Developer</category>
+      <pubDate>Mon, 04 May 2026 17:25:00 +0530</pubDate>
+      <guid isPermaLink="false">naukri-app-66087</guid>
+    </item>
+
+  </channel>
+</rss>

@@ -1,0 +1,31 @@
+{% extends "_base.html" %}
+{% block subject %}You cleared the MCQ round at {{ company_name }}{% endblock %}
+{% block body %}
+<h2 style="margin:0 0 12px 0; color:#0b3a82; font-size:22px;">Congratulations, {{ candidate_name }}!</h2>
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  Wonderful news. You have cleared the MCQ screening round for the
+  <strong>{{ job_title }}</strong> role at <strong>{{ company_name }}</strong>.
+</p>
+{% if round_score is not none %}
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  Your score: <strong>{{ "%.1f"|format(round_score) }} / 100</strong>. That places you comfortably above the cut-off, and we would like to move you to the next stage.
+</p>
+{% endif %}
+<p style="margin:0 0 16px 0; line-height:1.6;">
+  <strong>Next round:</strong> a timed coding assessment. You can attempt it any time over the next 72 hours from a quiet workspace with a stable internet connection.
+</p>
+{% if next_round_url %}
+<p style="margin:0 0 24px 0;">
+  <a href="{{ next_round_url }}" style="display:inline-block; padding:12px 22px; background:#0b3a82; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:600;">
+    Start Coding Round
+  </a>
+</p>
+{% endif %}
+<p style="margin:0 0 12px 0; line-height:1.6;">
+  Reach out to <a href="mailto:talent@{{ company_name|lower|replace(' ', '') }}.com" style="color:#0b3a82;">our talent team</a> if you face any trouble accessing the link.
+</p>
+<p style="margin:24px 0 0 0; line-height:1.6;">
+  Best wishes,<br />
+  Talent Acquisition, {{ company_name }}
+</p>
+{% endblock %}
