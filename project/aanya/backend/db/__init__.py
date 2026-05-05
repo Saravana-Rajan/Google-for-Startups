@@ -1,6 +1,6 @@
-"""Aanya data layer — Pydantic schemas, Firestore client, and repositories.
+"""HireJays data layer — Pydantic schemas, Firestore client, and repositories.
 
-This package is the only sanctioned interface between Aanya agents and
+This package is the only sanctioned interface between HireJays agents and
 Firestore. Agents import :mod:`backend.db.schema` for typed payloads and
 :mod:`backend.db.repositories` for CRUD; nobody constructs a Firestore
 client directly except :func:`backend.db.firestore_client.get_db`.

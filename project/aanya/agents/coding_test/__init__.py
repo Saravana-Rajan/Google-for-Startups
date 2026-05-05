@@ -1,6 +1,6 @@
 """Coding Test Engine — generates and grades coding rounds via Judge0.
 
-This package owns the ``type="coding"`` Round in Aanya's funnel. The LLM
+This package owns the ``type="coding"`` Round in HireJays' funnel. The LLM
 side (:func:`generate_coding_test`) produces a tailored
 :class:`CodingTest` from a refined JD; the grading side
 (:func:`grade_submission` and :func:`aggregate_test_result`) executes

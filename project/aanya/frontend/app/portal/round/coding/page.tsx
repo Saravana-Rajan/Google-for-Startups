@@ -1,15 +1,37 @@
+/**
+ * @fileoverview Coding test — distraction-free three-pane layout (problem |
+ * editor | test results). Bottom toolbar with Run / Submit and keyboard
+ * shortcut hints. Language picker top-right of editor pane. Live status
+ * cards for each test case in the right rail.
+ */
 "use client";
 
 import dynamic from "next/dynamic";
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { Play, Send, CheckCircle2, XCircle, Clock, Loader2 } from "lucide-react";
+import {
+  Play,
+  Send,
+  CheckCircle2,
+  XCircle,
+  Clock,
+  Loader2,
+  X,
+  Code2,
+} from "lucide-react";
 import { toast } from "sonner";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useTheme } from "next-themes";
 import { ApiStatusBanner } from "@/components/api-status-banner";
+import { HMark } from "@/components/h-mark";
 import {
   isCodingTest,
   useFetchTest,
@@ -24,7 +46,7 @@ const MonacoEditor = dynamic(() => import("@monaco-editor/react"), {
   ssr: false,
   loading: () => (
     <div className="h-full grid place-items-center text-sm text-muted-foreground">
-      Loading editor…
+      <Loader2 className="h-4 w-4 animate-spin mr-2" /> Loading editor…
     </div>
   ),
 });
@@ -69,33 +91,53 @@ function CodingPageInner() {
     data && isCodingTest(data) ? data : apiUnreachable ? buildMockTest(roundId) : undefined;
 
   const [code, setCode] = useState<string>("");
+  const [language, setLanguage] = useState<string>("javascript");
   const [running, setRunning] = useState(false);
   const [localResults, setLocalResults] = useState<CodingTestCase[] | null>(null);
 
   useEffect(() => {
-    if (test) setCode(test.problem.starter_code);
+    if (test) {
+      setCode(test.problem.starter_code);
+      setLanguage(test.problem.language ?? "javascript");
+    }
   }, [test]);
+
+  // Cmd+Enter run, Cmd+S submit
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+        e.preventDefault();
+        onRun();
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key === "s") {
+        e.preventDefault();
+        onSubmit();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [test, code, language]);
 
   if (isLoading && !test) {
     return (
-      <div className="flex items-center gap-2 text-sm text-muted-foreground">
-        <Loader2 className="h-4 w-4 animate-spin" /> Loading your coding test…
+      <div className="fixed inset-0 z-50 grid place-items-center bg-background">
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <Loader2 className="h-4 w-4 animate-spin" /> Loading your coding test…
+        </div>
       </div>
     );
   }
 
   if (!test) {
     return (
-      <div className="space-y-4">
-        <ApiStatusBanner show />
-        <Card>
-          <CardContent className="p-12 text-center">
-            <p className="text-sm text-muted-foreground">
-              We couldn&apos;t load your coding round. Please double-check your
-              invite link.
-            </p>
-          </CardContent>
-        </Card>
+      <div className="fixed inset-0 z-50 grid place-items-center bg-background">
+        <div className="max-w-md text-center space-y-4">
+          <ApiStatusBanner show variant="bar" />
+          <p className="text-sm text-muted-foreground">
+            We couldn't load your coding round. Please double-check your invite link.
+          </p>
+        </div>
       </div>
     );
   }
@@ -104,51 +146,192 @@ function CodingPageInner() {
   const passed = visibleCases.filter((t) => t.status === "passed").length;
   const total = visibleCases.length;
 
-  const onRun = () => {
-    // Local "dry run" — just shows the canned statuses on the test object.
+  function onRun() {
+    if (!test) return;
     setRunning(true);
     setTimeout(() => {
       setRunning(false);
       setLocalResults(test.problem.test_cases);
       toast.success(`Ran ${total} test cases · ${passed} passed`);
     }, 600);
-  };
+  }
 
-  const onSubmit = async () => {
+  async function onSubmit() {
+    if (!test) return;
     try {
       const result = await submitCoding.mutateAsync({
         round_id: test.round_id,
-        submission: { code, language: test.problem.language },
+        submission: { code, language },
       });
       setLocalResults(result.test_results);
       toast.success(
         `Submitted — ${result.passed_count}/${result.total} cases passed (${result.score}/100).`,
-        { duration: 6000 }
+        { duration: 6000 },
       );
       router.push("/portal");
     } catch (err) {
       const msg =
         err instanceof ApiError
           ? err.status === 0
-            ? "Aanya backend is unreachable — your code was saved locally."
+            ? "HireJays backend is unreachable — your code was saved locally."
             : err.message
           : "Submission failed. Please try again.";
       toast.error(msg);
     }
-  };
+  }
 
   return (
-    <div className="space-y-3 animate-fade-in">
-      <ApiStatusBanner show={apiUnreachable} />
-
+    <div className="fixed inset-0 z-50 flex flex-col bg-background overflow-hidden">
       {/* Top bar */}
-      <div className="flex items-center justify-between rounded-lg border bg-card p-3">
+      <header className="flex items-center justify-between gap-4 border-b border-border/60 bg-card/40 backdrop-blur px-4 md:px-6 py-3">
         <div className="flex items-center gap-3 min-w-0">
-          <h2 className="font-semibold truncate">{test.problem.title}</h2>
-          <Badge variant="success">{test.problem.difficulty}</Badge>
-          <span className="text-xs text-muted-foreground hidden sm:inline">
-            {test.job_title}
-          </span>
+          <HMark size={20} />
+          <span className="font-display font-bold text-sm hidden sm:inline">HireJays</span>
+          <span className="text-muted-foreground hidden md:inline">·</span>
+          <span className="text-sm font-medium truncate">{test.problem.title}</span>
+          <Badge
+            variant={
+              test.problem.difficulty === "Easy" ? "success" : test.problem.difficulty === "Medium" ? "warning" : "destructive"
+            }
+            className="text-[10px]"
+          >
+            {test.problem.difficulty}
+          </Badge>
+        </div>
+        <div className="flex items-center gap-2">
+          <ApiStatusBanner show={apiUnreachable} />
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => router.push("/portal")}
+            className="h-8 w-8 text-muted-foreground hover:text-foreground"
+            aria-label="Exit"
+          >
+            <X className="h-4 w-4" />
+          </Button>
+        </div>
+      </header>
+
+      {/* Main: three-pane (problem | editor | tests) */}
+      <main className="flex-1 grid grid-cols-1 lg:grid-cols-[minmax(280px,1fr)_minmax(0,1.4fr)_minmax(280px,0.9fr)] overflow-hidden divide-y lg:divide-y-0 lg:divide-x divide-border/60">
+        {/* Problem statement */}
+        <section className="overflow-y-auto p-6">
+          <div className="text-[10px] uppercase tracking-wider font-semibold text-primary mb-2">
+            Problem
+          </div>
+          <h1 className="font-display text-2xl font-bold tracking-tight">
+            {test.problem.title}
+          </h1>
+          <article className="mt-5 prose prose-sm dark:prose-invert max-w-none whitespace-pre-wrap text-sm leading-relaxed">
+            {test.problem.description}
+          </article>
+        </section>
+
+        {/* Editor */}
+        <section className="flex flex-col min-w-0">
+          <div className="flex items-center justify-between gap-3 px-4 py-2 border-b border-border/60 bg-muted/30">
+            <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+              <Code2 className="h-3 w-3" />
+              <span>solution.{language === "javascript" ? "js" : language === "python" ? "py" : language === "java" ? "java" : "cpp"}</span>
+            </div>
+            <Select value={language} onValueChange={setLanguage}>
+              <SelectTrigger className="h-7 w-[130px] text-xs">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="javascript">JavaScript</SelectItem>
+                <SelectItem value="python">Python</SelectItem>
+                <SelectItem value="java">Java</SelectItem>
+                <SelectItem value="cpp">C++</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="flex-1 min-h-0">
+            <MonacoEditor
+              value={code}
+              onChange={(v) => setCode(v ?? "")}
+              language={language}
+              theme={resolvedTheme === "dark" ? "vs-dark" : "vs-light"}
+              options={{
+                minimap: { enabled: false },
+                fontSize: 13,
+                fontFamily: "var(--font-jetbrains), JetBrains Mono, monospace",
+                lineNumbers: "on",
+                scrollBeyondLastLine: false,
+                automaticLayout: true,
+                tabSize: 2,
+                wordWrap: "on",
+                padding: { top: 16, bottom: 16 },
+                renderLineHighlight: "all",
+              }}
+            />
+          </div>
+        </section>
+
+        {/* Test results */}
+        <aside className="overflow-y-auto p-4 bg-muted/20">
+          <div className="flex items-center justify-between mb-3">
+            <div>
+              <div className="text-[10px] uppercase tracking-wider font-semibold text-muted-foreground">
+                Test cases
+              </div>
+              <div className="font-display font-bold text-sm mt-0.5">
+                {passed}/{total} passing
+              </div>
+            </div>
+            <Badge variant={passed === total && total > 0 ? "success" : passed === 0 ? "secondary" : "warning"} className="text-[10px]">
+              {passed === total && total > 0 ? "All green" : passed === 0 ? "Not run" : "Partial"}
+            </Badge>
+          </div>
+          <div className="space-y-2">
+            {visibleCases.map((tc) => {
+              const tone =
+                tc.status === "passed"
+                  ? "border-emerald-300/50 bg-emerald-50 dark:bg-emerald-950/20 dark:border-emerald-800/50"
+                  : tc.status === "failed"
+                  ? "border-rose-300/50 bg-rose-50 dark:bg-rose-950/20 dark:border-rose-800/50"
+                  : "border-border bg-card";
+              return (
+                <div key={tc.id} className={cn("rounded-lg border p-3 text-xs", tone)}>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="font-mono font-semibold">Case #{tc.id}</span>
+                    {tc.status === "passed" && (
+                      <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 text-[11px] font-medium">
+                        <CheckCircle2 className="h-3 w-3" /> passed
+                      </span>
+                    )}
+                    {tc.status === "failed" && (
+                      <span className="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400 text-[11px] font-medium">
+                        <XCircle className="h-3 w-3" /> failed
+                      </span>
+                    )}
+                    {(!tc.status || tc.status === "pending") && (
+                      <span className="inline-flex items-center gap-1 text-muted-foreground text-[11px] font-medium">
+                        <Clock className="h-3 w-3" /> pending
+                      </span>
+                    )}
+                  </div>
+                  <div className="font-mono text-[11px] leading-relaxed text-muted-foreground space-y-1">
+                    <div className="break-words">
+                      <span className="text-foreground/60">in: </span>
+                      <span className="text-foreground/90">{tc.input}</span>
+                    </div>
+                    <div className="break-words">
+                      <span className="text-foreground/60">exp: </span>
+                      <span className="text-foreground/90">{tc.expected}</span>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </aside>
+      </main>
+
+      {/* Bottom toolbar */}
+      <footer className="flex items-center justify-between gap-4 border-t border-border/60 bg-card/40 backdrop-blur px-4 md:px-6 py-3">
+        <div className="text-[11px] text-muted-foreground hidden sm:flex items-center gap-3">
+          <span>{test.job_title}</span>
         </div>
         <div className="flex items-center gap-2">
           <Button
@@ -158,108 +341,32 @@ function CodingPageInner() {
             className="gap-1.5"
           >
             {running ? (
-              <Clock className="h-4 w-4 animate-spin" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
             ) : (
-              <Play className="h-4 w-4" />
+              <Play className="h-3.5 w-3.5" />
             )}
             Run
+            <kbd className="ml-1 hidden md:inline-flex rounded border border-border bg-muted px-1 py-0.5 text-[9px] font-mono">
+              ⌘ ↵
+            </kbd>
           </Button>
           <Button
             onClick={onSubmit}
-            className="gap-1.5"
             disabled={submitCoding.isPending}
+            className="gap-1.5 bg-foreground text-background hover:bg-foreground/90"
           >
             {submitCoding.isPending ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
             ) : (
-              <Send className="h-4 w-4" />
+              <Send className="h-3.5 w-3.5" />
             )}
             Submit
+            <kbd className="ml-1 hidden md:inline-flex rounded border border-border/40 bg-foreground/10 text-background px-1 py-0.5 text-[9px] font-mono">
+              ⌘ S
+            </kbd>
           </Button>
         </div>
-      </div>
-
-      {/* Two-pane */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 h-[calc(100vh-260px)] min-h-[500px]">
-        {/* Problem statement */}
-        <Card className="overflow-hidden">
-          <CardContent className="p-6 h-full overflow-y-auto">
-            <h1 className="text-xl font-bold tracking-tight mb-3">
-              {test.problem.title}
-            </h1>
-            <article className="prose prose-sm dark:prose-invert max-w-none whitespace-pre-wrap text-sm leading-relaxed">
-              {test.problem.description}
-            </article>
-          </CardContent>
-        </Card>
-
-        {/* Editor */}
-        <Card className="overflow-hidden">
-          <CardContent className="p-0 h-full">
-            <MonacoEditor
-              value={code}
-              onChange={(v) => setCode(v ?? "")}
-              language={test.problem.language ?? "javascript"}
-              theme={resolvedTheme === "dark" ? "vs-dark" : "vs-light"}
-              options={{
-                minimap: { enabled: false },
-                fontSize: 14,
-                lineNumbers: "on",
-                scrollBeyondLastLine: false,
-                automaticLayout: true,
-                tabSize: 2,
-                wordWrap: "on",
-              }}
-            />
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Test cases */}
-      <Card>
-        <CardContent className="p-4">
-          <div className="flex items-center justify-between mb-3">
-            <h3 className="text-sm font-semibold">Test Cases</h3>
-            <Badge variant={passed === total && total > 0 ? "success" : "warning"}>
-              {passed} / {total} passing
-            </Badge>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-            {visibleCases.map((tc) => {
-              const tone =
-                tc.status === "passed"
-                  ? "border-emerald-300 bg-emerald-50 dark:bg-emerald-950/20 dark:border-emerald-800"
-                  : tc.status === "failed"
-                  ? "border-rose-300 bg-rose-50 dark:bg-rose-950/20 dark:border-rose-800"
-                  : "border-border bg-muted/30";
-              return (
-                <div key={tc.id} className={cn("rounded-md border p-3 text-xs", tone)}>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="font-semibold">Case {tc.id}</span>
-                    {tc.status === "passed" && (
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-                    )}
-                    {tc.status === "failed" && (
-                      <XCircle className="h-3.5 w-3.5 text-rose-600" />
-                    )}
-                    {(!tc.status || tc.status === "pending") && (
-                      <Clock className="h-3.5 w-3.5 text-muted-foreground" />
-                    )}
-                  </div>
-                  <div className="text-muted-foreground font-mono leading-snug">
-                    <div className="truncate">
-                      <span className="opacity-70">in:</span> {tc.input}
-                    </div>
-                    <div className="truncate">
-                      <span className="opacity-70">exp:</span> {tc.expected}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </CardContent>
-      </Card>
+      </footer>
     </div>
   );
 }
@@ -268,8 +375,10 @@ export default function CodingPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Loader2 className="h-4 w-4 animate-spin" /> Loading…
+        <div className="fixed inset-0 z-50 grid place-items-center bg-background">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Loader2 className="h-4 w-4 animate-spin" /> Loading…
+          </div>
         </div>
       }
     >

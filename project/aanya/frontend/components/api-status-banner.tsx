@@ -1,6 +1,11 @@
+/**
+ * @fileoverview Tiny "API offline" pill that sits inline above the page title.
+ * Used to surface the fact that the backend is unreachable while still letting
+ * the UI render via mock fallbacks. Subtle by default — no full-width banner.
+ */
 "use client";
 
-import { AlertTriangle } from "lucide-react";
+import { Wifi, WifiOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface ApiStatusBannerProps {
@@ -9,24 +14,53 @@ export interface ApiStatusBannerProps {
   className?: string;
   /** Override the user-facing message (optional). */
   message?: string;
+  /** "pill" (default) shows an inline pill; "bar" shows a thin top bar. */
+  variant?: "pill" | "bar";
 }
 
 export function ApiStatusBanner({
   show,
   className,
-  message = "Aanya backend is unreachable — showing cached / sample data. Start the API at NEXT_PUBLIC_API_URL to load live records.",
+  message = "Backend offline — showing sample data",
+  variant = "pill",
 }: ApiStatusBannerProps) {
   if (!show) return null;
+
+  if (variant === "bar") {
+    return (
+      <div
+        role="status"
+        className={cn(
+          "flex items-center gap-2 rounded-md border border-amber-300/60 bg-amber-50/70 px-3 py-1.5 text-xs text-amber-900",
+          "dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-200",
+          className,
+        )}
+      >
+        <WifiOff className="h-3.5 w-3.5 shrink-0" />
+        <span>{message}</span>
+      </div>
+    );
+  }
+
   return (
-    <div
-      role="alert"
+    <span
+      role="status"
       className={cn(
-        "flex items-start gap-3 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200",
-        className
+        "inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-100/60 px-2.5 py-0.5 text-[11px] font-medium text-amber-800",
+        "dark:border-amber-500/30 dark:bg-amber-950/40 dark:text-amber-200",
+        className,
       )}
+      title={message}
     >
-      <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
-      <span>{message}</span>
-    </div>
+      <span className="relative flex h-1.5 w-1.5">
+        <span className="absolute inset-0 rounded-full bg-amber-500 brand-ping" />
+        <span className="relative h-1.5 w-1.5 rounded-full bg-amber-500" />
+      </span>
+      {message}
+    </span>
   );
 }
+
+/** Convenience export for components that want the icon name. */
+export const ConnectedIcon = Wifi;
+export const DisconnectedIcon = WifiOff;

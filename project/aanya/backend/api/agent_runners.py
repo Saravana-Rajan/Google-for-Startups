@@ -1,4 +1,4 @@
-"""Resilient adapters around the Aanya agent layer.
+"""Resilient adapters around the HireJays agent layer.
 
 Every backend route that needs to invoke an agent goes through this
 module. The agents listed in the project spec come in two flavours:
@@ -95,6 +95,20 @@ try:
 except Exception as exc:  # pragma: no cover - exercised when agent in-flight
     logger.warning("auto_notifier schemas unavailable (%s); using stub.", exc)
     _notifier_schemas = None
+
+
+# Asset Assigner — wired through to the real helper when available so the
+# /api/assets/agent-assign route gets the live picker + atomic claim. We
+# still degrade gracefully to a stub if the agent module fails to import
+# (e.g. ADK missing in CI).
+_assign_assets: Callable[..., Awaitable[Any]] | None
+try:
+    from agents.asset_assigner import AssetRequest as _AssetRequest  # type: ignore[no-redef]
+    from agents.asset_assigner import assign_assets as _assign_assets  # type: ignore[no-redef]
+except Exception as exc:  # pragma: no cover - exercised when agent in-flight
+    logger.warning("asset_assigner agent unavailable (%s); using stub.", exc)
+    _assign_assets = None
+    _AssetRequest = None  # type: ignore[assignment, misc]
 
 
 # ---------------------------------------------------------------------------
@@ -489,8 +503,32 @@ async def schedule_interview(request: dict[str, Any]) -> dict[str, Any]:
         ),
         "calendar_event_id": f"evt-{uuid.uuid4()}",
         "meeting_url": "https://meet.google.com/stub-aanya-interview",
-        "interviewer_email": request.get("interviewer_email", "interviewer@aanya.dev"),
+        "interviewer_email": request.get("interviewer_email", "interviewer@hirejays.dev"),
     }
+
+
+async def assign_assets(request: dict[str, Any]) -> dict[str, Any]:
+    """Provision Day-1 hardware for a new hire via the Asset Assigner agent.
+
+    Args:
+        request: ``AssetRequest`` payload (candidate id/name/email, role
+            title, seniority, location, optional ``requested_assets``
+            list).
+
+    Returns:
+        ``AssetAssignmentResult`` dict with the per-item assignments
+        and the post-claim inventory snapshot.
+    """
+
+    if _assign_assets is None or _AssetRequest is None:
+        return _stub_asset_assignment(request)
+    try:
+        req = _AssetRequest.model_validate(request)
+        result = await _assign_assets(req)
+        return result.model_dump(mode="json")
+    except Exception as exc:  # pragma: no cover - defensive
+        logger.warning("Asset Assigner invocation failed (%s); using stub.", exc)
+        return _stub_asset_assignment(request)
 
 
 # ---------------------------------------------------------------------------
@@ -759,6 +797,41 @@ def _stub_coding_result(
     }
 
 
+def _stub_asset_assignment(request: dict[str, Any]) -> dict[str, Any]:
+    """Synthesise a schema-valid ``AssetAssignmentResult`` payload.
+
+    Used when the real Asset Assigner agent is unavailable; ships a
+    plausible laptop/mouse/keyboard trio so the dashboard demo flow
+    keeps working end-to-end.
+    """
+
+    requested = request.get("requested_assets") or ["laptop", "mouse", "keyboard"]
+    candidate_id = str(request.get("candidate_id", "stub-candidate"))
+    now_iso = datetime.now(tz=timezone.utc).isoformat()
+    assignments = [
+        {
+            "asset_id": f"stub_{t}_{uuid.uuid4().hex[:8]}",
+            "asset_type": t,
+            "serial_number": f"STUB-{t.upper()[:3]}-{uuid.uuid4().hex[:6]}",
+            "brand": "StubCo",
+            "model": f"Stub {t.title()} 2025",
+            "assigned_at": now_iso,
+        }
+        for t in requested
+    ]
+    inventory_after = {t: 0 for t in requested}
+    return {
+        "request_id": f"asset-stub-{uuid.uuid4()}",
+        "candidate_id": candidate_id,
+        "assignments": assignments,
+        "successful": True,
+        "failed_types": [],
+        "inventory_after": inventory_after,
+        "notification_sent": False,
+        "error_message": None,
+    }
+
+
 __all__: list[str] = [
     "refine_jd",
     "run_sourcer",
@@ -771,4 +844,5 @@ __all__: list[str] = [
     "analyze_webcam_frame",
     "notify_candidate",
     "schedule_interview",
+    "assign_assets",
 ]

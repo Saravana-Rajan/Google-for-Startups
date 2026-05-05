@@ -1,6 +1,6 @@
 """Cached Firestore client factory.
 
-This module is the only place in Aanya that constructs a
+This module is the only place in HireJays that constructs a
 ``google.cloud.firestore.Client``. Every repository takes the client as
 a constructor argument so unit tests can pass in a stub or fake without
 touching the network.
@@ -31,7 +31,7 @@ _DEFAULT_DATABASE: str = "(default)"
 def _resolve_project_id() -> str:
     """Read ``GCP_PROJECT_ID`` from the environment.
 
-    Falls back to the Aanya hackathon project id when the variable is
+    Falls back to the HireJays hackathon project id when the variable is
     unset; this keeps local scripts working without a ``.env`` file but
     Cloud Run deployments should always supply the env var explicitly.
 

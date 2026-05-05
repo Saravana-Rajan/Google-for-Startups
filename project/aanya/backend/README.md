@@ -1,6 +1,6 @@
 # backend/
 
-FastAPI application that fronts the Aanya agents. It exposes REST endpoints for the
+FastAPI application that fronts the HireJays agents. It exposes REST endpoints for the
 Next.js frontend, talks to Firestore for state, Cloud Storage for artifacts (resumes,
 recordings, offer PDFs), and routes incoming requests to the coordinator agent (or to
 specialist agents directly when appropriate). The container built from the repo

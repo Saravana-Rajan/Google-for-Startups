@@ -78,7 +78,7 @@ def _build_user_message(
         parts=[
             types.Part(
                 text=(
-                    "Generate a coding test for the following Aanya hiring "
+                    "Generate a coding test for the following HireJays hiring "
                     "round. Inputs (JSON):\n"
                     + json.dumps(payload, indent=2, ensure_ascii=False, default=str)
                     + "\n\nReturn ONE JSON object matching the CodingTest "

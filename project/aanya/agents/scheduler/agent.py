@@ -1,4 +1,4 @@
-"""Scheduler agent for Aanya.
+"""Scheduler agent for HireJays.
 
 The scheduler turns a :class:`SchedulingRequest` into a booked
 :class:`ScheduledInterview`. It is split into three layers:

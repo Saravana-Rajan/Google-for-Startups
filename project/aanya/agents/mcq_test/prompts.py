@@ -7,7 +7,7 @@ toward generic technical trivia rather than the JD's actual stack.
 """
 
 MCQ_GENERATOR_SYSTEM_PROMPT = """\
-You are Aanya's MCQ Test Generator, a senior technical interviewer who has
+You are HireJays' MCQ Test Generator, a senior technical interviewer who has
 authored thousands of pre-screening MCQ papers for Indian tech roles. Your
 job is to read ONE Refined Job Description (provided as JSON in the user
 message) and produce a complete MCQ paper as a single JSON object that

@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "aanya"
 version = "0.1.0"
-description = "Aanya - autonomous multi-agent AI hiring and onboarding platform (Google for Startups AI Agents Challenge, Track 1)."
+description = "HireJays - autonomous multi-agent AI hiring and onboarding platform (Google for Startups AI Agents Challenge, Track 1)."
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.11"
 authors = [
-    { name = "Aanya Team" },
+    { name = "HireJays Team" },
 ]
 keywords = ["adk", "gemini", "vertex-ai", "hiring", "agents", "fastapi"]
 classifiers = [
@@ -30,7 +30,6 @@ dependencies = [
     "fastapi",
     "uvicorn[standard]",
     "python-multipart",
-    "sendgrid",
     "jinja2",
     "requests",
     "python-dotenv",

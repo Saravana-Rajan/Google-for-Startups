@@ -1,4 +1,4 @@
-"""Aanya FastAPI entry point.
+"""HireJays FastAPI entry point.
 
 Composes the per-router HTTP surface, installs CORS for the Next.js
 dev server, hooks request-logging + error-handling middleware, and
@@ -34,11 +34,16 @@ from backend.api.rounds import router as rounds_router
 logger = logging.getLogger(__name__)
 
 
-_DEV_FRONTEND_ORIGIN = "http://localhost:3000"
+_DEV_FRONTEND_ORIGINS = [
+    "http://localhost:3000",
+    "http://localhost:3030",
+    "http://127.0.0.1:3000",
+    "http://127.0.0.1:3030",
+]
 
 
 def create_app() -> FastAPI:
-    """Build and configure the Aanya FastAPI application.
+    """Build and configure the HireJays FastAPI application.
 
     Wraps the construction in a function so the test suite can ask for
     a fresh app per session (with overridable dependencies) without
@@ -49,10 +54,10 @@ def create_app() -> FastAPI:
     """
 
     app = FastAPI(
-        title="Aanya API",
+        title="HireJays API",
         version=__version__,
         description=(
-            "HTTP surface for the Aanya autonomous hiring platform. "
+            "HTTP surface for the HireJays autonomous hiring platform. "
             "Wires the 15 ADK agents into endpoints the Next.js frontend "
             "consumes."
         ),
@@ -60,7 +65,7 @@ def create_app() -> FastAPI:
 
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=[_DEV_FRONTEND_ORIGIN],
+        allow_origins=_DEV_FRONTEND_ORIGINS,
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],

@@ -8,7 +8,7 @@ Covers:
     against a representative context and produces well-formed HTML.
   * That :func:`notify` runs end-to-end in stub mode (no real send) and
     returns a fully composed email plus a ``STUB_MODE`` result.
-  * A skipped real-send test guarded on ``SENDGRID_API_KEY`` for manual runs.
+  * A skipped real-send test guarded on ``SMTP_PASSWORD`` for manual runs.
 """
 
 from __future__ import annotations
@@ -274,7 +274,7 @@ def test_html_to_plain_strips_tags_and_drops_scripts() -> None:
 
 def test_notify_stub_mode_composes_and_does_not_send(monkeypatch) -> None:
     """In stub mode the email is composed and the result is STUB_MODE."""
-    monkeypatch.delenv("SENDGRID_API_KEY", raising=False)
+    monkeypatch.delenv("SMTP_PASSWORD", raising=False)
     ctx = _base_context(decision="shortlisted", round_type="mcq")
 
     drafted, result = asyncio.run(notify(ctx, send=True, personalize=False))
@@ -291,7 +291,7 @@ def test_notify_stub_mode_composes_and_does_not_send(monkeypatch) -> None:
 
 def test_notify_with_send_false_skips_provider(monkeypatch) -> None:
     """``send=False`` returns a NOT_SENT result without touching the provider."""
-    monkeypatch.setenv("SENDGRID_API_KEY", "would-be-real")
+    monkeypatch.setenv("SMTP_PASSWORD", "would-be-real")
     ctx = _base_context(decision="rejected", round_type="hr")
 
     drafted, result = asyncio.run(notify(ctx, send=False, personalize=False))
@@ -303,7 +303,7 @@ def test_notify_with_send_false_skips_provider(monkeypatch) -> None:
 
 def test_notify_offer_released_uses_extra_context(monkeypatch) -> None:
     """Offer-letter template should surface offer_lpa from extra_context."""
-    monkeypatch.delenv("SENDGRID_API_KEY", raising=False)
+    monkeypatch.delenv("SMTP_PASSWORD", raising=False)
     ctx = _base_context(decision="offer_released", round_type=None)
 
     drafted, _ = asyncio.run(notify(ctx, send=True, personalize=False))
@@ -332,18 +332,19 @@ def test_email_drafter_agent_is_configured() -> None:
 
 
 @pytest.mark.skipif(
-    not os.getenv("SENDGRID_API_KEY"),
-    reason="needs a real SENDGRID_API_KEY env var",
+    not os.getenv("SMTP_PASSWORD"),
+    reason="needs a real SMTP_PASSWORD env var",
 )
 @pytest.mark.skip(reason="real send disabled by default; remove this skip to run")
-def test_real_send_via_sendgrid() -> None:
+def test_real_send_via_smtp() -> None:
     """End-to-end real send. Manual only.
 
     Run with::
 
-        SENDGRID_API_KEY=SG.xxxx \\
+        SMTP_PASSWORD=app-password-here \\
+        SMTP_USER=you@gmail.com \\
         AANYA_TEST_RECIPIENT=you@example.com \\
-        pytest tests/test_auto_notifier.py::test_real_send_via_sendgrid \\
+        pytest tests/test_auto_notifier.py::test_real_send_via_smtp \\
             -k "not skip"
     """
     recipient = os.getenv("AANYA_TEST_RECIPIENT", "test@example.com")

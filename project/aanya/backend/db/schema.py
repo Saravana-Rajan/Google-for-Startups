@@ -1,6 +1,6 @@
-"""Pydantic v2 schemas for every Firestore collection used by Aanya.
+"""Pydantic v2 schemas for every Firestore collection used by HireJays.
 
-Every model is the canonical wire format passed between the 15 Aanya
+Every model is the canonical wire format passed between the 15 HireJays
 agents. Field names and value formats here are a stable contract — agents
 read and write these documents through the repository layer in
 ``backend.db.repositories`` and must never bypass them.
@@ -11,7 +11,7 @@ Conventions:
       defined below enforces this at validation time.
     * String enums are expressed as ``typing.Literal`` so Firestore stays
       schema-less while Pydantic gives us strict validation in Python.
-    * Money values are denominated in INR Lakhs Per Annum (LPA) — Aanya
+    * Money values are denominated in INR Lakhs Per Annum (LPA) — HireJays
       is an India-first product.
 """
 
@@ -76,7 +76,7 @@ ApplicationStatus = Literal[
 """Per-round Application state, written by each gating agent."""
 
 RoundType = Literal["mcq", "coding", "tech1", "tech2", "hr"]
-"""The five interview round flavours Aanya runs."""
+"""The five interview round flavours HireJays runs."""
 
 RoundStatus = Literal["scheduled", "in_progress", "completed", "cancelled"]
 """Lifecycle of a single Round document."""
@@ -318,7 +318,7 @@ class Job(FirestoreDocument):
 
 
 class Candidate(FirestoreDocument):
-    """A person Aanya is considering — independent of any specific Job."""
+    """A person HireJays is considering — independent of any specific Job."""
 
     name: str
     email: str = Field(description="Primary contact email; uniqueness enforced at the repo layer.")

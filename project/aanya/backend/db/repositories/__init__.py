@@ -1,4 +1,4 @@
-"""Aanya repository layer — one class per Firestore collection.
+"""HireJays repository layer — one class per Firestore collection.
 
 Re-exports every concrete repo so callers can write::
 

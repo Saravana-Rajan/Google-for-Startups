@@ -28,7 +28,7 @@ from jinja2 import Environment, FileSystemLoader, TemplateNotFound, select_autoe
 
 from .prompts import EMAIL_DRAFTER_SYSTEM_PROMPT
 from .schemas import DraftedEmail, NotificationContext, NotificationResult
-from .sendgrid_client import send_email
+from .smtp_client import send_email
 
 logger = logging.getLogger(__name__)
 

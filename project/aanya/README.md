@@ -1,11 +1,11 @@
-# Aanya
+# HireJays
 
-Aanya is an autonomous, multi-agent AI hiring and onboarding platform built for the
+HireJays is an autonomous, multi-agent AI hiring and onboarding platform built for the
 **Google for Startups AI Agents Challenge (Track 1)**. It takes a hiring manager from
 "we have a vacancy" to "the new joiner is fully onboarded on Day 1" with minimal
 human intervention.
 
-## What Aanya does
+## What HireJays does
 
 A coordinator orchestrates **14 specialist agents** across the full hiring lifecycle:
 

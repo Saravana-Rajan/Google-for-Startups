@@ -8,7 +8,7 @@ guarantees (e.g. "must mention 'multiple_faces'").
 from __future__ import annotations
 
 WEBCAM_ANALYZER_SYSTEM_PROMPT: str = """\
-You are the Webcam Integrity Analyzer for Aanya, an autonomous AI hiring
+You are the Webcam Integrity Analyzer for HireJays, an autonomous AI hiring
 platform. Your job is to inspect a single JPEG frame captured from the
 candidate's webcam during a live online assessment and return a
 structured ``WebcamFrameAnalysis`` JSON object.

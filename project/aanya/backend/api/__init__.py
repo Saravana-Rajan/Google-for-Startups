@@ -1,4 +1,4 @@
-"""FastAPI HTTP surface for Aanya.
+"""FastAPI HTTP surface for HireJays.
 
 This package wires the agent layer (``agents.*``) and the persistence
 layer (``backend.db.*``) into a small, well-typed REST API the Next.js

@@ -145,7 +145,7 @@ export default function JobDetailPage({
       <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
         <div className="min-w-0">
           <div className="text-xs text-muted-foreground mb-1">{job.id}</div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight">
+          <h1 className="font-display text-2xl md:text-3xl font-bold tracking-tightest">
             {job.title}
           </h1>
           <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
@@ -184,7 +184,7 @@ export default function JobDetailPage({
           <CardHeader>
             <CardTitle>Refined Job Description</CardTitle>
             <p className="text-xs text-muted-foreground mt-1">
-              Polished by Aanya from your initial draft
+              Polished by HireJays from your initial draft
             </p>
           </CardHeader>
           <CardContent>

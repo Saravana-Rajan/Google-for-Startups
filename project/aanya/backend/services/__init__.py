@@ -1,4 +1,4 @@
-"""Service-layer orchestrators for the Aanya backend.
+"""Service-layer orchestrators for the HireJays backend.
 
 Routers are intentionally thin: they validate inputs and translate
 between Pydantic request/response models. All multi-step orchestration

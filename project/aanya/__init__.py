@@ -1,1 +1,1 @@
-"""Aanya — autonomous AI hiring & onboarding platform."""
+"""HireJays — autonomous AI hiring & onboarding platform."""

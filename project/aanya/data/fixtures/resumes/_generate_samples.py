@@ -96,7 +96,7 @@ def _build_doc(path: Path, story: list) -> None:
         topMargin=0.6 * inch,
         bottomMargin=0.6 * inch,
         title=path.stem,
-        author="Aanya fixtures",
+        author="HireJays fixtures",
     )
     doc.build(story)
 

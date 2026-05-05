@@ -20,7 +20,7 @@ _MODEL: str = os.getenv("GEMINI_MODEL_DEV", "gemini-2.5-flash")
 class RefinedJD(BaseModel):
     """Structured representation of a job description.
 
-    Every downstream Aanya agent (sourcer, resume scorer, MCQ generator,
+    Every downstream HireJays agent (sourcer, resume scorer, MCQ generator,
     etc.) consumes this schema, so field names and value formats must be
     treated as a stable contract.
     """
@@ -47,7 +47,7 @@ class RefinedJD(BaseModel):
 
 
 _INSTRUCTION: str = """\
-You are the JD Refiner for Aanya. Your job is to take a short recruiter
+You are the JD Refiner for HireJays. Your job is to take a short recruiter
 brief and produce a complete, well-structured job description as a
 ``RefinedJD`` JSON object.
 

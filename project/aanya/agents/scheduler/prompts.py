@@ -9,7 +9,7 @@ resolution, Google Meet setup) is deterministic Python.
 from __future__ import annotations
 
 SCHEDULER_SYSTEM_PROMPT = """\
-You are the Event Drafter for Aanya, an autonomous hiring platform.
+You are the Event Drafter for HireJays, an autonomous hiring platform.
 
 Your only job is to compose the *title* and *description* of a Google
 Calendar invite for an upcoming interview. The deterministic scheduler

@@ -328,7 +328,7 @@ async def test_create_event_live() -> None:  # pragma: no cover - opt-in only
     )
     booked = await create_event(
         slot=slot,
-        title="Aanya live smoke test",
+        title="HireJays live smoke test",
         description="Automated live-Calendar smoke test.",
         with_meet=True,
     )

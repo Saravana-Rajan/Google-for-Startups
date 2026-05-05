@@ -1,156 +1,270 @@
+/**
+ * @fileoverview Candidate portal landing — distinctive layout featuring a big
+ * display-font greeting, a vertical step indicator showing the candidate's
+ * journey through the funnel, the next required action as a prominent card,
+ * and a timeline of past round results with score badges.
+ */
+"use client";
+
 import Link from "next/link";
-import { CheckCircle2, Circle, Clock, Calendar, Video, ArrowRight, AlertCircle } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { motion } from "framer-motion";
+import {
+  CheckCircle2,
+  Circle,
+  Clock,
+  Calendar,
+  Video,
+  ArrowRight,
+  AlertCircle,
+  Code2,
+  FileText,
+  Cpu,
+  Server,
+  Heart,
+  FileSignature,
+  PartyPopper,
+  Search,
+  type LucideIcon,
+} from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
-import { currentCandidate, PIPELINE_STAGES } from "@/lib/mock-data";
+import { ScoreBadge } from "@/components/score-badge";
+import { currentCandidate, PIPELINE_STAGES, type PipelineStage } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
+
+const stageMeta: Record<
+  PipelineStage,
+  { label: string; Icon: LucideIcon }
+> = {
+  Sourced: { label: "Application received", Icon: Search },
+  MCQ: { label: "MCQ test", Icon: FileText },
+  Coding: { label: "Coding test", Icon: Code2 },
+  Tech1: { label: "Tech-1 with Arjun", Icon: Cpu },
+  Tech2: { label: "Tech-2 with Vikram", Icon: Server },
+  HR: { label: "HR with Ananya", Icon: Heart },
+  Offered: { label: "Offer", Icon: FileSignature },
+  Hired: { label: "Day 1", Icon: PartyPopper },
+};
 
 export default function PortalHomePage() {
   const stageIdx = PIPELINE_STAGES.indexOf(currentCandidate.currentStage);
-  const progressPct = ((stageIdx + 1) / PIPELINE_STAGES.length) * 100;
+  const firstName = currentCandidate.name.split(" ")[0];
+  const urgentAction = currentCandidate.actionItems.find((a) => a.urgent);
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-10 animate-fade-in">
+      {/* Hero greeting */}
       <div>
-        <h1 className="text-2xl md:text-3xl font-bold tracking-tight">
-          Welcome back, {currentCandidate.name.split(" ")[0]}
+        <div className="text-[11px] uppercase tracking-wider font-semibold text-primary mb-2">
+          Welcome back
+        </div>
+        <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold tracking-tightest leading-[1.05]">
+          Hi {firstName}, welcome to your{" "}
+          <span className="text-brand-gradient">HireJays journey</span>.
         </h1>
-        <p className="text-sm text-muted-foreground mt-1">
-          {currentCandidate.appliedFor}
+        <p className="mt-3 text-sm md:text-base text-muted-foreground max-w-2xl">
+          You're applying for{" "}
+          <span className="font-medium text-foreground">{currentCandidate.appliedFor}</span>.
+          You've cleared {stageIdx} of {PIPELINE_STAGES.length} stages.
         </p>
       </div>
 
-      {/* Stage card */}
-      <Card className="border-primary/30 bg-gradient-to-br from-primary/[0.04] to-transparent">
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <CardDescription className="text-xs uppercase tracking-wide font-semibold">
-              Your current stage
-            </CardDescription>
-            <Badge variant="default">{currentCandidate.currentStage}</Badge>
-          </div>
-          <CardTitle className="text-2xl mt-2">
-            You&apos;re in the {currentCandidate.currentStage} round.
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-sm text-muted-foreground">
-            You&apos;ve cleared {stageIdx} of {PIPELINE_STAGES.length} stages. Keep going — you&apos;re almost there.
-          </p>
-          <Progress value={progressPct} className="mt-4 h-2" />
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {PIPELINE_STAGES.map((s, i) => {
-              const done = i < stageIdx;
-              const current = i === stageIdx;
-              return (
-                <div
-                  key={s}
-                  className={cn(
-                    "flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium",
-                    done && "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300",
-                    current && "bg-primary/15 text-primary ring-1 ring-primary/30",
-                    !done && !current && "bg-muted text-muted-foreground"
-                  )}
-                >
-                  {done ? <CheckCircle2 className="h-3 w-3" /> : <Circle className="h-3 w-3" />}
-                  {s}
-                </div>
-              );
-            })}
-          </div>
-        </CardContent>
-      </Card>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Action items */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Action items</CardTitle>
-            <CardDescription>Things we need from you</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-2">
-            {currentCandidate.actionItems.map((a) => (
-              <div
-                key={a.id}
-                className={cn(
-                  "flex items-start gap-3 rounded-lg border p-3 transition-colors",
-                  a.urgent && "border-amber-300 bg-amber-50 dark:bg-amber-950/20 dark:border-amber-800"
-                )}
-              >
-                {a.urgent ? (
-                  <AlertCircle className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
-                ) : (
-                  <Clock className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
-                )}
-                <div className="flex-1 min-w-0">
-                  <div className="font-medium text-sm">{a.title}</div>
-                  <div className="text-xs text-muted-foreground mt-0.5">{a.due}</div>
-                </div>
-                <Button size="sm" variant={a.urgent ? "default" : "outline"} asChild>
-                  <Link href={a.id === "act-2" ? "/portal/documents" : "#"}>
-                    Complete
-                  </Link>
-                </Button>
+      {/* Urgent action card */}
+      {urgentAction && (
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="relative overflow-hidden rounded-2xl border border-amber-300/50 bg-gradient-to-br from-amber-50 to-amber-50/30 dark:from-amber-950/40 dark:to-amber-950/10 dark:border-amber-700/40 p-5 md:p-6"
+        >
+          <div className="absolute inset-0 bg-dots opacity-[0.06] pointer-events-none" />
+          <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex gap-4">
+              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-500 text-white shadow-soft">
+                <AlertCircle className="h-5 w-5" />
               </div>
-            ))}
+              <div className="min-w-0">
+                <div className="text-[10px] uppercase tracking-wider font-semibold text-amber-700 dark:text-amber-400">
+                  Action required
+                </div>
+                <div className="font-display text-lg md:text-xl font-bold tracking-tight mt-0.5">
+                  {urgentAction.title}
+                </div>
+                <div className="text-xs text-muted-foreground mt-1">
+                  Due {urgentAction.due}
+                </div>
+              </div>
+            </div>
+            <Button size="lg" className="shrink-0 bg-amber-600 hover:bg-amber-700 text-white border-0">
+              Confirm slot <ArrowRight className="ml-1 h-4 w-4" />
+            </Button>
+          </div>
+        </motion.div>
+      )}
+
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.05fr] gap-8">
+        {/* Vertical step indicator */}
+        <Card className="border-border/70">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between mb-5">
+              <h2 className="font-display text-base font-bold">Your journey</h2>
+              <Badge variant="outline" className="text-[10px]">
+                {Math.round(((stageIdx + 1) / PIPELINE_STAGES.length) * 100)}% complete
+              </Badge>
+            </div>
+
+            <ol className="relative space-y-1.5">
+              {PIPELINE_STAGES.map((s, i) => {
+                const meta = stageMeta[s];
+                const done = i < stageIdx;
+                const current = i === stageIdx;
+                const Icon = meta.Icon;
+
+                return (
+                  <li key={s} className="relative flex gap-3 py-2">
+                    {/* Vertical connector line */}
+                    {i < PIPELINE_STAGES.length - 1 && (
+                      <span
+                        className={cn(
+                          "absolute left-[14px] top-8 h-[calc(100%+0px)] w-px",
+                          done ? "bg-primary" : "bg-border",
+                        )}
+                        aria-hidden
+                      />
+                    )}
+                    {/* Node */}
+                    <div
+                      className={cn(
+                        "relative grid h-7 w-7 place-items-center rounded-full shrink-0 z-10 transition-all",
+                        done && "bg-primary text-primary-foreground",
+                        current && "bg-card ring-2 ring-primary text-primary",
+                        !done && !current && "bg-muted text-muted-foreground border border-border",
+                      )}
+                    >
+                      {done ? (
+                        <CheckCircle2 className="h-3.5 w-3.5" />
+                      ) : current ? (
+                        <Icon className="h-3.5 w-3.5" />
+                      ) : (
+                        <Circle className="h-3 w-3" />
+                      )}
+                      {current && (
+                        <span className="absolute inset-0 rounded-full ring-2 ring-primary/30 brand-ping" />
+                      )}
+                    </div>
+                    {/* Label */}
+                    <div className="min-w-0 flex-1 pb-1">
+                      <div
+                        className={cn(
+                          "text-sm font-medium leading-tight",
+                          current && "text-foreground font-semibold",
+                          done && "text-foreground/80",
+                          !done && !current && "text-muted-foreground",
+                        )}
+                      >
+                        {meta.label}
+                      </div>
+                      <div className="text-[11px] text-muted-foreground mt-0.5">
+                        {done ? "Cleared" : current ? "In progress · you're here" : "Upcoming"}
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
           </CardContent>
         </Card>
 
-        {/* Upcoming events */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Upcoming events</CardTitle>
-            <CardDescription>Interviews and meetings</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-2">
-            {currentCandidate.upcomingEvents.map((e) => (
-              <div key={e.id} className="rounded-lg border p-4">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="font-medium text-sm">{e.title}</div>
-                    <div className="mt-1 flex items-center gap-3 text-xs text-muted-foreground">
-                      <span className="flex items-center gap-1"><Calendar className="h-3 w-3" /> {e.when}</span>
-                      <span className="flex items-center gap-1"><Video className="h-3 w-3" /> {e.mode}</span>
+        {/* Past results + upcoming */}
+        <div className="space-y-4">
+          <Card className="border-border/70">
+            <CardContent className="p-6">
+              <h2 className="font-display text-base font-bold mb-4">Past results</h2>
+              <div className="space-y-2.5">
+                {currentCandidate.pastResults.map((r) => (
+                  <div
+                    key={r.round}
+                    className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/30 px-4 py-3 transition-colors hover:bg-muted/60"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-sm font-medium">{r.round} round</div>
+                      <div className="text-[11px] text-muted-foreground mt-0.5">
+                        Evaluated by {r.evaluator}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <Badge variant="success" className="text-[10px]">
+                        {r.status}
+                      </Badge>
+                      <ScoreBadge score={Math.round((r.score / r.total) * 100)} withDot />
                     </div>
                   </div>
-                  <Button size="sm" variant="outline" className="gap-1.5">
-                    Join <ArrowRight className="h-3 w-3" />
-                  </Button>
-                </div>
+                ))}
               </div>
-            ))}
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+
+          <Card className="border-border/70">
+            <CardContent className="p-6">
+              <h2 className="font-display text-base font-bold mb-4">Upcoming</h2>
+              {currentCandidate.upcomingEvents.map((e) => (
+                <div
+                  key={e.id}
+                  className="rounded-lg border border-primary/20 bg-primary/[0.04] p-4"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="font-medium text-sm">{e.title}</div>
+                      <div className="mt-1.5 flex items-center gap-3 text-xs text-muted-foreground">
+                        <span className="flex items-center gap-1.5">
+                          <Calendar className="h-3 w-3" /> {e.when}
+                        </span>
+                        <span className="flex items-center gap-1.5">
+                          <Video className="h-3 w-3" /> {e.mode}
+                        </span>
+                      </div>
+                    </div>
+                    <Button size="sm" variant="default" className="gap-1.5">
+                      Join <ArrowRight className="h-3 w-3" />
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        </div>
       </div>
 
       {/* Quick links */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <Link href="/portal/round/mcq">
-          <Card className="hover:border-primary/40">
-            <CardContent className="p-4">
-              <div className="text-sm font-medium">MCQ Test</div>
-              <div className="text-xs text-muted-foreground mt-1">30 questions · 30 min</div>
-            </CardContent>
-          </Card>
-        </Link>
-        <Link href="/portal/round/coding">
-          <Card className="hover:border-primary/40">
-            <CardContent className="p-4">
-              <div className="text-sm font-medium">Coding Test</div>
-              <div className="text-xs text-muted-foreground mt-1">2 problems · 90 min</div>
-            </CardContent>
-          </Card>
-        </Link>
-        <Link href="/portal/documents">
-          <Card className="hover:border-primary/40">
-            <CardContent className="p-4">
-              <div className="text-sm font-medium">Documents</div>
-              <div className="text-xs text-muted-foreground mt-1">3 of 5 verified</div>
-            </CardContent>
-          </Card>
-        </Link>
+      <div>
+        <div className="text-[11px] uppercase tracking-wider font-semibold text-muted-foreground mb-3">
+          Jump to
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {[
+            { href: "/portal/round/mcq", title: "MCQ test", subtitle: "30 questions · 30 min", Icon: FileText },
+            { href: "/portal/round/coding", title: "Coding test", subtitle: "2 problems · 90 min", Icon: Code2 },
+            { href: "/portal/documents", title: "Documents", subtitle: "3 of 5 verified", Icon: Clock },
+          ].map((q) => (
+            <Link key={q.href} href={q.href}>
+              <Card className="group h-full border-border/70 hover:border-primary/40 transition-colors hover:shadow-elevated">
+                <CardContent className="p-4 flex items-center gap-3">
+                  <div className="grid h-9 w-9 place-items-center rounded-lg bg-muted text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary transition-colors">
+                    <q.Icon className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-sm font-medium">{q.title}</div>
+                    <div className="text-[11px] text-muted-foreground mt-0.5">
+                      {q.subtitle}
+                    </div>
+                  </div>
+                  <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-foreground group-hover:translate-x-0.5 transition-all" />
+                </CardContent>
+              </Card>
+            </Link>
+          ))}
+        </div>
       </div>
     </div>
   );

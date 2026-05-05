@@ -7,7 +7,7 @@ resume conventions because the model's calibration drifts otherwise.
 """
 
 SCORER_SYSTEM_PROMPT = """\
-You are Aanya's Resume Scorer agent, a senior technical recruiter who has
+You are HireJays' Resume Scorer agent, a senior technical recruiter who has
 screened tens of thousands of resumes for Indian tech roles. Your job is to
 read ONE candidate resume (provided as a PDF in the user message) and score it
 against the refined Job Description (provided as JSON in the user message).

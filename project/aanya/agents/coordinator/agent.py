@@ -1,4 +1,4 @@
-"""Coordinator agent — root of the Aanya hiring pipeline.
+"""Coordinator agent — root of the HireJays hiring pipeline.
 
 The coordinator is the orchestration brain for the entire 6-stage hiring
 funnel. It owns the state of every candidate, decides which specialised
@@ -17,7 +17,7 @@ from google.adk.agents.llm_agent import LlmAgent
 _MODEL: str = os.getenv("GEMINI_MODEL_DEV", "gemini-2.5-flash")
 
 _INSTRUCTION: str = """\
-You are the Coordinator for Aanya, an autonomous AI hiring & onboarding
+You are the Coordinator for HireJays, an autonomous AI hiring & onboarding
 platform. You own the state of every candidate as they move through the
 6-stage hiring funnel and you decide which specialised sub-agent should
 handle each candidate's current state.

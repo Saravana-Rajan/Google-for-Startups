@@ -1,6 +1,6 @@
-# Aanya — Project Spec (LOCKED)
+# HireJays — Project Spec (LOCKED)
 
-> **Project codename:** Aanya
+> **Project codename:** HireJays
 > **Track:** 1 (Build — Net-New Agents)
 > **Submission deadline:** 2026-06-05 5:00 PM PT
 > **Locked date:** 2026-05-05
@@ -9,7 +9,7 @@
 
 ## 🎯 One-line pitch
 
-> **Aanya is your fully autonomous AI hiring team — from sourcing on LinkedIn/Naukri to onboarding on Day 1 — powered by 15 collaborating agents on Google Cloud.**
+> **HireJays is your fully autonomous AI hiring team — from sourcing on LinkedIn/Naukri to onboarding on Day 1 — powered by 15 collaborating agents on Google Cloud.**
 
 ## The problem
 
@@ -54,9 +54,9 @@ Result: **4 hours, ₹500, ZERO HR humans** per hire.
 | 7 | **Coding Test Engine** | 3 | Picks problems, runs candidate code via Judge0, scores by test cases | Judge0 API + Gemini |
 | 8 | **Auto-Notifier** | 2,3,4,5,6 | Drafts + sends shortlist/reject emails INSTANTLY after each round | SendGrid + Gemini |
 | 9 | **Scheduler** | 4,5,6 | Books interview slot in candidate calendar | Google Calendar MCP |
-| 10 | **Tech Interviewer 1 — "Aanya"** | 4 | Video avatar, technical questions (Python, fundamentals) | HeyGen Streaming + Gemini Live |
+| 10 | **Tech Interviewer 1 — "Arjun"** | 4 | Video avatar, technical questions (Python, fundamentals) | HeyGen Streaming + Gemini Live |
 | 11 | **Tech Interviewer 2 — "Vikram"** | 5 | Different avatar/persona, system design + architecture | HeyGen Streaming + Gemini Live |
-| 12 | **HR + Salary Negotiator — "Priya"** | 6 | Behavioral + voice salary negotiation | HeyGen Streaming + Gemini Live |
+| 12 | **HR + Salary Negotiator — "Ananya"** | 6 | Behavioral + voice salary negotiation | HeyGen Streaming + Gemini Live |
 | 13 | **Offer Generator** | 7 | Generates personalized offer letter PDF + sends with e-sign link | DocuSign + Gemini |
 | 14 | **Asset Assigner** | 8 | Picks from Firestore inventory, decrements stock, notifies candidate | Firestore + custom |
 | 15 | **Document Verifier + Day-1 Briefer** | 9,10 | Verifies Aadhar/PAN/bank docs via Gemini multimodal; generates personalized Day-1 welcome email | Gemini multimodal + SendGrid |
@@ -88,9 +88,9 @@ Result: **4 hours, ₹500, ZERO HR humans** per hire.
 
 | Avatar | Role | Personality | Voice |
 |---|---|---|---|
-| **Aanya** | Tech Interviewer 1 + Product brand name | Warm, smiling, encouraging — first impression | Female, Indian English, mid-pitch |
-| **Vikram** | Tech Interviewer 2 | Sharp, analytical, slightly intense — system design | Male, Indian English, lower pitch |
-| **Priya** | HR Round + Salary Negotiator | Professional, friendly, firm — closes deals | Female, Indian English, confident |
+| **Arjun** | Tech Interviewer 1 | Sharp, technical, focused — Python fundamentals & coding deep-dive | Male, Indian English, mid-pitch |
+| **Vikram** | Tech Interviewer 2 | Analytical, slightly intense — system design + architecture | Male, Indian English, lower pitch |
+| **Ananya** | HR Round + Salary Negotiator | Warm, professional, friendly but firm — closes deals | Female, Indian English, confident |
 
 ---
 
@@ -101,13 +101,13 @@ Result: **4 hours, ₹500, ZERO HR humans** per hire.
 [0:08] SOURCING — split-screen 4 panels populating: LinkedIn(12) + Naukri(24) + Email(8) + GitHub(5) → 47 unique
 [0:18] MCQ TEST — score appears + 🚨 cheat alert: "Tab switched 4x → CHEATING RISK: HIGH"
 [0:30] CODING TEST — 2 problems, all test cases pass green
-[0:42] ⭐ AVATAR INTERVIEW — Aanya conducts live video, candidate camera ON
-[1:02] HR ROUND — Priya negotiates salary live with voice ("I want 14 LPA" → "Done. 14 LPA.")
+[0:42] ⭐ AVATAR INTERVIEW — Arjun conducts live video, candidate camera ON
+[1:02] HR ROUND — Ananya negotiates salary live with voice ("I want 14 LPA" → "Done. 14 LPA.")
 [1:15] OFFER → ACCEPT (PDF + e-sign)
 [1:25] ASSETS auto-assigned — Laptop L-047, stock decrements visibly
 [1:35] DOC UPLOAD — Aadhar verified by Gemini multimodal in 2 seconds
 [1:45] DAY-1 EMAIL appears in candidate inbox
-[1:55] CTA — "Aanya. Built on Google ADK + Gemini + Cloud Run."
+[1:55] CTA — "HireJays. Built on Google ADK + Gemini + Cloud Run."
 ```
 
 ---
@@ -118,7 +118,7 @@ Result: **4 hours, ₹500, ZERO HR humans** per hire.
 |---|---|---|---|
 | **W1** | May 6 – May 12 | Foundation: ADK setup, Coordinator, Firestore schema, frontend skeleton, sourcing agents (LinkedIn + Naukri), Resume Scorer | Sourcing pipeline working end-to-end; candidates appear in dashboard |
 | **W2** | May 13 – May 19 | MCQ Test + Coding Test (Judge0) + **Cheat Detector** + Auto-Notifier + Scheduler | Candidate can take both tests, get auto-emailed shortlist/reject |
-| **W3** | May 20 – May 26 | ⭐ All 3 avatar interviewers (Aanya/Vikram/Priya) — HeyGen Streaming + Gemini Live integration. Voice salary negotiation. | Live video interview works end-to-end with avatar speaking |
+| **W3** | May 20 – May 26 | ⭐ All 3 avatar interviewers (Arjun/Vikram/Ananya) — HeyGen Streaming + Gemini Live integration. Voice salary negotiation. | Live video interview works end-to-end with avatar speaking |
 | **W4** | May 27 – Jun 2 | Offer + Asset Assigner + Doc Verifier + Day-1 Briefer; UI polish; record demo video; write pitch | Full pipeline working; demo recorded |
 | **Buffer** | Jun 3 – Jun 5 | Bug fixes, demo re-record (multiple takes), architecture diagram, GitHub README, submission write-up | **Submit by Jun 5, 5 PM PT** |
 

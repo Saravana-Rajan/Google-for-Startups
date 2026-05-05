@@ -3,9 +3,9 @@
 This file is loaded automatically every Claude session in this directory. Keep it small and high-signal.
 
 ## What this project is
-We are building **Aanya** — a fully autonomous AI hiring & onboarding platform — for the **Google for Startups AI Agents Challenge** (Devpost hackathon, deadline **2026-06-05 5:00 PM PT**). Track choice: **Track 1 — Build (Net-New Agents)**.
+We are building **HireJays** — a fully autonomous AI hiring & onboarding platform — for the **Google for Startups AI Agents Challenge** (Devpost hackathon, deadline **2026-06-05 5:00 PM PT**). Track choice: **Track 1 — Build (Net-New Agents)**.
 
-**Pitch:** *Aanya is your fully autonomous AI hiring team — from sourcing on LinkedIn/Naukri to onboarding on Day 1 — powered by 15 collaborating agents on Google Cloud.*
+**Pitch:** *HireJays is your fully autonomous AI hiring team — from sourcing on LinkedIn/Naukri to onboarding on Day 1 — powered by 15 collaborating agents on Google Cloud.*
 
 **Full spec:** `PROJECT_SPEC.md` (architecture, agent list, demo storyboard, build plan).
 
@@ -15,9 +15,9 @@ We are building **Aanya** — a fully autonomous AI hiring & onboarding platform
 - **Credit code + secrets:** `secrets.local.md` (gitignored — never commit)
 
 ## Avatar personas
-- **Aanya** — Tech Interviewer 1 + product brand name (warm, smiling)
-- **Vikram** — Tech Interviewer 2 (sharp, analytical)
-- **Priya** — HR Round + Salary Negotiator (professional, firm)
+- **Arjun** — Tech Interviewer 1 (sharp, technical, fundamentals)
+- **Vikram** — Tech Interviewer 2 (analytical, system design)
+- **Ananya** — HR Round + Salary Negotiator (warm, professional, closes deals)
 
 ## Mandatory technologies (non-negotiable per the rules)
 - **Intelligence:** Gemini API, *or* third-party LLM deployed via Agent Platform.
@@ -86,7 +86,7 @@ The user has permanently instructed: **default to dispatching multiple sub-agent
 - Refactoring across multiple files — split by file
 - Researching independent questions — one sub-agent per question
 - Setting up infrastructure (Cloud Run + Firestore + storage + secrets etc.) — one sub-agent per resource
-- Building the 15 Aanya agents — dispatch in batches of 4-5 parallel sub-agents per group
+- Building the 15 HireJays agents — dispatch in batches of 4-5 parallel sub-agents per group
 
 **Rules:**
 - Always send multiple Agent tool calls in a SINGLE message (so they actually run concurrently)

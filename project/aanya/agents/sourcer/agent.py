@@ -1,4 +1,4 @@
-"""Multi-Source Sourcer agent for Aanya.
+"""Multi-Source Sourcer agent for HireJays.
 
 Given a refined JD (the output of the JD Refiner agent), this agent
 fans out four independent sub-sourcers in parallel and returns a
@@ -126,7 +126,7 @@ async def source_candidates_tool(jd_json: str) -> str:
 # ---------------------------------------------------------------------------
 
 _INSTRUCTION = """\
-You are the Sourcer agent for Aanya, an autonomous hiring platform.
+You are the Sourcer agent for HireJays, an autonomous hiring platform.
 
 You receive a refined Job Description (JD) as a JSON object. Your job:
 

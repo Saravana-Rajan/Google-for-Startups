@@ -1,7 +1,7 @@
 .PHONY: install dev test lint frontend deploy help
 
 help:
-	@echo "Aanya - common commands"
+	@echo "HireJays - common commands"
 	@echo "  make install   Install package + dev dependencies"
 	@echo "  make dev       Run FastAPI backend with auto-reload on :8000"
 	@echo "  make test      Run pytest test suite"

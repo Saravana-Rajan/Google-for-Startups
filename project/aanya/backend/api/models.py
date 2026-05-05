@@ -1,4 +1,4 @@
-"""Pydantic v2 request and response models for the Aanya HTTP layer.
+"""Pydantic v2 request and response models for the HireJays HTTP layer.
 
 The Firestore schemas in ``backend.db.schema`` are designed for storage
 durability — they carry every field every agent needs and they enforce

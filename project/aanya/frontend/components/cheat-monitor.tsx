@@ -46,7 +46,7 @@ export interface CheatMonitorProps {
 export const CHEAT_MONITOR_CONSENT_COPY = {
   title: "Proctoring is on for this round",
   body:
-    "To keep this assessment fair for every candidate, Aanya monitors a few signals while you take the test:",
+    "To keep this assessment fair for every candidate, HireJays monitors a few signals while you take the test:",
   bullets: [
     "Live webcam (face check every 30 seconds — you can see the preview the whole time)",
     "Tab switches, copy/paste, and exiting fullscreen",

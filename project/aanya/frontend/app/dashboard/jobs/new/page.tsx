@@ -216,7 +216,7 @@ export default function NewJobPage() {
       const msg =
         err instanceof ApiError
           ? err.status === 0
-            ? "Could not reach the Aanya backend. Is it running on NEXT_PUBLIC_API_URL?"
+            ? "Could not reach the HireJays backend. Is it running on NEXT_PUBLIC_API_URL?"
             : err.message
           : "Something went wrong. Please try again.";
       setServerError(msg);
@@ -234,11 +234,11 @@ export default function NewJobPage() {
 
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight">
+          <h1 className="font-display text-2xl md:text-3xl font-bold tracking-tightest">
             Create a new job
           </h1>
           <p className="text-sm text-muted-foreground mt-1 max-w-2xl">
-            Once you submit, Aanya will refine the JD, then start sourcing from
+            Once you submit, HireJays will refine the JD, then start sourcing from
             LinkedIn, Naukri, Email, and GitHub in parallel — usually surfacing
             the first 5–10 qualified candidates within 10 minutes.
           </p>
@@ -372,7 +372,7 @@ export default function NewJobPage() {
             <CardHeader>
               <CardTitle className="text-base">Location, employment & comp</CardTitle>
               <CardDescription>
-                Helps Aanya filter candidates by geography and budget.
+                Helps HireJays filter candidates by geography and budget.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-5">
@@ -557,7 +557,7 @@ export default function NewJobPage() {
             <CardHeader>
               <CardTitle className="text-base">Description</CardTitle>
               <CardDescription>
-                Optional — Aanya will polish this into a candidate-facing JD.
+                Optional — HireJays will polish this into a candidate-facing JD.
                 Drop in your rough notes and let the JD Refiner do the rest.
               </CardDescription>
             </CardHeader>

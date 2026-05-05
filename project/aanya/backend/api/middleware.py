@@ -1,4 +1,4 @@
-"""HTTP middleware for the Aanya FastAPI app.
+"""HTTP middleware for the HireJays FastAPI app.
 
 Exposes:
     * :func:`add_request_logging` — installs a Starlette ``BaseHTTPMiddleware``

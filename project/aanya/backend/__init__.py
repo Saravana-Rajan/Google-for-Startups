@@ -1,4 +1,4 @@
-"""Aanya backend package.
+"""HireJays backend package.
 
 Houses the FastAPI HTTP layer (``backend.api``), service-layer
 orchestrators (``backend.services``) and the Firestore persistence layer

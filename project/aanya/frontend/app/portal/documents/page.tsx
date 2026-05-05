@@ -67,7 +67,7 @@ export default function DocumentsPage() {
     <div className="space-y-6 animate-fade-in">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Onboarding Documents</h1>
+          <h1 className="font-display text-2xl md:text-3xl font-bold tracking-tightest">Onboarding documents</h1>
           <p className="text-sm text-muted-foreground mt-1">
             Upload required documents — verified end-to-end by our Doc Verifier and Bank KYC agents.
           </p>

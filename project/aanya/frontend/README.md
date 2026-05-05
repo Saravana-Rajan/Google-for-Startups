@@ -1,6 +1,6 @@
-# Aanya — Frontend
+# HireJays — Frontend
 
-Next.js 15 + App Router frontend skeleton for **Aanya**, a 15-agent autonomous AI hiring & onboarding platform built for the Google for Startups AI Agents Challenge (Track 1, deadline 2026-06-05).
+Next.js 15 + App Router frontend skeleton for **HireJays**, a 15-agent autonomous AI hiring & onboarding platform built for the Google for Startups AI Agents Challenge (Track 1, deadline 2026-06-05).
 
 This is a **frontend-only skeleton** — every screen is wired to mock data in `lib/mock-data.ts`. No backend yet.
 
@@ -108,7 +108,7 @@ All written by hand — no `npx shadcn add` needed.
 
 ## Next steps
 
-- Wire dashboard pages to `useQuery({ queryFn: fetchFromAanyaAPI })`
+- Wire dashboard pages to `useQuery({ queryFn: fetchFromHireJaysAPI })`
 - Add auth (Clerk / NextAuth) and split `/dashboard` vs `/portal` audiences
 - Replace mock pipeline counts with WebSocket subscription for live updates
 - Add server actions for document upload + integrate Doc Verifier agent

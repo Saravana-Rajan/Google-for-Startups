@@ -1,10 +1,10 @@
 """Auto-Notifier agent package.
 
 After every pipeline stage (MCQ -> coding -> tech1 -> tech2 -> HR ->
-offer -> Day 1) Aanya's coordinator hands this agent a
+offer -> Day 1) HireJays' coordinator hands this agent a
 :class:`NotificationContext`. The agent picks the matching Jinja2
 template, optionally polishes it via Gemini, and sends the email through
-SendGrid (or stub mode in local dev).
+SMTP (Gmail by default, or stub mode in local dev).
 
 Public surface:
   * :data:`email_drafter_agent` - the ADK ``LlmAgent``.
@@ -12,7 +12,7 @@ Public surface:
   * :func:`render_email`        - template-only renderer (no send).
   * :func:`pick_template`       - decision/round -> template filename.
   * :func:`html_to_plain`       - HTML -> plaintext fallback util.
-  * :func:`send_email`          - low-level SendGrid wrapper.
+  * :func:`send_email`          - low-level SMTP wrapper (Gmail-friendly).
   * Schemas: :class:`NotificationContext`, :class:`DraftedEmail`,
     :class:`NotificationResult`.
 """
@@ -26,7 +26,7 @@ from .agent import (
 )
 from .prompts import EMAIL_DRAFTER_SYSTEM_PROMPT
 from .schemas import DraftedEmail, NotificationContext, NotificationResult
-from .sendgrid_client import send_email
+from .smtp_client import send_email
 
 __all__ = [
     "EMAIL_DRAFTER_SYSTEM_PROMPT",

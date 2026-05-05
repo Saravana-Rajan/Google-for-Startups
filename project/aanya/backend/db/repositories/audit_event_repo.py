@@ -9,7 +9,7 @@ from backend.db.schema import AuditActor, AuditEvent
 class AuditEventRepository(BaseRepository[AuditEvent]):
     """Append-only repository for ``AuditEvent`` documents.
 
-    Every Aanya agent (and any human override) must write an audit event
+    Every HireJays agent (and any human override) must write an audit event
     for state-changing actions so the funnel can be replayed end-to-end.
     """
 

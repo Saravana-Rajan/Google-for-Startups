@@ -1,4 +1,4 @@
-"""Aanya agents package — re-exports each ADK agent for convenient import."""
+"""HireJays agents package — re-exports each ADK agent for convenient import."""
 
 from .coordinator import coordinator_agent
 from .jd_refiner import RefinedJD, jd_refiner_agent

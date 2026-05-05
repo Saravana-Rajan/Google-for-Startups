@@ -24,10 +24,10 @@ class NotificationContext(BaseModel):
     (e.g. a Day-1 welcome) or a next-round URL (e.g. a final rejection).
     """
 
-    candidate_id: str = Field(description="Internal Aanya candidate identifier.")
+    candidate_id: str = Field(description="Internal HireJays candidate identifier.")
     candidate_name: str = Field(description="Candidate full name as displayed in the email.")
     candidate_email: EmailStr = Field(description="Verified destination email address.")
-    job_id: str = Field(description="Internal Aanya job identifier.")
+    job_id: str = Field(description="Internal HireJays job identifier.")
     job_title: str = Field(description="Human-readable role title for the email subject.")
     company_name: str = Field(
         default="Acme Tech",

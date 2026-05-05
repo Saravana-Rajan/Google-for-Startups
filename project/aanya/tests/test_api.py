@@ -1,4 +1,4 @@
-"""Integration tests for the Aanya FastAPI surface.
+"""Integration tests for the HireJays FastAPI surface.
 
 Strategy:
 
@@ -274,7 +274,7 @@ def _intake_payload(**overrides: Any) -> dict[str, Any]:
 
     payload = {
         "title": "Senior Python Engineer",
-        "role": "Build the Aanya backend.",
+        "role": "Build the HireJays backend.",
         "experience_years_min": 3,
         "experience_years_max": 6,
         "location": "Bangalore",
