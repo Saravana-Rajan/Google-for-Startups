@@ -1,0 +1,166 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary "Sidebar navigation" [ref=e3]:
+      - generic [ref=e4]:
+        - link "HireJays home" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e6]
+          - generic [ref=e10]:
+            - generic [ref=e11]: HireJays
+            - generic [ref=e12]: Recruiter
+        - button "Collapse sidebar" [ref=e13]:
+          - img [ref=e14]
+      - navigation [ref=e18]:
+        - list [ref=e19]:
+          - listitem [ref=e20]:
+            - link "Overview" [ref=e21] [cursor=pointer]:
+              - /url: /dashboard
+              - img [ref=e22]
+              - generic [ref=e27]: Overview
+          - listitem [ref=e28]:
+            - link "Jobs 7" [ref=e29] [cursor=pointer]:
+              - /url: /dashboard/jobs
+              - img [ref=e31]
+              - generic [ref=e34]: Jobs
+              - generic [ref=e35]: "7"
+          - listitem [ref=e36]:
+            - link "Candidates 107" [ref=e37] [cursor=pointer]:
+              - /url: /dashboard/candidates
+              - img [ref=e38]
+              - generic [ref=e43]: Candidates
+              - generic [ref=e44]: "107"
+          - listitem [ref=e45]:
+            - link "Assets" [ref=e46] [cursor=pointer]:
+              - /url: /dashboard/assets
+              - img [ref=e47]
+              - generic [ref=e57]: Assets
+          - listitem [ref=e58]:
+            - link "Agents 15" [ref=e59] [cursor=pointer]:
+              - /url: /dashboard/agents
+              - img [ref=e60]
+              - generic [ref=e63]: Agents
+              - generic [ref=e64]: "15"
+          - listitem [ref=e65]:
+            - link "Insights" [ref=e66] [cursor=pointer]:
+              - /url: /dashboard/insights
+              - img [ref=e67]
+              - generic [ref=e69]: Insights
+          - listitem [ref=e70]:
+            - link "Settings" [ref=e71] [cursor=pointer]:
+              - /url: /dashboard/settings
+              - img [ref=e72]
+              - generic [ref=e75]: Settings
+      - generic [ref=e79]:
+        - generic [ref=e80]: RM
+        - generic [ref=e81]:
+          - generic [ref=e82]: Ravi Menon
+          - generic [ref=e83]: Talent Lead
+    - generic [ref=e84]:
+      - banner [ref=e85]:
+        - generic [ref=e87]:
+          - img
+          - searchbox "Search" [ref=e88]
+          - generic [ref=e89]:
+            - img [ref=e90]
+            - text: K
+        - button "Notifications" [ref=e92]:
+          - img
+      - main [ref=e93]:
+        - generic [ref=e95]:
+          - link "Back to jobs" [ref=e96] [cursor=pointer]:
+            - /url: /dashboard/jobs
+            - img
+            - text: Back to jobs
+          - generic [ref=e97]:
+            - heading "Create a new job" [level=1] [ref=e98]
+            - paragraph [ref=e99]: Three quick steps. HireJays will refine the JD, then start sourcing in parallel from LinkedIn, Naukri, GitHub & Email — usually surfacing the first 5–10 qualified candidates within 10 minutes.
+          - list [ref=e100]:
+            - listitem [ref=e101]:
+              - button "Step 1 · Role basics" [ref=e102]:
+                - img [ref=e104]
+                - generic [ref=e107]: Step 1 · Role basics
+            - listitem [ref=e109]:
+              - button "Step 2 · Comp & skills" [disabled] [ref=e110]:
+                - img [ref=e112]
+                - generic [ref=e115]: Step 2 · Comp & skills
+            - listitem [ref=e117]:
+              - button "Step 3 · Pipeline" [disabled] [ref=e118]:
+                - img [ref=e120]
+                - generic [ref=e124]: Step 3 · Pipeline
+          - generic [ref=e125]:
+            - generic [ref=e126]:
+              - generic [ref=e128]:
+                - generic [ref=e129]:
+                  - generic [ref=e130]: Role basics
+                  - generic [ref=e131]: What is the role and where does it sit?
+                - generic [ref=e132]:
+                  - generic [ref=e133]:
+                    - text: Job title *
+                    - textbox "Job title *" [ref=e134]:
+                      - /placeholder: Senior Backend Engineer
+                  - generic [ref=e135]:
+                    - generic [ref=e136]:
+                      - text: Role / job family *
+                      - textbox "Role / job family *" [ref=e137]:
+                        - /placeholder: Python Developer
+                    - generic [ref=e138]:
+                      - text: Seniority *
+                      - combobox "Seniority *" [ref=e139]:
+                        - img [ref=e140]
+                      - combobox [ref=e142]
+                  - generic [ref=e143]:
+                    - generic [ref=e144]:
+                      - text: Min experience (years) *
+                      - spinbutton "Min experience (years) *" [ref=e145]: "2"
+                    - generic [ref=e146]:
+                      - text: Max experience (years) *
+                      - spinbutton "Max experience (years) *" [ref=e147]: "5"
+                  - generic [ref=e148]:
+                    - text: Location *
+                    - textbox "Location *" [ref=e149]:
+                      - /placeholder: Bengaluru, India
+                      - text: Bengaluru, India
+                  - generic [ref=e150]:
+                    - generic [ref=e151]:
+                      - text: Employment type *
+                      - combobox "Employment type *" [ref=e152]:
+                        - img [ref=e153]
+                      - combobox [ref=e155]
+                    - generic [ref=e156]:
+                      - text: Remote policy *
+                      - combobox "Remote policy *" [ref=e157]:
+                        - img [ref=e158]
+                      - combobox [ref=e160]
+              - generic [ref=e161]:
+                - button "Cancel" [ref=e162]
+                - button "Continue" [ref=e164]:
+                  - text: Continue
+                  - img
+            - complementary [ref=e165]:
+              - generic [ref=e166]:
+                - generic [ref=e167]:
+                  - generic [ref=e168]:
+                    - generic [ref=e169]:
+                      - img [ref=e170]
+                      - text: Live preview
+                    - generic [ref=e172]: Updates as you type
+                  - generic [ref=e173]: What candidates will see on the job page.
+                - generic [ref=e174]:
+                  - generic [ref=e175]:
+                    - generic [ref=e176]: Mid
+                    - generic [ref=e177]: Job title
+                    - generic [ref=e178]: Role family
+                  - generic [ref=e179]:
+                    - generic [ref=e180]:
+                      - generic [ref=e181]: Location
+                      - generic [ref=e182]: Bengaluru, India
+                    - generic [ref=e183]:
+                      - generic [ref=e184]: Type
+                      - generic [ref=e185]: Full-time · Hybrid
+                    - generic [ref=e186]:
+                      - generic [ref=e187]: Experience
+                      - generic [ref=e188]: 2–5 yrs
+                    - generic [ref=e189]:
+                      - generic [ref=e190]: Salary
+                      - generic [ref=e191]: ₹12–20 LPA
+  - region "Notifications alt+T"

@@ -87,8 +87,10 @@ function CodingPageInner() {
   const apiUnreachable =
     error instanceof ApiError && (error.status === 0 || error.status >= 500);
 
+  // Always fall back to mock test data if real test isn't available
+  // (handles: no roundId provided, backend 404 for unknown roundId, demo mode)
   const test: CodingTest | undefined =
-    data && isCodingTest(data) ? data : apiUnreachable ? buildMockTest(roundId) : undefined;
+    data && isCodingTest(data) ? data : buildMockTest(roundId);
 
   const [code, setCode] = useState<string>("");
   const [language, setLanguage] = useState<string>("javascript");

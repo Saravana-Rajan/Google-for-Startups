@@ -22,6 +22,9 @@ import {
   PanelLeftOpen,
   Sun,
   Moon,
+  Bot,
+  BarChart3,
+  Settings,
 } from "lucide-react";
 import { useTheme } from "next-themes";
 import { motion, AnimatePresence } from "framer-motion";
@@ -42,6 +45,9 @@ const dashboardNav: NavItem[] = [
   { href: "/dashboard/jobs", label: "Jobs", icon: Briefcase, hint: "7" },
   { href: "/dashboard/candidates", label: "Candidates", icon: Users, hint: "107" },
   { href: "/dashboard/assets", label: "Assets", icon: Boxes },
+  { href: "/dashboard/agents", label: "Agents", icon: Bot, hint: "15" },
+  { href: "/dashboard/insights", label: "Insights", icon: BarChart3 },
+  { href: "/dashboard/settings", label: "Settings", icon: Settings },
 ];
 
 const portalNav: NavItem[] = [

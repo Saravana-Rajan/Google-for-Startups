@@ -1,0 +1,328 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary "Sidebar navigation" [ref=e3]:
+      - generic [ref=e4]:
+        - link "HireJays home" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e6]
+          - generic [ref=e10]:
+            - generic [ref=e11]: HireJays
+            - generic [ref=e12]: Recruiter
+        - button "Collapse sidebar" [ref=e13]:
+          - img [ref=e14]
+      - navigation [ref=e18]:
+        - list [ref=e19]:
+          - listitem [ref=e20]:
+            - link "Overview" [ref=e21] [cursor=pointer]:
+              - /url: /dashboard
+              - img [ref=e22]
+              - generic [ref=e27]: Overview
+          - listitem [ref=e28]:
+            - link "Jobs 7" [ref=e29] [cursor=pointer]:
+              - /url: /dashboard/jobs
+              - img [ref=e31]
+              - generic [ref=e34]: Jobs
+              - generic [ref=e35]: "7"
+          - listitem [ref=e36]:
+            - link "Candidates 107" [ref=e37] [cursor=pointer]:
+              - /url: /dashboard/candidates
+              - img [ref=e38]
+              - generic [ref=e43]: Candidates
+              - generic [ref=e44]: "107"
+          - listitem [ref=e45]:
+            - link "Assets" [ref=e46] [cursor=pointer]:
+              - /url: /dashboard/assets
+              - img [ref=e47]
+              - generic [ref=e57]: Assets
+          - listitem [ref=e58]:
+            - link "Agents 15" [ref=e59] [cursor=pointer]:
+              - /url: /dashboard/agents
+              - img [ref=e60]
+              - generic [ref=e63]: Agents
+              - generic [ref=e64]: "15"
+          - listitem [ref=e65]:
+            - link "Insights" [ref=e66] [cursor=pointer]:
+              - /url: /dashboard/insights
+              - img [ref=e67]
+              - generic [ref=e69]: Insights
+          - listitem [ref=e70]:
+            - link "Settings" [ref=e71] [cursor=pointer]:
+              - /url: /dashboard/settings
+              - img [ref=e72]
+              - generic [ref=e75]: Settings
+      - generic [ref=e79]:
+        - generic [ref=e80]: RM
+        - generic [ref=e81]:
+          - generic [ref=e82]: Ravi Menon
+          - generic [ref=e83]: Talent Lead
+    - generic [ref=e84]:
+      - banner [ref=e85]:
+        - generic [ref=e87]:
+          - img
+          - searchbox "Search" [ref=e88]
+          - generic [ref=e89]:
+            - img [ref=e90]
+            - text: K
+        - button "Notifications" [ref=e92]:
+          - img
+      - main [ref=e93]:
+        - generic [ref=e95]:
+          - generic [ref=e96]:
+            - generic [ref=e97]:
+              - heading "Jobs" [level=1] [ref=e99]
+              - paragraph [ref=e100]: 4 open · 7 total · 7 shown
+            - link "New Job" [ref=e101] [cursor=pointer]:
+              - /url: /dashboard/jobs/new
+              - img
+              - text: New Job
+          - generic [ref=e103]:
+            - generic [ref=e104]:
+              - img [ref=e105]
+              - textbox "Search jobs" [ref=e108]:
+                - /placeholder: Search by title, role, company, location…
+            - combobox "Filter by status" [ref=e109]:
+              - img [ref=e110]
+            - combobox [ref=e112]
+            - combobox "Filter by location" [ref=e113]:
+              - img [ref=e114]
+            - combobox [ref=e116]
+            - combobox "Sort" [ref=e117]:
+              - img [ref=e119]
+              - img [ref=e122]
+            - combobox [ref=e124]
+          - generic [ref=e125]:
+            - img [ref=e126]
+            - text: Loading jobs…
+          - generic [ref=e128]:
+            - link "JOB-1036 Data Engineer Wipro Draft Hyderabad (Hybrid) Full-time 3–5 yrs ₹14–20 LPA 6 sourced · 1 in interview · 1 offered RM Ravi Menon today" [ref=e130] [cursor=pointer]:
+              - /url: /dashboard/jobs/JOB-1036
+              - generic [ref=e132]:
+                - generic [ref=e133]:
+                  - generic [ref=e134]:
+                    - generic [ref=e135]: JOB-1036
+                    - heading "Data Engineer" [level=3] [ref=e136]
+                    - generic [ref=e137]:
+                      - img [ref=e138]
+                      - generic [ref=e142]: Wipro
+                  - generic [ref=e143]: Draft
+                - generic [ref=e144]:
+                  - generic [ref=e145]:
+                    - img [ref=e146]
+                    - generic [ref=e149]: Hyderabad (Hybrid)
+                  - generic [ref=e150]:
+                    - img [ref=e151]
+                    - text: Full-time
+                  - generic [ref=e154]:
+                    - img [ref=e155]
+                    - text: 3–5 yrs
+                  - generic [ref=e157]: ₹14–20 LPA
+                - generic [ref=e159]:
+                  - generic [ref=e160]: 6 sourced
+                  - generic [ref=e161]: ·
+                  - generic [ref=e162]: 1 in interview
+                  - generic [ref=e163]: ·
+                  - generic [ref=e164]: 1 offered
+                - generic [ref=e165]:
+                  - generic [ref=e166]:
+                    - generic [ref=e167]: RM
+                    - generic [ref=e168]: Ravi Menon
+                  - generic [ref=e169]: today
+            - link "JOB-1037 Product Designer Flipkart Closed Bengaluru (Onsite) Full-time 2–4 yrs ₹15–22 LPA 7 sourced · 3 in interview · 0 offered AP Anjana Pillai today" [ref=e171] [cursor=pointer]:
+              - /url: /dashboard/jobs/JOB-1037
+              - generic [ref=e173]:
+                - generic [ref=e174]:
+                  - generic [ref=e175]:
+                    - generic [ref=e176]: JOB-1037
+                    - heading "Product Designer" [level=3] [ref=e177]
+                    - generic [ref=e178]:
+                      - img [ref=e179]
+                      - generic [ref=e183]: Flipkart
+                  - generic [ref=e184]: Closed
+                - generic [ref=e185]:
+                  - generic [ref=e186]:
+                    - img [ref=e187]
+                    - generic [ref=e190]: Bengaluru (Onsite)
+                  - generic [ref=e191]:
+                    - img [ref=e192]
+                    - text: Full-time
+                  - generic [ref=e195]:
+                    - img [ref=e196]
+                    - text: 2–4 yrs
+                  - generic [ref=e198]: ₹15–22 LPA
+                - generic [ref=e200]:
+                  - generic [ref=e201]: 7 sourced
+                  - generic [ref=e202]: ·
+                  - generic [ref=e203]: 3 in interview
+                  - generic [ref=e204]: ·
+                  - generic [ref=e205]: 0 offered
+                - generic [ref=e206]:
+                  - generic [ref=e207]:
+                    - generic [ref=e208]: AP
+                    - generic [ref=e209]: Anjana Pillai
+                  - generic [ref=e210]: today
+            - link "JOB-1038 QA Automation Lead Acme Tech Bangalore Open Remote (India) Full-time 5–8 yrs ₹20–28 LPA 8 sourced · 4 in interview · 2 offered KV Kiran Vasudevan today" [ref=e212] [cursor=pointer]:
+              - /url: /dashboard/jobs/JOB-1038
+              - generic [ref=e214]:
+                - generic [ref=e215]:
+                  - generic [ref=e216]:
+                    - generic [ref=e217]: JOB-1038
+                    - heading "QA Automation Lead" [level=3] [ref=e218]
+                    - generic [ref=e219]:
+                      - img [ref=e220]
+                      - generic [ref=e224]: Acme Tech Bangalore
+                  - generic [ref=e225]: Open
+                - generic [ref=e226]:
+                  - generic [ref=e227]:
+                    - img [ref=e228]
+                    - generic [ref=e231]: Remote (India)
+                  - generic [ref=e232]:
+                    - img [ref=e233]
+                    - text: Full-time
+                  - generic [ref=e236]:
+                    - img [ref=e237]
+                    - text: 5–8 yrs
+                  - generic [ref=e239]: ₹20–28 LPA
+                - generic [ref=e241]:
+                  - generic [ref=e242]: 8 sourced
+                  - generic [ref=e243]: ·
+                  - generic [ref=e244]: 4 in interview
+                  - generic [ref=e245]: ·
+                  - generic [ref=e246]: 2 offered
+                - generic [ref=e247]:
+                  - generic [ref=e248]:
+                    - generic [ref=e249]: KV
+                    - generic [ref=e250]: Kiran Vasudevan
+                  - generic [ref=e251]: today
+            - link "JOB-1039 DevOps Engineer Flipkart Paused Bengaluru (Hybrid) Full-time 3–5 yrs ₹16–24 LPA 7 sourced · 2 in interview · 0 offered RM Ravi Menon today" [ref=e253] [cursor=pointer]:
+              - /url: /dashboard/jobs/JOB-1039
+              - generic [ref=e255]:
+                - generic [ref=e256]:
+                  - generic [ref=e257]:
+                    - generic [ref=e258]: JOB-1039
+                    - heading "DevOps Engineer" [level=3] [ref=e259]
+                    - generic [ref=e260]:
+                      - img [ref=e261]
+                      - generic [ref=e265]: Flipkart
+                  - generic [ref=e266]: Paused
+                - generic [ref=e267]:
+                  - generic [ref=e268]:
+                    - img [ref=e269]
+                    - generic [ref=e272]: Bengaluru (Hybrid)
+                  - generic [ref=e273]:
+                    - img [ref=e274]
+                    - text: Full-time
+                  - generic [ref=e277]:
+                    - img [ref=e278]
+                    - text: 3–5 yrs
+                  - generic [ref=e280]: ₹16–24 LPA
+                - generic [ref=e282]:
+                  - generic [ref=e283]: 7 sourced
+                  - generic [ref=e284]: ·
+                  - generic [ref=e285]: 2 in interview
+                  - generic [ref=e286]: ·
+                  - generic [ref=e287]: 0 offered
+                - generic [ref=e288]:
+                  - generic [ref=e289]:
+                    - generic [ref=e290]: RM
+                    - generic [ref=e291]: Ravi Menon
+                  - generic [ref=e292]: today
+            - link "JOB-1040 ML Engineer (NLP) Wipro Open Pune (Hybrid) Full-time 3–6 yrs ₹18–28 LPA 9 sourced · 4 in interview · 1 offered RM Ravi Menon today" [ref=e294] [cursor=pointer]:
+              - /url: /dashboard/jobs/JOB-1040
+              - generic [ref=e296]:
+                - generic [ref=e297]:
+                  - generic [ref=e298]:
+                    - generic [ref=e299]: JOB-1040
+                    - heading "ML Engineer (NLP)" [level=3] [ref=e300]
+                    - generic [ref=e301]:
+                      - img [ref=e302]
+                      - generic [ref=e306]: Wipro
+                  - generic [ref=e307]: Open
+                - generic [ref=e308]:
+                  - generic [ref=e309]:
+                    - img [ref=e310]
+                    - generic [ref=e313]: Pune (Hybrid)
+                  - generic [ref=e314]:
+                    - img [ref=e315]
+                    - text: Full-time
+                  - generic [ref=e318]:
+                    - img [ref=e319]
+                    - text: 3–6 yrs
+                  - generic [ref=e321]: ₹18–28 LPA
+                - generic [ref=e323]:
+                  - generic [ref=e324]: 9 sourced
+                  - generic [ref=e325]: ·
+                  - generic [ref=e326]: 4 in interview
+                  - generic [ref=e327]: ·
+                  - generic [ref=e328]: 1 offered
+                - generic [ref=e329]:
+                  - generic [ref=e330]:
+                    - generic [ref=e331]: RM
+                    - generic [ref=e332]: Ravi Menon
+                  - generic [ref=e333]: today
+            - link "JOB-1041 Full-Stack Developer Acme Tech Bangalore Open Bengaluru (Onsite) Full-time 2–4 yrs ₹14–20 LPA 10 sourced · 4 in interview · 1 offered AP Anjana Pillai today" [ref=e335] [cursor=pointer]:
+              - /url: /dashboard/jobs/JOB-1041
+              - generic [ref=e337]:
+                - generic [ref=e338]:
+                  - generic [ref=e339]:
+                    - generic [ref=e340]: JOB-1041
+                    - heading "Full-Stack Developer" [level=3] [ref=e341]
+                    - generic [ref=e342]:
+                      - img [ref=e343]
+                      - generic [ref=e347]: Acme Tech Bangalore
+                  - generic [ref=e348]: Open
+                - generic [ref=e349]:
+                  - generic [ref=e350]:
+                    - img [ref=e351]
+                    - generic [ref=e354]: Bengaluru (Onsite)
+                  - generic [ref=e355]:
+                    - img [ref=e356]
+                    - text: Full-time
+                  - generic [ref=e359]:
+                    - img [ref=e360]
+                    - text: 2–4 yrs
+                  - generic [ref=e362]: ₹14–20 LPA
+                - generic [ref=e364]:
+                  - generic [ref=e365]: 10 sourced
+                  - generic [ref=e366]: ·
+                  - generic [ref=e367]: 4 in interview
+                  - generic [ref=e368]: ·
+                  - generic [ref=e369]: 1 offered
+                - generic [ref=e370]:
+                  - generic [ref=e371]:
+                    - generic [ref=e372]: AP
+                    - generic [ref=e373]: Anjana Pillai
+                  - generic [ref=e374]: today
+            - link "JOB-1042 Senior Backend Engineer Acme Tech Bangalore Open Bengaluru (Hybrid) Full-time 4–7 yrs ₹22–32 LPA 13 sourced · 5 in interview · 2 offered KV Kiran Vasudevan today" [ref=e376] [cursor=pointer]:
+              - /url: /dashboard/jobs/JOB-1042
+              - generic [ref=e378]:
+                - generic [ref=e379]:
+                  - generic [ref=e380]:
+                    - generic [ref=e381]: JOB-1042
+                    - heading "Senior Backend Engineer" [level=3] [ref=e382]
+                    - generic [ref=e383]:
+                      - img [ref=e384]
+                      - generic [ref=e388]: Acme Tech Bangalore
+                  - generic [ref=e389]: Open
+                - generic [ref=e390]:
+                  - generic [ref=e391]:
+                    - img [ref=e392]
+                    - generic [ref=e395]: Bengaluru (Hybrid)
+                  - generic [ref=e396]:
+                    - img [ref=e397]
+                    - text: Full-time
+                  - generic [ref=e400]:
+                    - img [ref=e401]
+                    - text: 4–7 yrs
+                  - generic [ref=e403]: ₹22–32 LPA
+                - generic [ref=e405]:
+                  - generic [ref=e406]: 13 sourced
+                  - generic [ref=e407]: ·
+                  - generic [ref=e408]: 5 in interview
+                  - generic [ref=e409]: ·
+                  - generic [ref=e410]: 2 offered
+                - generic [ref=e411]:
+                  - generic [ref=e412]:
+                    - generic [ref=e413]: KV
+                    - generic [ref=e414]: Kiran Vasudevan
+                  - generic [ref=e415]: today
+  - region "Notifications alt+T"

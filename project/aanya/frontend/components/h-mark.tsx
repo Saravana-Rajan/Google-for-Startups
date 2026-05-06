@@ -34,9 +34,12 @@ export function HMark({ className, size = 28, glow = false, decorative = true }:
       className={cn("shrink-0", className)}
     >
       <defs>
+        {/* Brand gradient — Figma primary/700 (#1447e6) → warm amber accent
+            (#fe9a00). The amber is taken from Figma amber/500; it's the
+            highest-contrast accent that doesn't fight the deep blue. */}
         <linearGradient id={gradId} x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="hsl(243 75% 59%)" />
-          <stop offset="100%" stopColor="hsl(18 100% 67%)" />
+          <stop offset="0%" stopColor="#1447e6" />
+          <stop offset="100%" stopColor="#fe9a00" />
         </linearGradient>
         {glow && (
           <filter id={blurId} x="-50%" y="-50%" width="200%" height="200%">

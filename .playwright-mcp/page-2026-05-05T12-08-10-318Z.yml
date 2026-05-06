@@ -1,0 +1,225 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary "Sidebar navigation" [ref=e3]:
+      - generic [ref=e4]:
+        - link "HireJays home" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e6]
+          - generic [ref=e10]:
+            - generic [ref=e11]: HireJays
+            - generic [ref=e12]: Recruiter
+        - button "Collapse sidebar" [ref=e13]:
+          - img [ref=e14]
+      - navigation [ref=e18]:
+        - list [ref=e19]:
+          - listitem [ref=e20]:
+            - link "Overview" [ref=e21] [cursor=pointer]:
+              - /url: /dashboard
+              - img [ref=e23]
+              - generic [ref=e28]: Overview
+          - listitem [ref=e29]:
+            - link "Jobs 7" [ref=e30] [cursor=pointer]:
+              - /url: /dashboard/jobs
+              - img [ref=e31]
+              - generic [ref=e34]: Jobs
+              - generic [ref=e35]: "7"
+          - listitem [ref=e36]:
+            - link "Candidates 107" [ref=e37] [cursor=pointer]:
+              - /url: /dashboard/candidates
+              - img [ref=e38]
+              - generic [ref=e43]: Candidates
+              - generic [ref=e44]: "107"
+          - listitem [ref=e45]:
+            - link "Assets" [ref=e46] [cursor=pointer]:
+              - /url: /dashboard/assets
+              - img [ref=e47]
+              - generic [ref=e57]: Assets
+          - listitem [ref=e58]:
+            - link "Agents 15" [ref=e59] [cursor=pointer]:
+              - /url: /dashboard/agents
+              - img [ref=e60]
+              - generic [ref=e63]: Agents
+              - generic [ref=e64]: "15"
+          - listitem [ref=e65]:
+            - link "Insights" [ref=e66] [cursor=pointer]:
+              - /url: /dashboard/insights
+              - img [ref=e67]
+              - generic [ref=e69]: Insights
+          - listitem [ref=e70]:
+            - link "Settings" [ref=e71] [cursor=pointer]:
+              - /url: /dashboard/settings
+              - img [ref=e72]
+              - generic [ref=e75]: Settings
+      - generic [ref=e79]:
+        - generic [ref=e80]: RM
+        - generic [ref=e81]:
+          - generic [ref=e82]: Ravi Menon
+          - generic [ref=e83]: Talent Lead
+    - generic [ref=e84]:
+      - banner [ref=e85]:
+        - generic [ref=e87]:
+          - img
+          - searchbox "Search" [ref=e88]
+          - generic [ref=e89]:
+            - img [ref=e90]
+            - text: K
+        - button "Notifications" [ref=e92]:
+          - img
+      - main [ref=e93]:
+        - generic [ref=e95]:
+          - generic [ref=e96]:
+            - generic [ref=e97]:
+              - heading "Hiring overview" [level=1] [ref=e99]
+              - paragraph [ref=e100]: Tuesday, 5 May 2026 — your agents have been busy. Here's the briefing.
+            - generic [ref=e101]: 15 agents online
+          - generic [ref=e105]:
+            - img [ref=e106]
+            - text: Loading dashboard…
+          - generic [ref=e108]:
+            - generic [ref=e109]:
+              - generic [ref=e111]:
+                - generic [ref=e112]:
+                  - generic [ref=e113]: Pipeline funnel
+                  - generic [ref=e114]: Live counts across all open jobs
+                - generic [ref=e115]: Last 30 days
+              - list "Hiring pipeline funnel" [ref=e117]:
+                - listitem [ref=e118]:
+                  - generic [ref=e119]:
+                    - img [ref=e121]
+                    - generic [ref=e124]:
+                      - generic [ref=e125]: Sourced
+                      - generic [ref=e126]: Sourcer
+                  - generic [ref=e130]: "0"
+                  - generic [ref=e131]: 0%
+                - listitem [ref=e132]:
+                  - generic [ref=e133]:
+                    - img [ref=e135]
+                    - generic [ref=e138]:
+                      - generic [ref=e139]: MCQ
+                      - generic [ref=e140]: MCQ Generator
+                  - generic [ref=e144]: "0"
+                  - generic [ref=e145]: 0%
+                - listitem [ref=e146]:
+                  - generic [ref=e147]:
+                    - img [ref=e149]
+                    - generic [ref=e153]:
+                      - generic [ref=e154]: Coding
+                      - generic [ref=e155]: Coding Evaluator
+                  - generic [ref=e159]: "0"
+                  - generic [ref=e160]: 0%
+                - listitem [ref=e161]:
+                  - generic [ref=e162]:
+                    - img [ref=e164]
+                    - generic [ref=e167]:
+                      - generic [ref=e168]: Tech-1
+                      - generic [ref=e169]: Arjun
+                  - generic [ref=e173]: "0"
+                  - generic [ref=e174]: 0%
+                - listitem [ref=e175]:
+                  - generic [ref=e176]:
+                    - img [ref=e178]
+                    - generic [ref=e181]:
+                      - generic [ref=e182]: Tech-2
+                      - generic [ref=e183]: Vikram
+                  - generic [ref=e187]: "0"
+                  - generic [ref=e188]: 0%
+                - listitem [ref=e189]:
+                  - generic [ref=e190]:
+                    - img [ref=e192]
+                    - generic [ref=e194]:
+                      - generic [ref=e195]: HR
+                      - generic [ref=e196]: Ananya
+                  - generic [ref=e200]: "0"
+                  - generic [ref=e201]: 0%
+                - listitem [ref=e202]:
+                  - generic [ref=e203]:
+                    - img [ref=e205]
+                    - generic [ref=e208]:
+                      - generic [ref=e209]: Offered
+                      - generic [ref=e210]: Offer Generator
+                  - generic [ref=e214]: "0"
+                  - generic [ref=e215]: 0%
+                - listitem [ref=e216]:
+                  - generic [ref=e217]:
+                    - img [ref=e219]
+                    - generic [ref=e225]:
+                      - generic [ref=e226]: Hired
+                      - generic [ref=e227]: Onboarding
+                  - generic [ref=e231]: "0"
+                  - generic [ref=e232]: 0%
+            - generic [ref=e233]:
+              - generic [ref=e234]:
+                - generic [ref=e235]: Activity
+                - generic [ref=e236]: Last 24 hours — attributed to agents
+              - list [ref=e238]:
+                - listitem [ref=e239]:
+                  - generic [ref=e242]: H
+                  - generic [ref=e243]:
+                    - generic [ref=e244]:
+                      - generic [ref=e245]: HireJays
+                      - generic [ref=e246]: 2 min ago
+                    - paragraph [ref=e247]: Scored 5 new resumes for Senior Backend Engineer
+                - listitem [ref=e248]:
+                  - generic [ref=e251]: CD
+                  - generic [ref=e252]:
+                    - generic [ref=e253]:
+                      - generic [ref=e254]: Cheat Detector
+                      - generic [ref=e255]: 12 min ago
+                    - paragraph [ref=e256]: "Flagged candidate #122 (Rohit Verma) for tab-switching during MCQ"
+                - listitem [ref=e257]:
+                  - generic [ref=e260]: S
+                  - generic [ref=e261]:
+                    - generic [ref=e262]:
+                      - generic [ref=e263]: Sourcer
+                      - generic [ref=e264]: 28 min ago
+                    - paragraph [ref=e265]: Pulled 14 candidates from Naukri for Full-Stack Developer role
+                - listitem [ref=e266]:
+                  - generic [ref=e269]: CE
+                  - generic [ref=e270]:
+                    - generic [ref=e271]:
+                      - generic [ref=e272]: Coding Evaluator
+                      - generic [ref=e273]: 44 min ago
+                    - paragraph [ref=e274]: Auto-graded Karthik Iyer's coding test — 87/100
+                - listitem [ref=e275]:
+                  - generic [ref=e278]: S
+                  - generic [ref=e279]:
+                    - generic [ref=e280]:
+                      - generic [ref=e281]: Scheduler
+                      - generic [ref=e282]: 1 hr ago
+                    - paragraph [ref=e283]: Arjun (Tech-1) booked for Karthik Iyer at 11:00 IST tomorrow
+                - listitem [ref=e284]:
+                  - generic [ref=e287]: OG
+                  - generic [ref=e288]:
+                    - generic [ref=e289]:
+                      - generic [ref=e290]: Offer Generator
+                      - generic [ref=e291]: 2 hr ago
+                    - paragraph [ref=e292]: Drafted offer letter for Anjali Reddy at ₹18.5 LPA
+                - listitem [ref=e293]:
+                  - generic [ref=e296]: AM
+                  - generic [ref=e297]:
+                    - generic [ref=e298]:
+                      - generic [ref=e299]: Asset Manager
+                      - generic [ref=e300]: 2 hr ago
+                    - paragraph [ref=e301]: Reserved MacBook Pro M3 + Logitech MX Master for Anjali Reddy
+                - listitem [ref=e302]:
+                  - generic [ref=e305]: BK
+                  - generic [ref=e306]:
+                    - generic [ref=e307]:
+                      - generic [ref=e308]: Bank KYC
+                      - generic [ref=e309]: 3 hr ago
+                    - paragraph [ref=e310]: Verified Rahul Mehta's bank passbook against PAN — match
+                - listitem [ref=e311]:
+                  - generic [ref=e314]: HI
+                  - generic [ref=e315]:
+                    - generic [ref=e316]:
+                      - generic [ref=e317]: HR Interviewer
+                      - generic [ref=e318]: 4 hr ago
+                    - paragraph [ref=e319]: Ananya completed HR round with Kavya Iyer — recommend hire
+                - listitem [ref=e320]:
+                  - generic [ref=e323]: "N"
+                  - generic [ref=e324]:
+                    - generic [ref=e325]:
+                      - generic [ref=e326]: Notifier
+                      - generic [ref=e327]: 5 hr ago
+                    - paragraph [ref=e328]: Sent WhatsApp reminder to 3 candidates for upcoming Tech-2 rounds
+  - region "Notifications alt+T"

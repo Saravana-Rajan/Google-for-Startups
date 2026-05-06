@@ -41,18 +41,19 @@ const stageMeta: Record<
   Hired: { label: "Hired", icon: PartyPopper, agent: "Onboarding" },
 };
 
-// Indigo → coral gradient stops along the 8 stages.
+// Brand blue → amber gradient stops along the 8 stages — mirrors the brand
+// gradient (primary #1447e6 → accent #fe9a00) so the funnel reads as one
+// continuous flow, not eight unrelated colors.
 function stageColor(idx: number, total: number): { from: string; to: string } {
-  // simple interpolation via Tailwind classes — chosen palette feels designed.
   const palette = [
-    { from: "from-indigo-500", to: "to-indigo-600" },     // Sourced
-    { from: "from-violet-500", to: "to-indigo-500" },     // MCQ
-    { from: "from-fuchsia-500", to: "to-violet-500" },    // Coding
-    { from: "from-pink-500", to: "to-fuchsia-500" },      // Tech1
-    { from: "from-rose-500", to: "to-pink-500" },         // Tech2
-    { from: "from-orange-500", to: "to-rose-500" },       // HR
+    { from: "from-blue-700", to: "to-blue-800" },         // Sourced
+    { from: "from-blue-600", to: "to-blue-700" },         // MCQ
+    { from: "from-blue-500", to: "to-blue-600" },         // Coding
+    { from: "from-cyan-500", to: "to-blue-500" },         // Tech1
+    { from: "from-teal-500", to: "to-cyan-500" },         // Tech2
+    { from: "from-emerald-500", to: "to-teal-500" },      // HR
     { from: "from-amber-500", to: "to-orange-500" },      // Offered
-    { from: "from-emerald-500", to: "to-teal-500" },      // Hired
+    { from: "from-orange-500", to: "to-amber-400" },      // Hired
   ];
   return palette[Math.min(idx, palette.length - 1)] ?? palette[total - 1];
 }

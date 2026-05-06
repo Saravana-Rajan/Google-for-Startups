@@ -1,10 +1,10 @@
 /**
- * @fileoverview Root layout — loads brand fonts (Plus Jakarta Sans for display,
- * Inter for UI, JetBrains Mono for code), wires up theme + query providers,
- * and sets the global metadata.
+ * @fileoverview Root layout — loads brand fonts (Inter for both display + UI
+ * per the Figma design system, JetBrains Mono for code), wires up theme +
+ * query providers, and sets the global metadata.
  */
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 
@@ -13,13 +13,6 @@ const inter = Inter({
   display: "swap",
   variable: "--font-inter",
   weight: ["400", "500", "600", "700"],
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-display-jakarta",
-  weight: ["500", "600", "700", "800"],
 });
 
 const jetbrains = JetBrains_Mono({
@@ -40,7 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${jakarta.variable} ${jetbrains.variable}`}
+      className={`${inter.variable} ${jetbrains.variable}`}
     >
       <body className="min-h-screen bg-background text-foreground antialiased font-sans">
         <Providers>{children}</Providers>

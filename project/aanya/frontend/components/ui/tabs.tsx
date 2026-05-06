@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Tabs primitive — matches Figma node 1149:34385. Uses the
+ * Figma bg-neutral-tertiary (#f3f4f6) tablist surface with rounded-base
+ * (12px) corners, and the active trigger flips to bg (white) + shadow-xs +
+ * text-heading. Inactive triggers use text-body-subtle.
+ */
 "use client";
 
 import * as React from "react";
@@ -13,7 +19,7 @@ const TabsList = React.forwardRef<
   <TabsPrimitive.List
     ref={ref}
     className={cn(
-      "inline-flex h-9 items-center justify-center rounded-lg bg-muted p-1 text-muted-foreground",
+      "inline-flex h-10 items-center justify-center rounded-base bg-[var(--color-bg-neutral-tertiary)] p-1 text-body-subtle",
       className
     )}
     {...props}
@@ -28,7 +34,7 @@ const TabsTrigger = React.forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      "inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow",
+      "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium leading-5 ring-offset-background transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:text-heading data-[state=active]:bg-card data-[state=active]:text-heading data-[state=active]:shadow-xs",
       className
     )}
     {...props}
@@ -43,7 +49,7 @@ const TabsContent = React.forwardRef<
   <TabsPrimitive.Content
     ref={ref}
     className={cn(
-      "mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+      "mt-3 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
       className
     )}
     {...props}

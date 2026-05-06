@@ -1,0 +1,443 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary "Sidebar navigation" [ref=e3]:
+      - generic [ref=e4]:
+        - link "HireJays home" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e6]
+          - generic [ref=e10]:
+            - generic [ref=e11]: HireJays
+            - generic [ref=e12]: Recruiter
+        - button "Collapse sidebar" [ref=e13]:
+          - img [ref=e14]
+      - navigation [ref=e18]:
+        - list [ref=e19]:
+          - listitem [ref=e20]:
+            - link "Overview" [ref=e21] [cursor=pointer]:
+              - /url: /dashboard
+              - img [ref=e23]
+              - generic [ref=e28]: Overview
+          - listitem [ref=e29]:
+            - link "Jobs 7" [ref=e30] [cursor=pointer]:
+              - /url: /dashboard/jobs
+              - img [ref=e31]
+              - generic [ref=e34]: Jobs
+              - generic [ref=e35]: "7"
+          - listitem [ref=e36]:
+            - link "Candidates 107" [ref=e37] [cursor=pointer]:
+              - /url: /dashboard/candidates
+              - img [ref=e38]
+              - generic [ref=e43]: Candidates
+              - generic [ref=e44]: "107"
+          - listitem [ref=e45]:
+            - link "Assets" [ref=e46] [cursor=pointer]:
+              - /url: /dashboard/assets
+              - img [ref=e47]
+              - generic [ref=e57]: Assets
+          - listitem [ref=e58]:
+            - link "Agents 15" [ref=e59] [cursor=pointer]:
+              - /url: /dashboard/agents
+              - img [ref=e60]
+              - generic [ref=e63]: Agents
+              - generic [ref=e64]: "15"
+          - listitem [ref=e65]:
+            - link "Insights" [ref=e66] [cursor=pointer]:
+              - /url: /dashboard/insights
+              - img [ref=e67]
+              - generic [ref=e69]: Insights
+          - listitem [ref=e70]:
+            - link "Settings" [ref=e71] [cursor=pointer]:
+              - /url: /dashboard/settings
+              - img [ref=e72]
+              - generic [ref=e75]: Settings
+      - generic [ref=e79]:
+        - generic [ref=e80]: RM
+        - generic [ref=e81]:
+          - generic [ref=e82]: Ravi Menon
+          - generic [ref=e83]: Talent Lead
+    - generic [ref=e84]:
+      - banner [ref=e85]:
+        - generic [ref=e87]:
+          - img
+          - searchbox "Search" [ref=e88]
+          - generic [ref=e89]:
+            - img [ref=e90]
+            - text: K
+        - button "Notifications" [ref=e92]:
+          - img
+      - main [ref=e93]:
+        - generic [ref=e95]:
+          - generic [ref=e96]:
+            - generic [ref=e97]:
+              - heading "Hiring overview" [level=1] [ref=e99]
+              - paragraph [ref=e100]: Tuesday, 5 May 2026 — your agents have been busy. Here's the briefing.
+            - generic [ref=e101]:
+              - generic [ref=e102]: 15 agents online
+              - link "New Job" [ref=e106] [cursor=pointer]:
+                - /url: /dashboard/jobs/new
+                - img
+                - text: New Job
+          - generic [ref=e107]:
+            - link "Active Jobs Sparkline trend 0 +2 this week" [ref=e109] [cursor=pointer]:
+              - /url: /dashboard/jobs
+              - generic [ref=e111]:
+                - generic [ref=e112]:
+                  - generic [ref=e113]:
+                    - img [ref=e115]
+                    - generic [ref=e118]: Active Jobs
+                  - img "Sparkline trend" [ref=e119]
+                - generic [ref=e123]:
+                  - generic [ref=e125]: "0"
+                  - generic [ref=e126]:
+                    - img [ref=e127]
+                    - text: "+2"
+                - generic [ref=e130]: this week
+            - link "Candidates in Pipeline Sparkline trend 0 +18 this week" [ref=e132] [cursor=pointer]:
+              - /url: /dashboard/candidates
+              - generic [ref=e134]:
+                - generic [ref=e135]:
+                  - generic [ref=e136]:
+                    - img [ref=e138]
+                    - generic [ref=e143]: Candidates in Pipeline
+                  - img "Sparkline trend" [ref=e144]
+                - generic [ref=e148]:
+                  - generic [ref=e150]: "0"
+                  - generic [ref=e151]:
+                    - img [ref=e152]
+                    - text: "+18"
+                - generic [ref=e155]: this week
+            - link "Hires This Month Sparkline trend 0 +1 vs last month" [ref=e157] [cursor=pointer]:
+              - /url: /dashboard/insights
+              - generic [ref=e159]:
+                - generic [ref=e160]:
+                  - generic [ref=e161]:
+                    - img [ref=e163]
+                    - generic [ref=e166]: Hires This Month
+                  - img "Sparkline trend" [ref=e167]
+                - generic [ref=e171]:
+                  - generic [ref=e173]: "0"
+                  - generic [ref=e174]:
+                    - img [ref=e175]
+                    - text: "+1"
+                - generic [ref=e178]: vs last month
+            - link "Avg Days-to-Hire Sparkline trend 0 −3d improving" [ref=e180] [cursor=pointer]:
+              - /url: /dashboard/insights
+              - generic [ref=e182]:
+                - generic [ref=e183]:
+                  - generic [ref=e184]:
+                    - img [ref=e186]
+                    - generic [ref=e189]: Avg Days-to-Hire
+                  - img "Sparkline trend" [ref=e190]
+                - generic [ref=e194]:
+                  - generic [ref=e196]: "0"
+                  - generic [ref=e197]:
+                    - img [ref=e198]
+                    - text: −3d
+                - generic [ref=e201]: improving
+          - generic [ref=e202]:
+            - generic [ref=e203]:
+              - generic [ref=e205]:
+                - generic [ref=e206]:
+                  - generic [ref=e207]: Pipeline funnel
+                  - generic [ref=e208]: Click a stage to drill into candidates
+                - generic [ref=e209]: Last 30 days
+              - list "Hiring pipeline funnel" [ref=e211]:
+                - listitem [ref=e212]:
+                  - generic [ref=e213]:
+                    - img [ref=e215]
+                    - generic [ref=e218]:
+                      - generic [ref=e219]: Sourced
+                      - generic [ref=e220]: Sourcer
+                  - generic [ref=e224]: "0"
+                  - generic [ref=e225]: 100%
+                - listitem [ref=e226]:
+                  - generic [ref=e227]:
+                    - img [ref=e229]
+                    - generic [ref=e232]:
+                      - generic [ref=e233]: MCQ
+                      - generic [ref=e234]: MCQ Generator
+                  - generic [ref=e238]: "0"
+                  - generic [ref=e239]: 60%
+                - listitem [ref=e240]:
+                  - generic [ref=e241]:
+                    - img [ref=e243]
+                    - generic [ref=e247]:
+                      - generic [ref=e248]: Coding
+                      - generic [ref=e249]: Coding Evaluator
+                  - generic [ref=e253]: "0"
+                  - generic [ref=e254]: 30%
+                - listitem [ref=e255]:
+                  - generic [ref=e256]:
+                    - img [ref=e258]
+                    - generic [ref=e261]:
+                      - generic [ref=e262]: Tech-1
+                      - generic [ref=e263]: Arjun
+                  - generic [ref=e267]: "0"
+                  - generic [ref=e268]: 17%
+                - listitem [ref=e269]:
+                  - generic [ref=e270]:
+                    - img [ref=e272]
+                    - generic [ref=e275]:
+                      - generic [ref=e276]: Tech-2
+                      - generic [ref=e277]: Vikram
+                  - generic [ref=e281]: "0"
+                  - generic [ref=e282]: 9%
+                - listitem [ref=e283]:
+                  - generic [ref=e284]:
+                    - img [ref=e286]
+                    - generic [ref=e288]:
+                      - generic [ref=e289]: HR
+                      - generic [ref=e290]: Ananya
+                  - generic [ref=e294]: "0"
+                  - generic [ref=e295]: 6%
+                - listitem [ref=e296]:
+                  - generic [ref=e297]:
+                    - img [ref=e299]
+                    - generic [ref=e302]:
+                      - generic [ref=e303]: Offered
+                      - generic [ref=e304]: Offer Generator
+                  - generic [ref=e308]: "0"
+                  - generic [ref=e309]: 4%
+                - listitem [ref=e310]:
+                  - generic [ref=e311]:
+                    - img [ref=e313]
+                    - generic [ref=e319]:
+                      - generic [ref=e320]: Hired
+                      - generic [ref=e321]: Onboarding
+                  - generic [ref=e325]: "0"
+                  - generic [ref=e326]: 2%
+            - generic [ref=e327]:
+              - generic [ref=e328]:
+                - generic [ref=e329]:
+                  - text: Today's queue
+                  - generic [ref=e330]: 2 urgent
+                - generic [ref=e331]: Items waiting for your action
+              - list [ref=e333]:
+                - listitem [ref=e334]:
+                  - link "3 candidates need Tech-1 feedback Karthik Iyer, Rahul Khanna, Ishita Banerjee" [ref=e335] [cursor=pointer]:
+                    - /url: /dashboard/candidates
+                    - img [ref=e337]
+                    - generic [ref=e339]:
+                      - generic [ref=e340]: 3 candidates need Tech-1 feedback
+                      - generic [ref=e341]: Karthik Iyer, Rahul Khanna, Ishita Banerjee
+                    - img [ref=e342]
+                - listitem [ref=e344]:
+                  - link "Anjali Reddy's offer expires tomorrow ₹18.5 LPA · Full-Stack Developer · Zerodha" [ref=e345] [cursor=pointer]:
+                    - /url: /dashboard/candidates/CAND-203
+                    - img [ref=e347]
+                    - generic [ref=e350]:
+                      - generic [ref=e351]: Anjali Reddy's offer expires tomorrow
+                      - generic [ref=e352]: ₹18.5 LPA · Full-Stack Developer · Zerodha
+                    - img [ref=e353]
+                - listitem [ref=e355]:
+                  - link "Kavya Iyer's offer expires in 3 days ₹26 LPA · QA Automation Lead · Freshworks" [ref=e356] [cursor=pointer]:
+                    - /url: /dashboard/candidates/CAND-205
+                    - img [ref=e358]
+                    - generic [ref=e361]:
+                      - generic [ref=e362]: Kavya Iyer's offer expires in 3 days
+                      - generic [ref=e363]: ₹26 LPA · QA Automation Lead · Freshworks
+                    - img [ref=e364]
+                - listitem [ref=e366]:
+                  - link "Cheat-flag review for Rohit Verma Tab-switched 14× during MCQ — needs human call" [ref=e367] [cursor=pointer]:
+                    - /url: /dashboard/candidates/CAND-210
+                    - img [ref=e369]
+                    - generic [ref=e371]:
+                      - generic [ref=e372]: Cheat-flag review for Rohit Verma
+                      - generic [ref=e373]: Tab-switched 14× during MCQ — needs human call
+                    - img [ref=e374]
+                - listitem [ref=e376]:
+                  - link "Approve sourcing budget for ML Engineer Estimated ₹12,000 across LinkedIn + Naukri" [ref=e377] [cursor=pointer]:
+                    - /url: /dashboard/jobs/JOB-1040
+                    - img [ref=e379]
+                    - generic [ref=e381]:
+                      - generic [ref=e382]: Approve sourcing budget for ML Engineer
+                      - generic [ref=e383]: Estimated ₹12,000 across LinkedIn + Naukri
+                    - img [ref=e384]
+          - generic [ref=e386]:
+            - generic [ref=e388]:
+              - generic [ref=e389]:
+                - generic [ref=e390]: Live agent activity
+                - generic [ref=e394]: Real-time event stream — new events arrive every few seconds
+              - link "Open agent console" [ref=e395] [cursor=pointer]:
+                - /url: /dashboard/agents
+                - text: Open agent console
+                - img
+            - list [ref=e397]:
+              - listitem [ref=e398]:
+                - generic [ref=e401]: S
+                - generic [ref=e402]:
+                  - generic [ref=e403]:
+                    - generic [ref=e404]: Sourcer
+                    - generic [ref=e405]: Just now
+                  - paragraph [ref=e406]: Pulled 14 candidates from LinkedIn
+              - listitem [ref=e407]:
+                - generic [ref=e410]: S
+                - generic [ref=e411]:
+                  - generic [ref=e412]:
+                    - generic [ref=e413]: Sourcer → Resume Scorer
+                    - generic [ref=e414]: Just now
+                  - paragraph [ref=e415]: Handed off 14 profiles for scoring
+              - listitem [ref=e416]:
+                - generic [ref=e419]: RS
+                - generic [ref=e420]:
+                  - generic [ref=e421]:
+                    - generic [ref=e422]: Resume Scorer
+                    - generic [ref=e423]: 30s ago
+                  - paragraph [ref=e424]: Scored 14 resumes — 5 above threshold
+              - listitem [ref=e425]:
+                - generic [ref=e428]: RS
+                - generic [ref=e429]:
+                  - generic [ref=e430]:
+                    - generic [ref=e431]: Resume Scorer → MCQ Generator
+                    - generic [ref=e432]: 30s ago
+                  - paragraph [ref=e433]: Triggered MCQ generation for 5 candidates
+              - listitem [ref=e434]:
+                - generic [ref=e437]: MG
+                - generic [ref=e438]:
+                  - generic [ref=e439]:
+                    - generic [ref=e440]: MCQ Generator
+                    - generic [ref=e441]: 1m ago
+                  - paragraph [ref=e442]: Generated 30 questions for Aditya Nair
+              - listitem [ref=e443]:
+                - generic [ref=e446]: CD
+                - generic [ref=e447]:
+                  - generic [ref=e448]:
+                    - generic [ref=e449]: Cheat Detector
+                    - generic [ref=e450]: 1m ago
+                  - paragraph [ref=e451]: Monitoring 4 active sessions
+              - listitem [ref=e452]:
+                - generic [ref=e455]: CE
+                - generic [ref=e456]:
+                  - generic [ref=e457]:
+                    - generic [ref=e458]: Coding Evaluator
+                    - generic [ref=e459]: 2m ago
+                  - paragraph [ref=e460]: Auto-graded Karthik Iyer at 92/100
+              - listitem [ref=e461]:
+                - generic [ref=e464]: CE
+                - generic [ref=e465]:
+                  - generic [ref=e466]:
+                    - generic [ref=e467]: Coding Evaluator → Scheduler
+                    - generic [ref=e468]: 2m ago
+                  - paragraph [ref=e469]: Requested Tech-1 booking for Karthik
+              - listitem [ref=e470]:
+                - generic [ref=e473]: S
+                - generic [ref=e474]:
+                  - generic [ref=e475]:
+                    - generic [ref=e476]: Scheduler
+                    - generic [ref=e477]: 2m ago
+                  - paragraph [ref=e478]: Booked Arjun (Tech-1) at 11:00 IST tomorrow
+              - listitem [ref=e479]:
+                - generic [ref=e482]: "N"
+                - generic [ref=e483]:
+                  - generic [ref=e484]:
+                    - generic [ref=e485]: Notifier
+                    - generic [ref=e486]: 3m ago
+                  - paragraph [ref=e487]: Sent WhatsApp + email confirmation
+          - generic [ref=e488]:
+            - generic [ref=e490]:
+              - generic [ref=e491]:
+                - generic [ref=e492]: Active jobs snapshot
+                - generic [ref=e493]: 4 open roles
+              - link "View all" [ref=e494] [cursor=pointer]:
+                - /url: /dashboard/jobs
+                - text: View all
+                - img
+            - generic [ref=e496]:
+              - link "JOB-1042 Senior Backend Engineer open Bengaluru (Hybrid) 47 ₹22-32 LPA" [ref=e498] [cursor=pointer]:
+                - /url: /dashboard/jobs/JOB-1042
+                - generic [ref=e499]:
+                  - generic [ref=e500]:
+                    - generic [ref=e501]: JOB-1042
+                    - generic [ref=e502]: Senior Backend Engineer
+                  - generic [ref=e503]: open
+                - generic [ref=e504]:
+                  - img [ref=e505]
+                  - text: Bengaluru (Hybrid)
+                - generic [ref=e508]:
+                  - generic [ref=e509]:
+                    - img [ref=e510]
+                    - text: "47"
+                  - generic [ref=e515]: ₹22-32 LPA
+              - link "JOB-1041 Full-Stack Developer open Bengaluru (Onsite) 33 ₹14-20 LPA" [ref=e517] [cursor=pointer]:
+                - /url: /dashboard/jobs/JOB-1041
+                - generic [ref=e518]:
+                  - generic [ref=e519]:
+                    - generic [ref=e520]: JOB-1041
+                    - generic [ref=e521]: Full-Stack Developer
+                  - generic [ref=e522]: open
+                - generic [ref=e523]:
+                  - img [ref=e524]
+                  - text: Bengaluru (Onsite)
+                - generic [ref=e527]:
+                  - generic [ref=e528]:
+                    - img [ref=e529]
+                    - text: "33"
+                  - generic [ref=e534]: ₹14-20 LPA
+              - link "JOB-1040 ML Engineer (NLP) open Pune (Hybrid) 19 ₹18-28 LPA" [ref=e536] [cursor=pointer]:
+                - /url: /dashboard/jobs/JOB-1040
+                - generic [ref=e537]:
+                  - generic [ref=e538]:
+                    - generic [ref=e539]: JOB-1040
+                    - generic [ref=e540]: ML Engineer (NLP)
+                  - generic [ref=e541]: open
+                - generic [ref=e542]:
+                  - img [ref=e543]
+                  - text: Pune (Hybrid)
+                - generic [ref=e546]:
+                  - generic [ref=e547]:
+                    - img [ref=e548]
+                    - text: "19"
+                  - generic [ref=e553]: ₹18-28 LPA
+              - link "JOB-1038 QA Automation Lead open Remote (India) 11 ₹20-28 LPA" [ref=e555] [cursor=pointer]:
+                - /url: /dashboard/jobs/JOB-1038
+                - generic [ref=e556]:
+                  - generic [ref=e557]:
+                    - generic [ref=e558]: JOB-1038
+                    - generic [ref=e559]: QA Automation Lead
+                  - generic [ref=e560]: open
+                - generic [ref=e561]:
+                  - img [ref=e562]
+                  - text: Remote (India)
+                - generic [ref=e565]:
+                  - generic [ref=e566]:
+                    - img [ref=e567]
+                    - text: "11"
+                  - generic [ref=e572]: ₹20-28 LPA
+          - generic [ref=e573]:
+            - generic [ref=e574]:
+              - generic [ref=e575]:
+                - heading "AI insights" [level=2] [ref=e576]
+                - img [ref=e577]
+              - link "Full analytics" [ref=e579] [cursor=pointer]:
+                - /url: /dashboard/insights
+                - text: Full analytics
+                - img
+            - generic [ref=e580]:
+              - generic [ref=e583]:
+                - generic [ref=e584]:
+                  - img [ref=e586]
+                  - heading "Sourcing for Senior Backend Engineer is slow" [level=3] [ref=e589]
+                - paragraph [ref=e590]: Only 47 candidates after 23 days vs the usual 80+. Loosening the location filter to include Pune & Hyderabad could surface 32+ more profiles.
+                - link "Review filters" [ref=e591] [cursor=pointer]:
+                  - /url: /dashboard/jobs/JOB-1042
+                  - text: Review filters
+                  - img
+              - generic [ref=e594]:
+                - generic [ref=e595]:
+                  - img [ref=e597]
+                  - heading "Vikram's Tech-2 pass-rate dropped to 42%" [level=3] [ref=e600]
+                - paragraph [ref=e601]: Down from 61% last month. The new system-design questions may be calibrated too hard. Recommend reviewing the question bank.
+                - link "Open agent logs" [ref=e602] [cursor=pointer]:
+                  - /url: /dashboard/agents
+                  - text: Open agent logs
+                  - img
+              - generic [ref=e605]:
+                - generic [ref=e606]:
+                  - img [ref=e608]
+                  - heading "Average days-to-hire down 23% this month" [level=3] [ref=e611]
+                - paragraph [ref=e612]: Faster Tech-1 → Tech-2 turnaround thanks to Scheduler agent's smart-batching. 18 days now vs 23 in March.
+                - link "View analytics" [ref=e613] [cursor=pointer]:
+                  - /url: /dashboard/insights
+                  - text: View analytics
+                  - img
+  - region "Notifications alt+T"

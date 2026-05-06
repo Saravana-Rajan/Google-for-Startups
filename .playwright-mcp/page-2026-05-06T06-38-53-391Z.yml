@@ -1,0 +1,255 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary "Sidebar navigation" [ref=e3]:
+      - generic [ref=e4]:
+        - link "HireJays home" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e6]
+          - generic [ref=e10]:
+            - generic [ref=e11]: HireJays
+            - generic [ref=e12]: Recruiter
+        - button "Collapse sidebar" [ref=e13]:
+          - img [ref=e14]
+      - navigation [ref=e18]:
+        - list [ref=e19]:
+          - listitem [ref=e20]:
+            - link "Overview" [ref=e21] [cursor=pointer]:
+              - /url: /dashboard
+              - img [ref=e22]
+              - generic [ref=e27]: Overview
+          - listitem [ref=e28]:
+            - link "Jobs 7" [ref=e29] [cursor=pointer]:
+              - /url: /dashboard/jobs
+              - img [ref=e30]
+              - generic [ref=e33]: Jobs
+              - generic [ref=e34]: "7"
+          - listitem [ref=e35]:
+            - link "Candidates 107" [ref=e36] [cursor=pointer]:
+              - /url: /dashboard/candidates
+              - img [ref=e37]
+              - generic [ref=e42]: Candidates
+              - generic [ref=e43]: "107"
+          - listitem [ref=e44]:
+            - link "Assets" [ref=e45] [cursor=pointer]:
+              - /url: /dashboard/assets
+              - img [ref=e47]
+              - generic [ref=e57]: Assets
+          - listitem [ref=e58]:
+            - link "Agents 15" [ref=e59] [cursor=pointer]:
+              - /url: /dashboard/agents
+              - img [ref=e60]
+              - generic [ref=e63]: Agents
+              - generic [ref=e64]: "15"
+          - listitem [ref=e65]:
+            - link "Insights" [ref=e66] [cursor=pointer]:
+              - /url: /dashboard/insights
+              - img [ref=e67]
+              - generic [ref=e69]: Insights
+          - listitem [ref=e70]:
+            - link "Settings" [ref=e71] [cursor=pointer]:
+              - /url: /dashboard/settings
+              - img [ref=e72]
+              - generic [ref=e75]: Settings
+      - generic [ref=e79]:
+        - generic [ref=e80]: RM
+        - generic [ref=e81]:
+          - generic [ref=e82]: Ravi Menon
+          - generic [ref=e83]: Talent Lead
+    - generic [ref=e84]:
+      - banner [ref=e85]:
+        - generic [ref=e87]:
+          - img
+          - searchbox "Search" [ref=e88]
+          - generic [ref=e89]:
+            - img [ref=e90]
+            - text: K
+        - button "Notifications" [ref=e92]:
+          - img
+      - main [ref=e93]:
+        - generic [ref=e95]:
+          - generic [ref=e96]:
+            - generic [ref=e97]:
+              - heading "Asset inventory" [level=1] [ref=e99]
+              - paragraph [ref=e100]: Provisioned and tracked by the Asset Manager agent
+            - button "Add Asset" [ref=e101]:
+              - img
+              - text: Add Asset
+          - generic [ref=e102]:
+            - img [ref=e103]
+            - text: Loading inventory…
+          - generic [ref=e105]:
+            - generic [ref=e106]:
+              - button "All" [ref=e107]
+              - button "Available" [ref=e108]
+              - button "Assigned" [ref=e109]
+              - button "In Repair" [ref=e110]
+            - textbox "Search assets" [ref=e111]:
+              - /placeholder: Search serial or model…
+          - generic [ref=e112]:
+            - generic [ref=e115]:
+              - generic [ref=e116]:
+                - img [ref=e118]
+                - generic [ref=e120]:
+                  - generic [ref=e121]:
+                    - generic [ref=e122]: Available
+                    - generic [ref=e123]: MBP14-2024-001
+                  - generic [ref=e124]: MacBook Pro 14" M3 Pro
+                  - generic [ref=e125]: Purchased 10/01/2026
+              - generic [ref=e126]:
+                - combobox "Assign MacBook Pro 14\" M3 Pro" [ref=e127]:
+                  - generic [ref=e128]:
+                    - img [ref=e129]
+                    - text: Assign to candidate…
+                  - img [ref=e132]
+                - combobox [ref=e134]
+            - generic [ref=e137]:
+              - generic [ref=e138]:
+                - img [ref=e140]
+                - generic [ref=e142]:
+                  - generic [ref=e143]:
+                    - generic [ref=e144]: Assigned
+                    - generic [ref=e145]: MBP14-2024-002
+                  - generic [ref=e146]: MacBook Pro 14" M3 Pro
+                  - generic [ref=e147]: Purchased 10/01/2026
+              - generic [ref=e149]:
+                - generic [ref=e150]: Assigned to
+                - generic [ref=e151]: Anjali Reddy
+            - generic [ref=e154]:
+              - generic [ref=e155]:
+                - img [ref=e157]
+                - generic [ref=e159]:
+                  - generic [ref=e160]:
+                    - generic [ref=e161]: Available
+                    - generic [ref=e162]: DELL-XPS-15-031
+                  - generic [ref=e163]: Dell XPS 15 9530
+                  - generic [ref=e164]: Purchased 12/02/2026
+              - generic [ref=e165]:
+                - combobox "Assign Dell XPS 15 9530" [ref=e166]:
+                  - generic [ref=e167]:
+                    - img [ref=e168]
+                    - text: Assign to candidate…
+                  - img [ref=e171]
+                - combobox [ref=e173]
+            - generic [ref=e176]:
+              - generic [ref=e177]:
+                - img [ref=e179]
+                - generic [ref=e181]:
+                  - generic [ref=e182]:
+                    - generic [ref=e183]: Repair
+                    - generic [ref=e184]: TPX1C-G11-019
+                  - generic [ref=e185]: ThinkPad X1 Carbon Gen 11
+                  - generic [ref=e186]: Purchased 20/11/2025
+              - generic [ref=e188]: Currently in repair
+            - generic [ref=e191]:
+              - generic [ref=e192]:
+                - img [ref=e194]
+                - generic [ref=e196]:
+                  - generic [ref=e197]:
+                    - generic [ref=e198]: Assigned
+                    - generic [ref=e199]: MX3S-2024-118
+                  - generic [ref=e200]: Logitech MX Master 3S
+                  - generic [ref=e201]: Purchased 10/01/2026
+              - generic [ref=e203]:
+                - generic [ref=e204]: Assigned to
+                - generic [ref=e205]: Anjali Reddy
+            - generic [ref=e208]:
+              - generic [ref=e209]:
+                - img [ref=e211]
+                - generic [ref=e213]:
+                  - generic [ref=e214]:
+                    - generic [ref=e215]: Available
+                    - generic [ref=e216]: MX3S-2024-119
+                  - generic [ref=e217]: Logitech MX Master 3S
+                  - generic [ref=e218]: Purchased 10/01/2026
+              - generic [ref=e219]:
+                - combobox "Assign Logitech MX Master 3S" [ref=e220]:
+                  - generic [ref=e221]:
+                    - img [ref=e222]
+                    - text: Assign to candidate…
+                  - img [ref=e225]
+                - combobox [ref=e227]
+            - generic [ref=e230]:
+              - generic [ref=e231]:
+                - img [ref=e233]
+                - generic [ref=e235]:
+                  - generic [ref=e236]:
+                    - generic [ref=e237]: Available
+                    - generic [ref=e238]: MX-KEYS-S-244
+                  - generic [ref=e239]: Logitech MX Keys S
+                  - generic [ref=e240]: Purchased 10/01/2026
+              - generic [ref=e241]:
+                - combobox "Assign Logitech MX Keys S" [ref=e242]:
+                  - generic [ref=e243]:
+                    - img [ref=e244]
+                    - text: Assign to candidate…
+                  - img [ref=e247]
+                - combobox [ref=e249]
+            - generic [ref=e252]:
+              - generic [ref=e253]:
+                - img [ref=e255]
+                - generic [ref=e257]:
+                  - generic [ref=e258]:
+                    - generic [ref=e259]: Assigned
+                    - generic [ref=e260]: KEY-K2-PRO-118
+                  - generic [ref=e261]: Keychron K2 Pro
+                  - generic [ref=e262]: Purchased 05/12/2025
+              - generic [ref=e264]:
+                - generic [ref=e265]: Assigned to
+                - generic [ref=e266]: Karthik Iyer
+            - generic [ref=e269]:
+              - generic [ref=e270]:
+                - img [ref=e272]
+                - generic [ref=e274]:
+                  - generic [ref=e275]:
+                    - generic [ref=e276]: Available
+                    - generic [ref=e277]: DELL-U2723-091
+                  - generic [ref=e278]: Dell UltraSharp U2723QE 27"
+                  - generic [ref=e279]: Purchased 18/02/2026
+              - generic [ref=e280]:
+                - combobox "Assign Dell UltraSharp U2723QE 27\"" [ref=e281]:
+                  - generic [ref=e282]:
+                    - img [ref=e283]
+                    - text: Assign to candidate…
+                  - img [ref=e286]
+                - combobox [ref=e288]
+            - generic [ref=e291]:
+              - generic [ref=e292]:
+                - img [ref=e294]
+                - generic [ref=e296]:
+                  - generic [ref=e297]:
+                    - generic [ref=e298]: Assigned
+                    - generic [ref=e299]: LG-27UP850-022
+                  - generic [ref=e300]: LG UltraFine 27UP850
+                  - generic [ref=e301]: Purchased 01/02/2026
+              - generic [ref=e303]:
+                - generic [ref=e304]: Assigned to
+                - generic [ref=e305]: Rahul Khanna
+            - generic [ref=e308]:
+              - generic [ref=e309]:
+                - img [ref=e311]
+                - generic [ref=e313]:
+                  - generic [ref=e314]:
+                    - generic [ref=e315]: Available
+                    - generic [ref=e316]: SONY-WH1000XM5-12
+                  - generic [ref=e317]: Sony WH-1000XM5
+                  - generic [ref=e318]: Purchased 11/03/2026
+              - generic [ref=e319]:
+                - combobox "Assign Sony WH-1000XM5" [ref=e320]:
+                  - generic [ref=e321]:
+                    - img [ref=e322]
+                    - text: Assign to candidate…
+                  - img [ref=e325]
+                - combobox [ref=e327]
+            - generic [ref=e330]:
+              - generic [ref=e331]:
+                - img [ref=e333]
+                - generic [ref=e335]:
+                  - generic [ref=e336]:
+                    - generic [ref=e337]: Assigned
+                    - generic [ref=e338]: JABRA-EVOLVE2-77-008
+                  - generic [ref=e339]: Jabra Evolve2 75
+                  - generic [ref=e340]: Purchased 20/02/2026
+              - generic [ref=e342]:
+                - generic [ref=e343]: Assigned to
+                - generic [ref=e344]: Kavya Iyer
+  - region "Notifications alt+T"

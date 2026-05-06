@@ -1,3 +1,10 @@
+/**
+ * @fileoverview Card primitive — matches Figma node 1146:5625. Uses
+ * rounded-xl (24px) for the outer container per the Figma card spec, the
+ * border-default token, bg-neutral-primary-soft (white) surface, and
+ * shadow-xs elevation. Padding tokens follow the Figma 24px (spacing-6)
+ * card content rhythm.
+ */
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
@@ -6,7 +13,7 @@ const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
     <div
       ref={ref}
       className={cn(
-        "rounded-xl border bg-card text-card-foreground shadow-sm transition-shadow hover:shadow-md",
+        "rounded-xl border border-[var(--color-border-default)] bg-card text-card-foreground shadow-xs transition-shadow duration-200 hover:shadow-md",
         className
       )}
       {...props}
@@ -19,7 +26,8 @@ const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDiv
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn("flex flex-col space-y-1.5 p-6", className)}
+      // spacing-6 (24px) padding, gap of 1.5 (6px) between title rows
+      className={cn("flex flex-col gap-1.5 p-6", className)}
       {...props}
     />
   )
@@ -30,7 +38,8 @@ const CardTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivE
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn("font-semibold leading-none tracking-tight", className)}
+      // Figma card title — text-xl (20px) leading-7 semibold, text-heading
+      className={cn("text-xl font-semibold leading-7 tracking-tight text-heading", className)}
       {...props}
     />
   )
@@ -41,7 +50,8 @@ const CardDescription = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HT
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn("text-sm text-muted-foreground", className)}
+      // Figma — text-sm body color
+      className={cn("text-sm text-body", className)}
       {...props}
     />
   )
@@ -50,7 +60,7 @@ CardDescription.displayName = "CardDescription";
 
 const CardContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn("p-6 pt-0", className)} {...props} />
+    <div ref={ref} className={cn("p-6 pt-0 text-body", className)} {...props} />
   )
 );
 CardContent.displayName = "CardContent";
@@ -59,7 +69,7 @@ const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDiv
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn("flex items-center p-6 pt-0", className)}
+      className={cn("flex items-center gap-3 p-6 pt-0", className)}
       {...props}
     />
   )

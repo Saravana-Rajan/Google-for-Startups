@@ -1,0 +1,148 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary "Sidebar navigation" [ref=e3]:
+      - generic [ref=e4]:
+        - link "HireJays home" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e6]
+          - generic [ref=e10]:
+            - generic [ref=e11]: HireJays
+            - generic [ref=e12]: Candidate
+        - button "Collapse sidebar" [ref=e13]:
+          - img [ref=e14]
+      - navigation [ref=e18]:
+        - list [ref=e19]:
+          - listitem [ref=e20]:
+            - link "My Application" [ref=e21] [cursor=pointer]:
+              - /url: /portal
+              - img [ref=e22]
+              - generic [ref=e25]: My Application
+          - listitem [ref=e26]:
+            - link "MCQ Test" [ref=e27] [cursor=pointer]:
+              - /url: /portal/round/mcq
+              - img [ref=e29]
+              - generic [ref=e32]: MCQ Test
+          - listitem [ref=e33]:
+            - link "Coding Test" [ref=e34] [cursor=pointer]:
+              - /url: /portal/round/coding
+              - img [ref=e35]
+              - generic [ref=e39]: Coding Test
+          - listitem [ref=e40]:
+            - link "Documents" [ref=e41] [cursor=pointer]:
+              - /url: /portal/documents
+              - img [ref=e42]
+              - generic [ref=e46]: Documents
+      - generic [ref=e48]:
+        - button "Switch to dark mode" [ref=e49]:
+          - img [ref=e50]
+        - generic [ref=e52]:
+          - generic [ref=e53]: KI
+          - generic [ref=e54]:
+            - generic [ref=e55]: Karthik Iyer
+            - generic [ref=e56]: Candidate
+    - generic [ref=e57]:
+      - banner [ref=e58]:
+        - generic [ref=e60]:
+          - img
+          - searchbox "Search" [ref=e61]
+          - generic [ref=e62]:
+            - img [ref=e63]
+            - text: K
+        - button "Notifications" [ref=e65]:
+          - img
+      - main [ref=e66]:
+        - generic [ref=e68]:
+          - generic [ref=e69]:
+            - generic [ref=e70]:
+              - img [ref=e72]
+              - generic [ref=e78]:
+                - generic [ref=e79]: Proctoring active
+                - generic [ref=e80]: Cheat Detector · live
+            - generic [ref=e81]:
+              - img [ref=e82]
+              - generic [ref=e86]: HireJays
+              - generic [ref=e87]: · Senior Backend Engineer · MCQ
+            - generic [ref=e88]:
+              - generic "Time remaining" [ref=e89]:
+                - img [ref=e90]
+                - generic [ref=e93]: 30:00
+              - button "Submit" [ref=e94]:
+                - img
+                - text: Submit
+          - main [ref=e95]:
+            - generic [ref=e96]:
+              - generic [ref=e97]:
+                - generic [ref=e99]: Question 1 of 30
+                - button "Flag for review" [ref=e100]:
+                  - img [ref=e101]
+                  - text: Flag for review
+              - generic [ref=e103]:
+                - heading "Which of the following is NOT a property of ACID transactions?" [level=2] [ref=e104]
+                - generic [ref=e105]:
+                  - button "A Atomicity" [ref=e106]:
+                    - generic [ref=e107]: A
+                    - generic [ref=e108]: Atomicity
+                  - button "B Consistency" [ref=e109]:
+                    - generic [ref=e110]: B
+                    - generic [ref=e111]: Consistency
+                  - button "C Isolation" [ref=e112]:
+                    - generic [ref=e113]: C
+                    - generic [ref=e114]: Isolation
+                  - button "D Optimization" [ref=e115]:
+                    - generic [ref=e116]: D
+                    - generic [ref=e117]: Optimization
+              - generic [ref=e118]:
+                - button "Previous" [disabled]:
+                  - img
+                  - text: Previous
+                - generic [ref=e119]: 0 of 30 answered
+                - button "Next" [ref=e120]:
+                  - text: Next
+                  - img
+          - generic [ref=e122]:
+            - generic [ref=e123]: "Questions:"
+            - button "Go to question 1" [ref=e124]: "1"
+            - button "Go to question 2" [ref=e125]: "2"
+            - button "Go to question 3" [ref=e126]: "3"
+            - button "Go to question 4" [ref=e127]: "4"
+            - button "Go to question 5" [ref=e128]: "5"
+            - button "Go to question 6" [ref=e129]: "6"
+            - button "Go to question 7" [ref=e130]: "7"
+            - button "Go to question 8" [ref=e131]: "8"
+            - button "Go to question 9" [ref=e132]: "9"
+            - button "Go to question 10" [ref=e133]: "10"
+            - button "Go to question 11" [ref=e134]: "11"
+            - button "Go to question 12" [ref=e135]: "12"
+            - button "Go to question 13" [ref=e136]: "13"
+            - button "Go to question 14" [ref=e137]: "14"
+            - button "Go to question 15" [ref=e138]: "15"
+            - button "Go to question 16" [ref=e139]: "16"
+            - button "Go to question 17" [ref=e140]: "17"
+            - button "Go to question 18" [ref=e141]: "18"
+            - button "Go to question 19" [ref=e142]: "19"
+            - button "Go to question 20" [ref=e143]: "20"
+            - button "Go to question 21" [ref=e144]: "21"
+            - button "Go to question 22" [ref=e145]: "22"
+            - button "Go to question 23" [ref=e146]: "23"
+            - button "Go to question 24" [ref=e147]: "24"
+            - button "Go to question 25" [ref=e148]: "25"
+            - button "Go to question 26" [ref=e149]: "26"
+            - button "Go to question 27" [ref=e150]: "27"
+            - button "Go to question 28" [ref=e151]: "28"
+            - button "Go to question 29" [ref=e152]: "29"
+            - button "Go to question 30" [ref=e153]: "30"
+            - generic [ref=e154]:
+              - generic [ref=e155]: current
+              - generic [ref=e157]: answered
+              - generic [ref=e159]: flagged
+          - button "Exit test" [ref=e161]:
+            - img
+  - region "Notifications alt+T"
+  - status [ref=e162]:
+    - generic [ref=e163]:
+      - img [ref=e165]
+      - generic [ref=e167]:
+        - text: Static route
+        - button "Hide static indicator" [ref=e168] [cursor=pointer]:
+          - img [ref=e169]
+  - alert [ref=e172]

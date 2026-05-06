@@ -1,0 +1,1287 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary "Sidebar navigation" [ref=e3]:
+      - generic [ref=e4]:
+        - link "HireJays home" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e6]
+          - generic [ref=e10]:
+            - generic [ref=e11]: HireJays
+            - generic [ref=e12]: Recruiter
+        - button "Collapse sidebar" [ref=e13]:
+          - img [ref=e14]
+      - navigation [ref=e18]:
+        - list [ref=e19]:
+          - listitem [ref=e20]:
+            - link "Overview" [ref=e21] [cursor=pointer]:
+              - /url: /dashboard
+              - img [ref=e22]
+              - generic [ref=e27]: Overview
+          - listitem [ref=e28]:
+            - link "Jobs 7" [ref=e29] [cursor=pointer]:
+              - /url: /dashboard/jobs
+              - img [ref=e30]
+              - generic [ref=e33]: Jobs
+              - generic [ref=e34]: "7"
+          - listitem [ref=e35]:
+            - link "Candidates 107" [ref=e36] [cursor=pointer]:
+              - /url: /dashboard/candidates
+              - img [ref=e38]
+              - generic [ref=e43]: Candidates
+              - generic [ref=e44]: "107"
+          - listitem [ref=e45]:
+            - link "Assets" [ref=e46] [cursor=pointer]:
+              - /url: /dashboard/assets
+              - img [ref=e47]
+              - generic [ref=e57]: Assets
+          - listitem [ref=e58]:
+            - link "Agents 15" [ref=e59] [cursor=pointer]:
+              - /url: /dashboard/agents
+              - img [ref=e60]
+              - generic [ref=e63]: Agents
+              - generic [ref=e64]: "15"
+          - listitem [ref=e65]:
+            - link "Insights" [ref=e66] [cursor=pointer]:
+              - /url: /dashboard/insights
+              - img [ref=e67]
+              - generic [ref=e69]: Insights
+          - listitem [ref=e70]:
+            - link "Settings" [ref=e71] [cursor=pointer]:
+              - /url: /dashboard/settings
+              - img [ref=e72]
+              - generic [ref=e75]: Settings
+      - generic [ref=e79]:
+        - generic [ref=e80]: RM
+        - generic [ref=e81]:
+          - generic [ref=e82]: Ravi Menon
+          - generic [ref=e83]: Talent Lead
+    - generic [ref=e84]:
+      - banner [ref=e85]:
+        - generic [ref=e87]:
+          - img
+          - searchbox "Search" [ref=e88]
+          - generic [ref=e89]:
+            - img [ref=e90]
+            - text: K
+        - button "Notifications" [ref=e92]:
+          - img
+      - main [ref=e93]:
+        - generic [ref=e95]:
+          - generic [ref=e96]:
+            - generic [ref=e97]:
+              - heading "Candidates" [level=1] [ref=e98]
+              - paragraph [ref=e99]: 60 total · 60 matching
+            - button "Export" [ref=e101]:
+              - img
+              - text: Export
+          - generic [ref=e103]:
+            - generic [ref=e104]:
+              - generic [ref=e105]:
+                - img [ref=e106]
+                - textbox "Search candidates" [ref=e109]:
+                  - /placeholder: Search by name, email, company…
+              - combobox "Filter by job" [ref=e110]:
+                - img [ref=e111]
+              - combobox [ref=e113]
+              - combobox "Filter by source" [ref=e114]:
+                - img [ref=e115]
+              - combobox [ref=e117]
+              - combobox "Filter by status" [ref=e118]:
+                - img [ref=e119]
+              - combobox [ref=e121]
+            - generic [ref=e122]:
+              - img [ref=e123]
+              - generic [ref=e125]: Min score
+              - slider "Minimum score" [ref=e126]: "0"
+              - generic [ref=e127]: "0"
+          - generic [ref=e128]:
+            - img [ref=e129]
+            - text: Loading candidates…
+          - generic [ref=e132]:
+            - table [ref=e135]:
+              - rowgroup [ref=e136]:
+                - row "Candidate Source Role Match Stage Exp Expected Applied" [ref=e137]:
+                  - columnheader "Candidate" [ref=e138]:
+                    - button "Candidate" [ref=e139]:
+                      - text: Candidate
+                      - img [ref=e140]
+                  - columnheader "Source" [ref=e142]
+                  - columnheader "Role" [ref=e143]
+                  - columnheader "Match" [ref=e144]:
+                    - button "Match" [ref=e145]:
+                      - text: Match
+                      - img [ref=e146]
+                  - columnheader "Stage" [ref=e148]
+                  - columnheader "Exp" [ref=e149]:
+                    - button "Exp" [ref=e150]:
+                      - text: Exp
+                      - img [ref=e151]
+                  - columnheader "Expected" [ref=e153]:
+                    - button "Expected" [ref=e154]:
+                      - text: Expected
+                      - img [ref=e155]
+                  - columnheader "Applied" [ref=e157]:
+                    - button "Applied" [ref=e158]:
+                      - text: Applied
+                      - img [ref=e159]
+                  - columnheader [ref=e161]
+              - rowgroup [ref=e162]:
+                - row "TS Tanvi Sharma Paytm · Bengaluru LinkedIn Full-Stack Developer 98 Coding 8 yrs ₹20.0 LPA 07/04/2026 Actions for Tanvi Sharma" [ref=e163]:
+                  - cell "TS Tanvi Sharma Paytm · Bengaluru" [ref=e164]:
+                    - link "TS Tanvi Sharma Paytm · Bengaluru" [ref=e165] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-335
+                      - generic [ref=e166]: TS
+                      - generic [ref=e167]:
+                        - generic [ref=e168]: Tanvi Sharma
+                        - generic [ref=e169]: Paytm · Bengaluru
+                  - cell "LinkedIn" [ref=e170]:
+                    - generic [ref=e171]:
+                      - img [ref=e172]
+                      - text: LinkedIn
+                  - cell "Full-Stack Developer" [ref=e176]
+                  - cell "98" [ref=e177]:
+                    - generic [ref=e181]: "98"
+                  - cell "Coding" [ref=e182]:
+                    - generic [ref=e183]: Coding
+                  - cell "8 yrs" [ref=e184]
+                  - cell "₹20.0 LPA" [ref=e185]
+                  - cell "07/04/2026" [ref=e186]
+                  - cell "Actions for Tanvi Sharma" [ref=e187]:
+                    - button "Actions for Tanvi Sharma" [ref=e189]:
+                      - img
+                - row "VM Vikram Mehta Glance · Remote Internal Data Engineer 97 Rejected 8 yrs ₹17.0 LPA 16/04/2026 Actions for Vikram Mehta" [ref=e190]:
+                  - cell "VM Vikram Mehta Glance · Remote" [ref=e191]:
+                    - link "VM Vikram Mehta Glance · Remote" [ref=e192] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-344
+                      - generic [ref=e193]: VM
+                      - generic [ref=e194]:
+                        - generic [ref=e195]: Vikram Mehta
+                        - generic [ref=e196]: Glance · Remote
+                  - cell "Internal" [ref=e197]:
+                    - generic [ref=e198]:
+                      - img [ref=e199]
+                      - text: Internal
+                  - cell "Data Engineer" [ref=e204]
+                  - cell "97" [ref=e205]:
+                    - generic [ref=e209]: "97"
+                  - cell "Rejected" [ref=e210]:
+                    - generic [ref=e211]: Rejected
+                  - cell "8 yrs" [ref=e212]
+                  - cell "₹17.0 LPA" [ref=e213]
+                  - cell "16/04/2026" [ref=e214]
+                  - cell "Actions for Vikram Mehta" [ref=e215]:
+                    - button "Actions for Vikram Mehta" [ref=e217]:
+                      - img
+                - row "MD Mohit Desai Meesho · Delhi NCR Referral DevOps Engineer 95 Rejected 6 yrs ₹9.0 LPA 12/04/2026 Actions for Mohit Desai" [ref=e218]:
+                  - cell "MD Mohit Desai Meesho · Delhi NCR" [ref=e219]:
+                    - link "MD Mohit Desai Meesho · Delhi NCR" [ref=e220] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-312
+                      - generic [ref=e221]: MD
+                      - generic [ref=e222]:
+                        - generic [ref=e223]: Mohit Desai
+                        - generic [ref=e224]: Meesho · Delhi NCR
+                  - cell "Referral" [ref=e225]:
+                    - generic [ref=e226]:
+                      - img [ref=e227]
+                      - text: Referral
+                  - cell "DevOps Engineer" [ref=e232]
+                  - cell "95" [ref=e233]:
+                    - generic [ref=e237]: "95"
+                  - cell "Rejected" [ref=e238]:
+                    - generic [ref=e239]: Rejected
+                  - cell "6 yrs" [ref=e240]
+                  - cell "₹9.0 LPA" [ref=e241]
+                  - cell "12/04/2026" [ref=e242]
+                  - cell "Actions for Mohit Desai" [ref=e243]:
+                    - button "Actions for Mohit Desai" [ref=e245]:
+                      - img
+                - row "VS Vivek Sharma Acme Tech · Bengaluru Naukri Full-Stack Developer 94 Tech2 6 yrs ₹30.0 LPA 21/04/2026 Actions for Vivek Sharma" [ref=e246]:
+                  - cell "VS Vivek Sharma Acme Tech · Bengaluru" [ref=e247]:
+                    - link "VS Vivek Sharma Acme Tech · Bengaluru" [ref=e248] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-321
+                      - generic [ref=e249]: VS
+                      - generic [ref=e250]:
+                        - generic [ref=e251]: Vivek Sharma
+                        - generic [ref=e252]: Acme Tech · Bengaluru
+                  - cell "Naukri" [ref=e253]:
+                    - generic [ref=e254]:
+                      - img [ref=e255]
+                      - text: Naukri
+                  - cell "Full-Stack Developer" [ref=e258]
+                  - cell "94" [ref=e259]:
+                    - generic [ref=e263]: "94"
+                  - cell "Tech2" [ref=e264]:
+                    - generic [ref=e265]: Tech2
+                  - cell "6 yrs" [ref=e266]
+                  - cell "₹30.0 LPA" [ref=e267]
+                  - cell "21/04/2026" [ref=e268]
+                  - cell "Actions for Vivek Sharma" [ref=e269]:
+                    - button "Actions for Vivek Sharma" [ref=e271]:
+                      - img
+                - row "SD Sahil Desai PhonePe · Delhi NCR Internal DevOps Engineer 92 HR 4 yrs ₹31.0 LPA 06/04/2026 Actions for Sahil Desai" [ref=e272]:
+                  - cell "SD Sahil Desai PhonePe · Delhi NCR" [ref=e273]:
+                    - link "SD Sahil Desai PhonePe · Delhi NCR" [ref=e274] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-334
+                      - generic [ref=e275]: SD
+                      - generic [ref=e276]:
+                        - generic [ref=e277]: Sahil Desai
+                        - generic [ref=e278]: PhonePe · Delhi NCR
+                  - cell "Internal" [ref=e279]:
+                    - generic [ref=e280]:
+                      - img [ref=e281]
+                      - text: Internal
+                  - cell "DevOps Engineer" [ref=e286]
+                  - cell "92" [ref=e287]:
+                    - generic [ref=e291]: "92"
+                  - cell "HR" [ref=e292]:
+                    - generic [ref=e293]: HR
+                  - cell "4 yrs" [ref=e294]
+                  - cell "₹31.0 LPA" [ref=e295]
+                  - cell "06/04/2026" [ref=e296]
+                  - cell "Actions for Sahil Desai" [ref=e297]:
+                    - button "Actions for Sahil Desai" [ref=e299]:
+                      - img
+                - row "KI Karthik Iyer Razorpay · Bengaluru LinkedIn Senior Backend Engineer 91 Tech2 6 yrs ₹28.0 LPA 16/04/2026 Actions for Karthik Iyer" [ref=e300]:
+                  - cell "KI Karthik Iyer Razorpay · Bengaluru" [ref=e301]:
+                    - link "KI Karthik Iyer Razorpay · Bengaluru" [ref=e302] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-201
+                      - generic [ref=e303]: KI
+                      - generic [ref=e304]:
+                        - generic [ref=e305]: Karthik Iyer
+                        - generic [ref=e306]: Razorpay · Bengaluru
+                  - cell "LinkedIn" [ref=e307]:
+                    - generic [ref=e308]:
+                      - img [ref=e309]
+                      - text: LinkedIn
+                  - cell "Senior Backend Engineer" [ref=e313]
+                  - cell "91" [ref=e314]:
+                    - generic [ref=e318]: "91"
+                  - cell "Tech2" [ref=e319]:
+                    - generic [ref=e320]: Tech2
+                  - cell "6 yrs" [ref=e321]
+                  - cell "₹28.0 LPA" [ref=e322]
+                  - cell "16/04/2026" [ref=e323]
+                  - cell "Actions for Karthik Iyer" [ref=e324]:
+                    - button "Actions for Karthik Iyer" [ref=e326]:
+                      - img
+                - row "PS Priya Sharma Freshworks · Bengaluru Career Site Full-Stack Developer 91 Coding 4 yrs ₹28.0 LPA 15/04/2026 Actions for Priya Sharma" [ref=e327]:
+                  - cell "PS Priya Sharma Freshworks · Bengaluru" [ref=e328]:
+                    - link "PS Priya Sharma Freshworks · Bengaluru" [ref=e329] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-343
+                      - generic [ref=e330]: PS
+                      - generic [ref=e331]:
+                        - generic [ref=e332]: Priya Sharma
+                        - generic [ref=e333]: Freshworks · Bengaluru
+                  - cell "Career Site" [ref=e334]:
+                    - generic [ref=e335]:
+                      - img [ref=e336]
+                      - text: Career Site
+                  - cell "Full-Stack Developer" [ref=e339]
+                  - cell "91" [ref=e340]:
+                    - generic [ref=e344]: "91"
+                  - cell "Coding" [ref=e345]:
+                    - generic [ref=e346]: Coding
+                  - cell "4 yrs" [ref=e347]
+                  - cell "₹28.0 LPA" [ref=e348]
+                  - cell "15/04/2026" [ref=e349]
+                  - cell "Actions for Priya Sharma" [ref=e350]:
+                    - button "Actions for Priya Sharma" [ref=e352]:
+                      - img
+                - row "IB Ishita Banerjee Glance · Bengaluru LinkedIn ML Engineer (NLP) 89 Tech1 4 yrs ₹25.0 LPA 09/04/2026 Actions for Ishita Banerjee" [ref=e353]:
+                  - cell "IB Ishita Banerjee Glance · Bengaluru" [ref=e354]:
+                    - link "IB Ishita Banerjee Glance · Bengaluru" [ref=e355] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-209
+                      - generic [ref=e356]: IB
+                      - generic [ref=e357]:
+                        - generic [ref=e358]: Ishita Banerjee
+                        - generic [ref=e359]: Glance · Bengaluru
+                  - cell "LinkedIn" [ref=e360]:
+                    - generic [ref=e361]:
+                      - img [ref=e362]
+                      - text: LinkedIn
+                  - cell "ML Engineer (NLP)" [ref=e366]
+                  - cell "89" [ref=e367]:
+                    - generic [ref=e371]: "89"
+                  - cell "Tech1" [ref=e372]:
+                    - generic [ref=e373]: Tech1
+                  - cell "4 yrs" [ref=e374]
+                  - cell "₹25.0 LPA" [ref=e375]
+                  - cell "09/04/2026" [ref=e376]
+                  - cell "Actions for Ishita Banerjee" [ref=e377]:
+                    - button "Actions for Ishita Banerjee" [ref=e379]:
+                      - img
+                - row "PK Pooja Kumar Paytm · Pune Naukri Product Designer 89 Coding 2 yrs ₹20.0 LPA 11/04/2026 Actions for Pooja Kumar" [ref=e380]:
+                  - cell "PK Pooja Kumar Paytm · Pune" [ref=e381]:
+                    - link "PK Pooja Kumar Paytm · Pune" [ref=e382] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-311
+                      - generic [ref=e383]: PK
+                      - generic [ref=e384]:
+                        - generic [ref=e385]: Pooja Kumar
+                        - generic [ref=e386]: Paytm · Pune
+                  - cell "Naukri" [ref=e387]:
+                    - generic [ref=e388]:
+                      - img [ref=e389]
+                      - text: Naukri
+                  - cell "Product Designer" [ref=e392]
+                  - cell "89" [ref=e393]:
+                    - generic [ref=e397]: "89"
+                  - cell "Coding" [ref=e398]:
+                    - generic [ref=e399]: Coding
+                  - cell "2 yrs" [ref=e400]
+                  - cell "₹20.0 LPA" [ref=e401]
+                  - cell "11/04/2026" [ref=e402]
+                  - cell "Actions for Pooja Kumar" [ref=e403]:
+                    - button "Actions for Pooja Kumar" [ref=e405]:
+                      - img
+                - row "AR Anjali Reddy Zerodha · Hyderabad Referral Full-Stack Developer 88 Offered 3 yrs ₹18.5 LPA 10/04/2026 Actions for Anjali Reddy" [ref=e406]:
+                  - cell "AR Anjali Reddy Zerodha · Hyderabad" [ref=e407]:
+                    - link "AR Anjali Reddy Zerodha · Hyderabad" [ref=e408] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-203
+                      - generic [ref=e409]: AR
+                      - generic [ref=e410]:
+                        - generic [ref=e411]: Anjali Reddy
+                        - generic [ref=e412]: Zerodha · Hyderabad
+                  - cell "Referral" [ref=e413]:
+                    - generic [ref=e414]:
+                      - img [ref=e415]
+                      - text: Referral
+                  - cell "Full-Stack Developer" [ref=e420]
+                  - cell "88" [ref=e421]:
+                    - generic [ref=e425]: "88"
+                  - cell "Offered" [ref=e426]:
+                    - generic [ref=e427]: Offered
+                  - cell "3 yrs" [ref=e428]
+                  - cell "₹18.5 LPA" [ref=e429]
+                  - cell "10/04/2026" [ref=e430]
+                  - cell "Actions for Anjali Reddy" [ref=e431]:
+                    - button "Actions for Anjali Reddy" [ref=e433]:
+                      - img
+                - row "ID Isha Desai Glance · Delhi NCR LinkedIn DevOps Engineer 88 Rejected 2 yrs ₹17.0 LPA 20/04/2026 Actions for Isha Desai" [ref=e434]:
+                  - cell "ID Isha Desai Glance · Delhi NCR" [ref=e435]:
+                    - link "ID Isha Desai Glance · Delhi NCR" [ref=e436] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-320
+                      - generic [ref=e437]: ID
+                      - generic [ref=e438]:
+                        - generic [ref=e439]: Isha Desai
+                        - generic [ref=e440]: Glance · Delhi NCR
+                  - cell "LinkedIn" [ref=e441]:
+                    - generic [ref=e442]:
+                      - img [ref=e443]
+                      - text: LinkedIn
+                  - cell "DevOps Engineer" [ref=e447]
+                  - cell "88" [ref=e448]:
+                    - generic [ref=e452]: "88"
+                  - cell "Rejected" [ref=e453]:
+                    - generic [ref=e454]: Rejected
+                  - cell "2 yrs" [ref=e455]
+                  - cell "₹17.0 LPA" [ref=e456]
+                  - cell "20/04/2026" [ref=e457]
+                  - cell "Actions for Isha Desai" [ref=e458]:
+                    - button "Actions for Isha Desai" [ref=e460]:
+                      - img
+                - row "DK Divya Kumar Acme Tech · Pune Career Site Product Designer 86 Sourced 9 yrs ₹18.0 LPA 05/04/2026 Actions for Divya Kumar" [ref=e461]:
+                  - cell "DK Divya Kumar Acme Tech · Pune" [ref=e462]:
+                    - link "DK Divya Kumar Acme Tech · Pune" [ref=e463] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-333
+                      - generic [ref=e464]: DK
+                      - generic [ref=e465]:
+                        - generic [ref=e466]: Divya Kumar
+                        - generic [ref=e467]: Acme Tech · Pune
+                  - cell "Career Site" [ref=e468]:
+                    - generic [ref=e469]:
+                      - img [ref=e470]
+                      - text: Career Site
+                  - cell "Product Designer" [ref=e473]
+                  - cell "86" [ref=e474]:
+                    - generic [ref=e478]: "86"
+                  - cell "Sourced" [ref=e479]:
+                    - generic [ref=e480]: Sourced
+                  - cell "9 yrs" [ref=e481]
+                  - cell "₹18.0 LPA" [ref=e482]
+                  - cell "05/04/2026" [ref=e483]
+                  - cell "Actions for Divya Kumar" [ref=e484]:
+                    - button "Actions for Divya Kumar" [ref=e486]:
+                      - img
+                - row "RD Riya Desai Postman · Delhi NCR Referral Full-Stack Developer 85 HR 9 yrs ₹15.0 LPA 14/04/2026 Actions for Riya Desai" [ref=e487]:
+                  - cell "RD Riya Desai Postman · Delhi NCR" [ref=e488]:
+                    - link "RD Riya Desai Postman · Delhi NCR" [ref=e489] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-342
+                      - generic [ref=e490]: RD
+                      - generic [ref=e491]:
+                        - generic [ref=e492]: Riya Desai
+                        - generic [ref=e493]: Postman · Delhi NCR
+                  - cell "Referral" [ref=e494]:
+                    - generic [ref=e495]:
+                      - img [ref=e496]
+                      - text: Referral
+                  - cell "Full-Stack Developer" [ref=e501]
+                  - cell "85" [ref=e502]:
+                    - generic [ref=e506]: "85"
+                  - cell "HR" [ref=e507]:
+                    - generic [ref=e508]: HR
+                  - cell "9 yrs" [ref=e509]
+                  - cell "₹15.0 LPA" [ref=e510]
+                  - cell "14/04/2026" [ref=e511]
+                  - cell "Actions for Riya Desai" [ref=e512]:
+                    - button "Actions for Riya Desai" [ref=e514]:
+                      - img
+                - row "RK Rahul Khanna Swiggy · Bengaluru Naukri Senior Backend Engineer 84 Tech1 5 yrs ₹24.0 LPA 18/04/2026 Actions for Rahul Khanna" [ref=e515]:
+                  - cell "RK Rahul Khanna Swiggy · Bengaluru" [ref=e516]:
+                    - link "RK Rahul Khanna Swiggy · Bengaluru" [ref=e517] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-202
+                      - generic [ref=e518]: RK
+                      - generic [ref=e519]:
+                        - generic [ref=e520]: Rahul Khanna
+                        - generic [ref=e521]: Swiggy · Bengaluru
+                  - cell "Naukri" [ref=e522]:
+                    - generic [ref=e523]:
+                      - img [ref=e524]
+                      - text: Naukri
+                  - cell "Senior Backend Engineer" [ref=e527]
+                  - cell "84" [ref=e528]:
+                    - generic [ref=e532]: "84"
+                  - cell "Tech1" [ref=e533]:
+                    - generic [ref=e534]: Tech1
+                  - cell "5 yrs" [ref=e535]
+                  - cell "₹24.0 LPA" [ref=e536]
+                  - cell "18/04/2026" [ref=e537]
+                  - cell "Actions for Rahul Khanna" [ref=e538]:
+                    - button "Actions for Rahul Khanna" [ref=e540]:
+                      - img
+                - row "RV Ravi Verma PhonePe · Chennai LinkedIn Senior Backend Engineer 83 HR 7 yrs ₹31.0 LPA 10/04/2026 Actions for Ravi Verma" [ref=e541]:
+                  - cell "RV Ravi Verma PhonePe · Chennai" [ref=e542]:
+                    - link "RV Ravi Verma PhonePe · Chennai" [ref=e543] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-310
+                      - generic [ref=e544]: RV
+                      - generic [ref=e545]:
+                        - generic [ref=e546]: Ravi Verma
+                        - generic [ref=e547]: PhonePe · Chennai
+                  - cell "LinkedIn" [ref=e548]:
+                    - generic [ref=e549]:
+                      - img [ref=e550]
+                      - text: LinkedIn
+                  - cell "Senior Backend Engineer" [ref=e554]
+                  - cell "83" [ref=e555]:
+                    - generic [ref=e559]: "83"
+                  - cell "HR" [ref=e560]:
+                    - generic [ref=e561]: HR
+                  - cell "7 yrs" [ref=e562]
+                  - cell "₹31.0 LPA" [ref=e563]
+                  - cell "10/04/2026" [ref=e564]
+                  - cell "Actions for Ravi Verma" [ref=e565]:
+                    - button "Actions for Ravi Verma" [ref=e567]:
+                      - img
+                - row "KI Kavya Iyer Freshworks · Chennai LinkedIn QA Automation Lead 82 HR 7 yrs ₹26.0 LPA 08/04/2026 Actions for Kavya Iyer" [ref=e568]:
+                  - cell "KI Kavya Iyer Freshworks · Chennai" [ref=e569]:
+                    - link "KI Kavya Iyer Freshworks · Chennai" [ref=e570] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-205
+                      - generic [ref=e571]: KI
+                      - generic [ref=e572]:
+                        - generic [ref=e573]: Kavya Iyer
+                        - generic [ref=e574]: Freshworks · Chennai
+                  - cell "LinkedIn" [ref=e575]:
+                    - generic [ref=e576]:
+                      - img [ref=e577]
+                      - text: LinkedIn
+                  - cell "QA Automation Lead" [ref=e581]
+                  - cell "82" [ref=e582]:
+                    - generic [ref=e586]: "82"
+                  - cell "HR" [ref=e587]:
+                    - generic [ref=e588]: HR
+                  - cell "7 yrs" [ref=e589]
+                  - cell "₹26.0 LPA" [ref=e590]
+                  - cell "08/04/2026" [ref=e591]
+                  - cell "Actions for Kavya Iyer" [ref=e592]:
+                    - button "Actions for Kavya Iyer" [ref=e594]:
+                      - img
+                - row "AK Aarav Kumar Freshworks · Pune Internal Product Designer 82 Coding 7 yrs ₹28.0 LPA 19/04/2026 Actions for Aarav Kumar" [ref=e595]:
+                  - cell "AK Aarav Kumar Freshworks · Pune" [ref=e596]:
+                    - link "AK Aarav Kumar Freshworks · Pune" [ref=e597] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-319
+                      - generic [ref=e598]: AK
+                      - generic [ref=e599]:
+                        - generic [ref=e600]: Aarav Kumar
+                        - generic [ref=e601]: Freshworks · Pune
+                  - cell "Internal" [ref=e602]:
+                    - generic [ref=e603]:
+                      - img [ref=e604]
+                      - text: Internal
+                  - cell "Product Designer" [ref=e609]
+                  - cell "82" [ref=e610]:
+                    - generic [ref=e614]: "82"
+                  - cell "Coding" [ref=e615]:
+                    - generic [ref=e616]: Coding
+                  - cell "7 yrs" [ref=e617]
+                  - cell "₹28.0 LPA" [ref=e618]
+                  - cell "19/04/2026" [ref=e619]
+                  - cell "Actions for Aarav Kumar" [ref=e620]:
+                    - button "Actions for Aarav Kumar" [ref=e622]:
+                      - img
+                - row "RG Rahul Gupta Flipkart · Bengaluru Career Site Full-Stack Developer 81 Rejected 7 yrs ₹25.0 LPA 28/04/2026 Actions for Rahul Gupta" [ref=e623]:
+                  - cell "RG Rahul Gupta Flipkart · Bengaluru" [ref=e624]:
+                    - link "RG Rahul Gupta Flipkart · Bengaluru" [ref=e625] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-328
+                      - generic [ref=e626]: RG
+                      - generic [ref=e627]:
+                        - generic [ref=e628]: Rahul Gupta
+                        - generic [ref=e629]: Flipkart · Bengaluru
+                  - cell "Career Site" [ref=e630]:
+                    - generic [ref=e631]:
+                      - img [ref=e632]
+                      - text: Career Site
+                  - cell "Full-Stack Developer" [ref=e635]
+                  - cell "81" [ref=e636]:
+                    - generic [ref=e640]: "81"
+                  - cell "Rejected" [ref=e641]:
+                    - generic [ref=e642]: Rejected
+                  - cell "7 yrs" [ref=e643]
+                  - cell "₹25.0 LPA" [ref=e644]
+                  - cell "28/04/2026" [ref=e645]
+                  - cell "Actions for Rahul Gupta" [ref=e646]:
+                    - button "Actions for Rahul Gupta" [ref=e648]:
+                      - img
+                - row "MV Mohit Verma Glance · Chennai Referral Senior Backend Engineer 80 Tech1 5 yrs ₹29.0 LPA 04/04/2026 Actions for Mohit Verma" [ref=e649]:
+                  - cell "MV Mohit Verma Glance · Chennai" [ref=e650]:
+                    - link "MV Mohit Verma Glance · Chennai" [ref=e651] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-332
+                      - generic [ref=e652]: MV
+                      - generic [ref=e653]:
+                        - generic [ref=e654]: Mohit Verma
+                        - generic [ref=e655]: Glance · Chennai
+                  - cell "Referral" [ref=e656]:
+                    - generic [ref=e657]:
+                      - img [ref=e658]
+                      - text: Referral
+                  - cell "Senior Backend Engineer" [ref=e663]
+                  - cell "80" [ref=e664]:
+                    - generic [ref=e668]: "80"
+                  - cell "Tech1" [ref=e669]:
+                    - generic [ref=e670]: Tech1
+                  - cell "5 yrs" [ref=e671]
+                  - cell "₹29.0 LPA" [ref=e672]
+                  - cell "04/04/2026" [ref=e673]
+                  - cell "Actions for Mohit Verma" [ref=e674]:
+                    - button "Actions for Mohit Verma" [ref=e676]:
+                      - img
+                - row "SP Sneha Patel Postman · Bengaluru Naukri Full-Stack Developer 79 Coding 2 yrs ₹14.0 LPA 14/04/2026 Actions for Sneha Patel" [ref=e677]:
+                  - cell "SP Sneha Patel Postman · Bengaluru" [ref=e678]:
+                    - link "SP Sneha Patel Postman · Bengaluru" [ref=e679] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-207
+                      - generic [ref=e680]: SP
+                      - generic [ref=e681]:
+                        - generic [ref=e682]: Sneha Patel
+                        - generic [ref=e683]: Postman · Bengaluru
+                  - cell "Naukri" [ref=e684]:
+                    - generic [ref=e685]:
+                      - img [ref=e686]
+                      - text: Naukri
+                  - cell "Full-Stack Developer" [ref=e689]
+                  - cell "79" [ref=e690]:
+                    - generic [ref=e694]: "79"
+                  - cell "Coding" [ref=e695]:
+                    - generic [ref=e696]: Coding
+                  - cell "2 yrs" [ref=e697]
+                  - cell "₹14.0 LPA" [ref=e698]
+                  - cell "14/04/2026" [ref=e699]
+                  - cell "Actions for Sneha Patel" [ref=e700]:
+                    - button "Actions for Sneha Patel" [ref=e702]:
+                      - img
+                - row "VK Vivek Kumar Swiggy · Delhi NCR Naukri DevOps Engineer 79 Sourced 5 yrs ₹26.0 LPA 13/04/2026 Actions for Vivek Kumar" [ref=e703]:
+                  - cell "VK Vivek Kumar Swiggy · Delhi NCR" [ref=e704]:
+                    - link "VK Vivek Kumar Swiggy · Delhi NCR" [ref=e705] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-341
+                      - generic [ref=e706]: VK
+                      - generic [ref=e707]:
+                        - generic [ref=e708]: Vivek Kumar
+                        - generic [ref=e709]: Swiggy · Delhi NCR
+                  - cell "Naukri" [ref=e710]:
+                    - generic [ref=e711]:
+                      - img [ref=e712]
+                      - text: Naukri
+                  - cell "DevOps Engineer" [ref=e715]
+                  - cell "79" [ref=e716]:
+                    - generic [ref=e720]: "79"
+                  - cell "Sourced" [ref=e721]:
+                    - generic [ref=e722]: Sourced
+                  - cell "5 yrs" [ref=e723]
+                  - cell "₹26.0 LPA" [ref=e724]
+                  - cell "13/04/2026" [ref=e725]
+                  - cell "Actions for Vivek Kumar" [ref=e726]:
+                    - button "Actions for Vivek Kumar" [ref=e728]:
+                      - img
+                - row "RG Ravi Gupta Zerodha · Bengaluru LinkedIn Full-Stack Developer 78 HR 5 yrs ₹23.0 LPA 22/04/2026 Actions for Ravi Gupta" [ref=e729]:
+                  - cell "RG Ravi Gupta Zerodha · Bengaluru" [ref=e730]:
+                    - link "RG Ravi Gupta Zerodha · Bengaluru" [ref=e731] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-350
+                      - generic [ref=e732]: RG
+                      - generic [ref=e733]:
+                        - generic [ref=e734]: Ravi Gupta
+                        - generic [ref=e735]: Zerodha · Bengaluru
+                  - cell "LinkedIn" [ref=e736]:
+                    - generic [ref=e737]:
+                      - img [ref=e738]
+                      - text: LinkedIn
+                  - cell "Full-Stack Developer" [ref=e742]
+                  - cell "78" [ref=e743]:
+                    - generic [ref=e747]: "78"
+                  - cell "HR" [ref=e748]:
+                    - generic [ref=e749]: HR
+                  - cell "5 yrs" [ref=e750]
+                  - cell "₹23.0 LPA" [ref=e751]
+                  - cell "22/04/2026" [ref=e752]
+                  - cell "Actions for Ravi Gupta" [ref=e753]:
+                    - button "Actions for Ravi Gupta" [ref=e755]:
+                      - img
+                - row "NN Neha Nair Acme Tech · Mumbai Internal ML Engineer (NLP) 77 Sourced 3 yrs ₹18.0 LPA 09/04/2026 Actions for Neha Nair" [ref=e756]:
+                  - cell "NN Neha Nair Acme Tech · Mumbai" [ref=e757]:
+                    - link "NN Neha Nair Acme Tech · Mumbai" [ref=e758] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-309
+                      - generic [ref=e759]: NN
+                      - generic [ref=e760]:
+                        - generic [ref=e761]: Neha Nair
+                        - generic [ref=e762]: Acme Tech · Mumbai
+                  - cell "Internal" [ref=e763]:
+                    - generic [ref=e764]:
+                      - img [ref=e765]
+                      - text: Internal
+                  - cell "ML Engineer (NLP)" [ref=e770]
+                  - cell "77" [ref=e771]:
+                    - generic [ref=e775]: "77"
+                  - cell "Sourced" [ref=e776]:
+                    - generic [ref=e777]: Sourced
+                  - cell "3 yrs" [ref=e778]
+                  - cell "₹18.0 LPA" [ref=e779]
+                  - cell "09/04/2026" [ref=e780]
+                  - cell "Actions for Neha Nair" [ref=e781]:
+                    - button "Actions for Neha Nair" [ref=e783]:
+                      - img
+                - row "RM Rahul Mehta Mu Sigma · Pune Naukri ML Engineer (NLP) 76 Coding 4 yrs ₹22.0 LPA 11/04/2026 Actions for Rahul Mehta" [ref=e784]:
+                  - cell "RM Rahul Mehta Mu Sigma · Pune" [ref=e785]:
+                    - link "RM Rahul Mehta Mu Sigma · Pune" [ref=e786] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-204
+                      - generic [ref=e787]: RM
+                      - generic [ref=e788]:
+                        - generic [ref=e789]: Rahul Mehta
+                        - generic [ref=e790]: Mu Sigma · Pune
+                  - cell "Naukri" [ref=e791]:
+                    - generic [ref=e792]:
+                      - img [ref=e793]
+                      - text: Naukri
+                  - cell "ML Engineer (NLP)" [ref=e796]
+                  - cell "76" [ref=e797]:
+                    - generic [ref=e801]: "76"
+                  - cell "Coding" [ref=e802]:
+                    - generic [ref=e803]: Coding
+                  - cell "4 yrs" [ref=e804]
+                  - cell "₹22.0 LPA" [ref=e805]
+                  - cell "11/04/2026" [ref=e806]
+                  - cell "Actions for Rahul Mehta" [ref=e807]:
+                    - button "Actions for Rahul Mehta" [ref=e809]:
+                      - img
+                - row "SV Suresh Verma Postman · Chennai Career Site Senior Backend Engineer 76 HR 3 yrs ₹15.0 LPA 18/04/2026 Actions for Suresh Verma" [ref=e810]:
+                  - cell "SV Suresh Verma Postman · Chennai" [ref=e811]:
+                    - link "SV Suresh Verma Postman · Chennai" [ref=e812] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-318
+                      - generic [ref=e813]: SV
+                      - generic [ref=e814]:
+                        - generic [ref=e815]: Suresh Verma
+                        - generic [ref=e816]: Postman · Chennai
+                  - cell "Career Site" [ref=e817]:
+                    - generic [ref=e818]:
+                      - img [ref=e819]
+                      - text: Career Site
+                  - cell "Senior Backend Engineer" [ref=e822]
+                  - cell "76" [ref=e823]:
+                    - generic [ref=e827]: "76"
+                  - cell "HR" [ref=e828]:
+                    - generic [ref=e829]: HR
+                  - cell "3 yrs" [ref=e830]
+                  - cell "₹15.0 LPA" [ref=e831]
+                  - cell "18/04/2026" [ref=e832]
+                  - cell "Actions for Suresh Verma" [ref=e833]:
+                    - button "Actions for Suresh Verma" [ref=e835]:
+                      - img
+                - row "KI Kavya Iyer CRED · Delhi NCR Referral DevOps Engineer 75 Coding 3 yrs ₹12.0 LPA 27/04/2026 Actions for Kavya Iyer" [ref=e836]:
+                  - cell "KI Kavya Iyer CRED · Delhi NCR" [ref=e837]:
+                    - link "KI Kavya Iyer CRED · Delhi NCR" [ref=e838] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-327
+                      - generic [ref=e839]: KI
+                      - generic [ref=e840]:
+                        - generic [ref=e841]: Kavya Iyer
+                        - generic [ref=e842]: CRED · Delhi NCR
+                  - cell "Referral" [ref=e843]:
+                    - generic [ref=e844]:
+                      - img [ref=e845]
+                      - text: Referral
+                  - cell "DevOps Engineer" [ref=e850]
+                  - cell "75" [ref=e851]:
+                    - generic [ref=e855]: "75"
+                  - cell "Coding" [ref=e856]:
+                    - generic [ref=e857]: Coding
+                  - cell "3 yrs" [ref=e858]
+                  - cell "₹12.0 LPA" [ref=e859]
+                  - cell "27/04/2026" [ref=e860]
+                  - cell "Actions for Kavya Iyer" [ref=e861]:
+                    - button "Actions for Kavya Iyer" [ref=e863]:
+                      - img
+                - row "PN Pooja Nair Freshworks · Mumbai Naukri ML Engineer (NLP) 74 Offered 1 yrs ₹16.0 LPA 03/04/2026 Actions for Pooja Nair" [ref=e864]:
+                  - cell "PN Pooja Nair Freshworks · Mumbai" [ref=e865]:
+                    - link "PN Pooja Nair Freshworks · Mumbai" [ref=e866] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-331
+                      - generic [ref=e867]: PN
+                      - generic [ref=e868]:
+                        - generic [ref=e869]: Pooja Nair
+                        - generic [ref=e870]: Freshworks · Mumbai
+                  - cell "Naukri" [ref=e871]:
+                    - generic [ref=e872]:
+                      - img [ref=e873]
+                      - text: Naukri
+                  - cell "ML Engineer (NLP)" [ref=e876]
+                  - cell "74" [ref=e877]:
+                    - generic [ref=e881]: "74"
+                  - cell "Offered" [ref=e882]:
+                    - generic [ref=e883]: Offered
+                  - cell "1 yrs" [ref=e884]
+                  - cell "₹16.0 LPA" [ref=e885]
+                  - cell "03/04/2026" [ref=e886]
+                  - cell "Actions for Pooja Nair" [ref=e887]:
+                    - button "Actions for Pooja Nair" [ref=e889]:
+                      - img
+                - row "IV Isha Verma Flipkart · Pune LinkedIn Product Designer 73 Tech1 1 yrs ₹13.0 LPA 12/04/2026 Actions for Isha Verma" [ref=e890]:
+                  - cell "IV Isha Verma Flipkart · Pune" [ref=e891]:
+                    - link "IV Isha Verma Flipkart · Pune" [ref=e892] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-340
+                      - generic [ref=e893]: IV
+                      - generic [ref=e894]:
+                        - generic [ref=e895]: Isha Verma
+                        - generic [ref=e896]: Flipkart · Pune
+                  - cell "LinkedIn" [ref=e897]:
+                    - generic [ref=e898]:
+                      - img [ref=e899]
+                      - text: LinkedIn
+                  - cell "Product Designer" [ref=e903]
+                  - cell "73" [ref=e904]:
+                    - generic [ref=e908]: "73"
+                  - cell "Tech1" [ref=e909]:
+                    - generic [ref=e910]: Tech1
+                  - cell "1 yrs" [ref=e911]
+                  - cell "₹13.0 LPA" [ref=e912]
+                  - cell "12/04/2026" [ref=e913]
+                  - cell "Actions for Isha Verma" [ref=e914]:
+                    - button "Actions for Isha Verma" [ref=e916]:
+                      - img
+                - row "NI Neha Iyer Razorpay · Delhi NCR Internal DevOps Engineer 72 Sourced 1 yrs ₹10.0 LPA 21/04/2026 Actions for Neha Iyer" [ref=e917]:
+                  - cell "NI Neha Iyer Razorpay · Delhi NCR" [ref=e918]:
+                    - link "NI Neha Iyer Razorpay · Delhi NCR" [ref=e919] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-349
+                      - generic [ref=e920]: NI
+                      - generic [ref=e921]:
+                        - generic [ref=e922]: Neha Iyer
+                        - generic [ref=e923]: Razorpay · Delhi NCR
+                  - cell "Internal" [ref=e924]:
+                    - generic [ref=e925]:
+                      - img [ref=e926]
+                      - text: Internal
+                  - cell "DevOps Engineer" [ref=e931]
+                  - cell "72" [ref=e932]:
+                    - generic [ref=e936]: "72"
+                  - cell "Sourced" [ref=e937]:
+                    - generic [ref=e938]: Sourced
+                  - cell "1 yrs" [ref=e939]
+                  - cell "₹10.0 LPA" [ref=e940]
+                  - cell "21/04/2026" [ref=e941]
+                  - cell "Actions for Neha Iyer" [ref=e942]:
+                    - button "Actions for Neha Iyer" [ref=e944]:
+                      - img
+                - row "AN Aditya Nair TCS · Kochi Career Site Senior Backend Engineer 71 MCQ 4 yrs ₹20.0 LPA 20/04/2026 Actions for Aditya Nair" [ref=e945]:
+                  - cell "AN Aditya Nair TCS · Kochi" [ref=e946]:
+                    - link "AN Aditya Nair TCS · Kochi" [ref=e947] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-206
+                      - generic [ref=e948]: AN
+                      - generic [ref=e949]:
+                        - generic [ref=e950]: Aditya Nair
+                        - generic [ref=e951]: TCS · Kochi
+                  - cell "Career Site" [ref=e952]:
+                    - generic [ref=e953]:
+                      - img [ref=e954]
+                      - text: Career Site
+                  - cell "Senior Backend Engineer" [ref=e957]
+                  - cell "71" [ref=e958]:
+                    - generic [ref=e962]: "71"
+                  - cell "MCQ" [ref=e963]:
+                    - generic [ref=e964]: MCQ
+                  - cell "4 yrs" [ref=e965]
+                  - cell "₹20.0 LPA" [ref=e966]
+                  - cell "20/04/2026" [ref=e967]
+                  - cell "Actions for Aditya Nair" [ref=e968]:
+                    - button "Actions for Aditya Nair" [ref=e970]:
+                      - img
+                - row "RS Rahul Singh Glance · Hyderabad Career Site QA Automation Lead 71 Tech1 8 yrs ₹29.0 LPA 08/04/2026 Actions for Rahul Singh" [ref=e971]:
+                  - cell "RS Rahul Singh Glance · Hyderabad" [ref=e972]:
+                    - link "RS Rahul Singh Glance · Hyderabad" [ref=e973] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-308
+                      - generic [ref=e974]: RS
+                      - generic [ref=e975]:
+                        - generic [ref=e976]: Rahul Singh
+                        - generic [ref=e977]: Glance · Hyderabad
+                  - cell "Career Site" [ref=e978]:
+                    - generic [ref=e979]:
+                      - img [ref=e980]
+                      - text: Career Site
+                  - cell "QA Automation Lead" [ref=e983]
+                  - cell "71" [ref=e984]:
+                    - generic [ref=e988]: "71"
+                  - cell "Tech1" [ref=e989]:
+                    - generic [ref=e990]: Tech1
+                  - cell "8 yrs" [ref=e991]
+                  - cell "₹29.0 LPA" [ref=e992]
+                  - cell "08/04/2026" [ref=e993]
+                  - cell "Actions for Rahul Singh" [ref=e994]:
+                    - button "Actions for Rahul Singh" [ref=e996]:
+                      - img
+                - row "MN Meera Nair Swiggy · Mumbai Referral Senior Backend Engineer 70 Sourced 8 yrs ₹26.0 LPA 17/04/2026 Actions for Meera Nair" [ref=e997]:
+                  - cell "MN Meera Nair Swiggy · Mumbai" [ref=e998]:
+                    - link "MN Meera Nair Swiggy · Mumbai" [ref=e999] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-317
+                      - generic [ref=e1000]: MN
+                      - generic [ref=e1001]:
+                        - generic [ref=e1002]: Meera Nair
+                        - generic [ref=e1003]: Swiggy · Mumbai
+                  - cell "Referral" [ref=e1004]:
+                    - generic [ref=e1005]:
+                      - img [ref=e1006]
+                      - text: Referral
+                  - cell "Senior Backend Engineer" [ref=e1011]
+                  - cell "70" [ref=e1012]:
+                    - generic [ref=e1016]: "70"
+                  - cell "Sourced" [ref=e1017]:
+                    - generic [ref=e1018]: Sourced
+                  - cell "8 yrs" [ref=e1019]
+                  - cell "₹26.0 LPA" [ref=e1020]
+                  - cell "17/04/2026" [ref=e1021]
+                  - cell "Actions for Meera Nair" [ref=e1022]:
+                    - button "Actions for Meera Nair" [ref=e1024]:
+                      - img
+                - row "AK Arjun Khanna Zerodha · Pune Naukri Product Designer 69 HR 8 yrs ₹23.0 LPA 26/04/2026 Actions for Arjun Khanna" [ref=e1025]:
+                  - cell "AK Arjun Khanna Zerodha · Pune" [ref=e1026]:
+                    - link "AK Arjun Khanna Zerodha · Pune" [ref=e1027] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-326
+                      - generic [ref=e1028]: AK
+                      - generic [ref=e1029]:
+                        - generic [ref=e1030]: Arjun Khanna
+                        - generic [ref=e1031]: Zerodha · Pune
+                  - cell "Naukri" [ref=e1032]:
+                    - generic [ref=e1033]:
+                      - img [ref=e1034]
+                      - text: Naukri
+                  - cell "Product Designer" [ref=e1037]
+                  - cell "69" [ref=e1038]:
+                    - generic [ref=e1042]: "69"
+                  - cell "HR" [ref=e1043]:
+                    - generic [ref=e1044]: HR
+                  - cell "8 yrs" [ref=e1045]
+                  - cell "₹23.0 LPA" [ref=e1046]
+                  - cell "26/04/2026" [ref=e1047]
+                  - cell "Actions for Arjun Khanna" [ref=e1048]:
+                    - button "Actions for Arjun Khanna" [ref=e1050]:
+                      - img
+                - row "RS Ravi Singh Postman · Hyderabad LinkedIn QA Automation Lead 68 MCQ 6 yrs ₹27.0 LPA 02/04/2026 Actions for Ravi Singh" [ref=e1051]:
+                  - cell "RS Ravi Singh Postman · Hyderabad" [ref=e1052]:
+                    - link "RS Ravi Singh Postman · Hyderabad" [ref=e1053] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-330
+                      - generic [ref=e1054]: RS
+                      - generic [ref=e1055]:
+                        - generic [ref=e1056]: Ravi Singh
+                        - generic [ref=e1057]: Postman · Hyderabad
+                  - cell "LinkedIn" [ref=e1058]:
+                    - generic [ref=e1059]:
+                      - img [ref=e1060]
+                      - text: LinkedIn
+                  - cell "QA Automation Lead" [ref=e1064]
+                  - cell "68" [ref=e1065]:
+                    - generic [ref=e1069]: "68"
+                  - cell "MCQ" [ref=e1070]:
+                    - generic [ref=e1071]: MCQ
+                  - cell "6 yrs" [ref=e1072]
+                  - cell "₹27.0 LPA" [ref=e1073]
+                  - cell "02/04/2026" [ref=e1074]
+                  - cell "Actions for Ravi Singh" [ref=e1075]:
+                    - button "Actions for Ravi Singh" [ref=e1077]:
+                      - img
+                - row "AN Aarav Nair CRED · Chennai Internal Senior Backend Engineer 67 Offered 6 yrs ₹24.0 LPA 11/04/2026 Actions for Aarav Nair" [ref=e1078]:
+                  - cell "AN Aarav Nair CRED · Chennai" [ref=e1079]:
+                    - link "AN Aarav Nair CRED · Chennai" [ref=e1080] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-339
+                      - generic [ref=e1081]: AN
+                      - generic [ref=e1082]:
+                        - generic [ref=e1083]: Aarav Nair
+                        - generic [ref=e1084]: CRED · Chennai
+                  - cell "Internal" [ref=e1085]:
+                    - generic [ref=e1086]:
+                      - img [ref=e1087]
+                      - text: Internal
+                  - cell "Senior Backend Engineer" [ref=e1092]
+                  - cell "67" [ref=e1093]:
+                    - generic [ref=e1097]: "67"
+                  - cell "Offered" [ref=e1098]:
+                    - generic [ref=e1099]: Offered
+                  - cell "6 yrs" [ref=e1100]
+                  - cell "₹24.0 LPA" [ref=e1101]
+                  - cell "11/04/2026" [ref=e1102]
+                  - cell "Actions for Aarav Nair" [ref=e1103]:
+                    - button "Actions for Aarav Nair" [ref=e1105]:
+                      - img
+                - row "PP Priya Patel CRED · Chennai Career Site Senior Backend Engineer 66 Coding 6 yrs ₹12.0 LPA 03/04/2026 Actions for Priya Patel" [ref=e1106]:
+                  - cell "PP Priya Patel CRED · Chennai" [ref=e1107]:
+                    - link "PP Priya Patel CRED · Chennai" [ref=e1108] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-303
+                      - generic [ref=e1109]: PP
+                      - generic [ref=e1110]:
+                        - generic [ref=e1111]: Priya Patel
+                        - generic [ref=e1112]: CRED · Chennai
+                  - cell "Career Site" [ref=e1113]:
+                    - generic [ref=e1114]:
+                      - img [ref=e1115]
+                      - text: Career Site
+                  - cell "Senior Backend Engineer" [ref=e1118]
+                  - cell "66" [ref=e1119]:
+                    - generic [ref=e1123]: "66"
+                  - cell "Coding" [ref=e1124]:
+                    - generic [ref=e1125]: Coding
+                  - cell "6 yrs" [ref=e1126]
+                  - cell "₹12.0 LPA" [ref=e1127]
+                  - cell "03/04/2026" [ref=e1128]
+                  - cell "Actions for Priya Patel" [ref=e1129]:
+                    - button "Actions for Priya Patel" [ref=e1131]:
+                      - img
+                - row "RK Rahul Khanna Meesho · Pune Career Site Product Designer 66 Tech1 6 yrs ₹21.0 LPA 20/04/2026 Actions for Rahul Khanna" [ref=e1132]:
+                  - cell "RK Rahul Khanna Meesho · Pune" [ref=e1133]:
+                    - link "RK Rahul Khanna Meesho · Pune" [ref=e1134] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-348
+                      - generic [ref=e1135]: RK
+                      - generic [ref=e1136]:
+                        - generic [ref=e1137]: Rahul Khanna
+                        - generic [ref=e1138]: Meesho · Pune
+                  - cell "Career Site" [ref=e1139]:
+                    - generic [ref=e1140]:
+                      - img [ref=e1141]
+                      - text: Career Site
+                  - cell "Product Designer" [ref=e1144]
+                  - cell "66" [ref=e1145]:
+                    - generic [ref=e1149]: "66"
+                  - cell "Tech1" [ref=e1150]:
+                    - generic [ref=e1151]: Tech1
+                  - cell "6 yrs" [ref=e1152]
+                  - cell "₹21.0 LPA" [ref=e1153]
+                  - cell "20/04/2026" [ref=e1154]
+                  - cell "Actions for Rahul Khanna" [ref=e1155]:
+                    - button "Actions for Rahul Khanna" [ref=e1157]:
+                      - img
+                - row "KR Kavya Rao Freshworks · Remote Referral Data Engineer 65 Offered 4 yrs ₹16.0 LPA 07/04/2026 Actions for Kavya Rao" [ref=e1158]:
+                  - cell "KR Kavya Rao Freshworks · Remote" [ref=e1159]:
+                    - link "KR Kavya Rao Freshworks · Remote" [ref=e1160] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-307
+                      - generic [ref=e1161]: KR
+                      - generic [ref=e1162]:
+                        - generic [ref=e1163]: Kavya Rao
+                        - generic [ref=e1164]: Freshworks · Remote
+                  - cell "Referral" [ref=e1165]:
+                    - generic [ref=e1166]:
+                      - img [ref=e1167]
+                      - text: Referral
+                  - cell "Data Engineer" [ref=e1172]
+                  - cell "65" [ref=e1173]:
+                    - generic [ref=e1177]: "65"
+                  - cell "Offered" [ref=e1178]:
+                    - generic [ref=e1179]: Offered
+                  - cell "4 yrs" [ref=e1180]
+                  - cell "₹16.0 LPA" [ref=e1181]
+                  - cell "07/04/2026" [ref=e1182]
+                  - cell "Actions for Kavya Rao" [ref=e1183]:
+                    - button "Actions for Kavya Rao" [ref=e1185]:
+                      - img
+                - row "YS Yash Singh Flipkart · Mumbai Naukri ML Engineer (NLP) 64 Tech1 4 yrs ₹13.0 LPA 16/04/2026 Actions for Yash Singh" [ref=e1186]:
+                  - cell "YS Yash Singh Flipkart · Mumbai" [ref=e1187]:
+                    - link "YS Yash Singh Flipkart · Mumbai" [ref=e1188] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-316
+                      - generic [ref=e1189]: YS
+                      - generic [ref=e1190]:
+                        - generic [ref=e1191]: Yash Singh
+                        - generic [ref=e1192]: Flipkart · Mumbai
+                  - cell "Naukri" [ref=e1193]:
+                    - generic [ref=e1194]:
+                      - img [ref=e1195]
+                      - text: Naukri
+                  - cell "ML Engineer (NLP)" [ref=e1198]
+                  - cell "64" [ref=e1199]:
+                    - generic [ref=e1203]: "64"
+                  - cell "Tech1" [ref=e1204]:
+                    - generic [ref=e1205]: Tech1
+                  - cell "4 yrs" [ref=e1206]
+                  - cell "₹13.0 LPA" [ref=e1207]
+                  - cell "16/04/2026" [ref=e1208]
+                  - cell "Actions for Yash Singh" [ref=e1209]:
+                    - button "Actions for Yash Singh" [ref=e1211]:
+                      - img
+                - row "AP Ananya Patel Razorpay · Chennai LinkedIn Senior Backend Engineer 63 Sourced 4 yrs ₹10.0 LPA 25/04/2026 Actions for Ananya Patel" [ref=e1212]:
+                  - cell "AP Ananya Patel Razorpay · Chennai" [ref=e1213]:
+                    - link "AP Ananya Patel Razorpay · Chennai" [ref=e1214] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-325
+                      - generic [ref=e1215]: AP
+                      - generic [ref=e1216]:
+                        - generic [ref=e1217]: Ananya Patel
+                        - generic [ref=e1218]: Razorpay · Chennai
+                  - cell "LinkedIn" [ref=e1219]:
+                    - generic [ref=e1220]:
+                      - img [ref=e1221]
+                      - text: LinkedIn
+                  - cell "Senior Backend Engineer" [ref=e1225]
+                  - cell "63" [ref=e1226]:
+                    - generic [ref=e1230]: "63"
+                  - cell "Sourced" [ref=e1231]:
+                    - generic [ref=e1232]: Sourced
+                  - cell "4 yrs" [ref=e1233]
+                  - cell "₹10.0 LPA" [ref=e1234]
+                  - cell "25/04/2026" [ref=e1235]
+                  - cell "Actions for Ananya Patel" [ref=e1236]:
+                    - button "Actions for Ananya Patel" [ref=e1238]:
+                      - img
+                - row "NR Neha Rao Swiggy · Remote Internal Data Engineer 62 Tech2 2 yrs ₹14.0 LPA 01/04/2026 Actions for Neha Rao" [ref=e1239]:
+                  - cell "NR Neha Rao Swiggy · Remote" [ref=e1240]:
+                    - link "NR Neha Rao Swiggy · Remote" [ref=e1241] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-329
+                      - generic [ref=e1242]: NR
+                      - generic [ref=e1243]:
+                        - generic [ref=e1244]: Neha Rao
+                        - generic [ref=e1245]: Swiggy · Remote
+                  - cell "Internal" [ref=e1246]:
+                    - generic [ref=e1247]:
+                      - img [ref=e1248]
+                      - text: Internal
+                  - cell "Data Engineer" [ref=e1253]
+                  - cell "62" [ref=e1254]:
+                    - generic [ref=e1258]: "62"
+                  - cell "Tech2" [ref=e1259]:
+                    - generic [ref=e1260]: Tech2
+                  - cell "2 yrs" [ref=e1261]
+                  - cell "₹14.0 LPA" [ref=e1262]
+                  - cell "01/04/2026" [ref=e1263]
+                  - cell "Actions for Neha Rao" [ref=e1264]:
+                    - button "Actions for Neha Rao" [ref=e1266]:
+                      - img
+                - row "SR Suresh Reddy Zerodha · Mumbai Career Site ML Engineer (NLP) 61 MCQ 2 yrs ₹11.0 LPA 10/04/2026 Actions for Suresh Reddy" [ref=e1267]:
+                  - cell "SR Suresh Reddy Zerodha · Mumbai" [ref=e1268]:
+                    - link "SR Suresh Reddy Zerodha · Mumbai" [ref=e1269] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-338
+                      - generic [ref=e1270]: SR
+                      - generic [ref=e1271]:
+                        - generic [ref=e1272]: Suresh Reddy
+                        - generic [ref=e1273]: Zerodha · Mumbai
+                  - cell "Career Site" [ref=e1274]:
+                    - generic [ref=e1275]:
+                      - img [ref=e1276]
+                      - text: Career Site
+                  - cell "ML Engineer (NLP)" [ref=e1279]
+                  - cell "61" [ref=e1280]:
+                    - generic [ref=e1284]: "61"
+                  - cell "MCQ" [ref=e1285]:
+                    - generic [ref=e1286]: MCQ
+                  - cell "2 yrs" [ref=e1287]
+                  - cell "₹11.0 LPA" [ref=e1288]
+                  - cell "10/04/2026" [ref=e1289]
+                  - cell "Actions for Suresh Reddy" [ref=e1290]:
+                    - button "Actions for Suresh Reddy" [ref=e1292]:
+                      - img
+                - row "RR Riya Reddy Zerodha · Mumbai Referral ML Engineer (NLP) 60 HR 2 yrs ₹23.0 LPA 02/04/2026 Actions for Riya Reddy" [ref=e1293]:
+                  - cell "RR Riya Reddy Zerodha · Mumbai" [ref=e1294]:
+                    - link "RR Riya Reddy Zerodha · Mumbai" [ref=e1295] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-302
+                      - generic [ref=e1296]: RR
+                      - generic [ref=e1297]:
+                        - generic [ref=e1298]: Riya Reddy
+                        - generic [ref=e1299]: Zerodha · Mumbai
+                  - cell "Referral" [ref=e1300]:
+                    - generic [ref=e1301]:
+                      - img [ref=e1302]
+                      - text: Referral
+                  - cell "ML Engineer (NLP)" [ref=e1307]
+                  - cell "60" [ref=e1308]:
+                    - generic [ref=e1312]: "60"
+                  - cell "HR" [ref=e1313]:
+                    - generic [ref=e1314]: HR
+                  - cell "2 yrs" [ref=e1315]
+                  - cell "₹23.0 LPA" [ref=e1316]
+                  - cell "02/04/2026" [ref=e1317]
+                  - cell "Actions for Riya Reddy" [ref=e1318]:
+                    - button "Actions for Riya Reddy" [ref=e1320]:
+                      - img
+                - row "KP Kavya Patel Paytm · Chennai Referral Senior Backend Engineer 60 Offered 2 yrs ₹8.0 LPA 19/04/2026 Actions for Kavya Patel" [ref=e1321]:
+                  - cell "KP Kavya Patel Paytm · Chennai" [ref=e1322]:
+                    - link "KP Kavya Patel Paytm · Chennai" [ref=e1323] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-347
+                      - generic [ref=e1324]: KP
+                      - generic [ref=e1325]:
+                        - generic [ref=e1326]: Kavya Patel
+                        - generic [ref=e1327]: Paytm · Chennai
+                  - cell "Referral" [ref=e1328]:
+                    - generic [ref=e1329]:
+                      - img [ref=e1330]
+                      - text: Referral
+                  - cell "Senior Backend Engineer" [ref=e1335]
+                  - cell "60" [ref=e1336]:
+                    - generic [ref=e1340]: "60"
+                  - cell "Offered" [ref=e1341]:
+                    - generic [ref=e1342]: Offered
+                  - cell "2 yrs" [ref=e1343]
+                  - cell "₹8.0 LPA" [ref=e1344]
+                  - cell "19/04/2026" [ref=e1345]
+                  - cell "Actions for Kavya Patel" [ref=e1346]:
+                    - button "Actions for Kavya Patel" [ref=e1348]:
+                      - img
+                - row "AG Arjun Gupta Postman · Bengaluru Naukri Full-Stack Developer 59 MCQ 9 yrs ₹27.0 LPA 06/04/2026 Actions for Arjun Gupta" [ref=e1349]:
+                  - cell "AG Arjun Gupta Postman · Bengaluru" [ref=e1350]:
+                    - link "AG Arjun Gupta Postman · Bengaluru" [ref=e1351] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-306
+                      - generic [ref=e1352]: AG
+                      - generic [ref=e1353]:
+                        - generic [ref=e1354]: Arjun Gupta
+                        - generic [ref=e1355]: Postman · Bengaluru
+                  - cell "Naukri" [ref=e1356]:
+                    - generic [ref=e1357]:
+                      - img [ref=e1358]
+                      - text: Naukri
+                  - cell "Full-Stack Developer" [ref=e1361]
+                  - cell "59" [ref=e1362]:
+                    - generic [ref=e1366]: "59"
+                  - cell "MCQ" [ref=e1367]:
+                    - generic [ref=e1368]: MCQ
+                  - cell "9 yrs" [ref=e1369]
+                  - cell "₹27.0 LPA" [ref=e1370]
+                  - cell "06/04/2026" [ref=e1371]
+                  - cell "Actions for Arjun Gupta" [ref=e1372]:
+                    - button "Actions for Arjun Gupta" [ref=e1374]:
+                      - img
+                - row "KD Karan Desai Infosys · Mysuru Referral Senior Backend Engineer 58 Sourced 3 yrs ₹16.0 LPA 21/04/2026 Actions for Karan Desai" [ref=e1375]:
+                  - cell "KD Karan Desai Infosys · Mysuru" [ref=e1376]:
+                    - link "KD Karan Desai Infosys · Mysuru" [ref=e1377] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-208
+                      - generic [ref=e1378]: KD
+                      - generic [ref=e1379]:
+                        - generic [ref=e1380]: Karan Desai
+                        - generic [ref=e1381]: Infosys · Mysuru
+                  - cell "Referral" [ref=e1382]:
+                    - generic [ref=e1383]:
+                      - img [ref=e1384]
+                      - text: Referral
+                  - cell "Senior Backend Engineer" [ref=e1389]
+                  - cell "58" [ref=e1390]:
+                    - generic [ref=e1394]: "58"
+                  - cell "Sourced" [ref=e1395]:
+                    - generic [ref=e1396]: Sourced
+                  - cell "3 yrs" [ref=e1397]
+                  - cell "₹16.0 LPA" [ref=e1398]
+                  - cell "21/04/2026" [ref=e1399]
+                  - cell "Actions for Karan Desai" [ref=e1400]:
+                    - button "Actions for Karan Desai" [ref=e1402]:
+                      - img
+                - row "TR Tanvi Rao CRED · Hyderabad LinkedIn QA Automation Lead 58 Offered 9 yrs ₹24.0 LPA 15/04/2026 Actions for Tanvi Rao" [ref=e1403]:
+                  - cell "TR Tanvi Rao CRED · Hyderabad" [ref=e1404]:
+                    - link "TR Tanvi Rao CRED · Hyderabad" [ref=e1405] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-315
+                      - generic [ref=e1406]: TR
+                      - generic [ref=e1407]:
+                        - generic [ref=e1408]: Tanvi Rao
+                        - generic [ref=e1409]: CRED · Hyderabad
+                  - cell "LinkedIn" [ref=e1410]:
+                    - generic [ref=e1411]:
+                      - img [ref=e1412]
+                      - text: LinkedIn
+                  - cell "QA Automation Lead" [ref=e1416]
+                  - cell "58" [ref=e1417]:
+                    - generic [ref=e1421]: "58"
+                  - cell "Offered" [ref=e1422]:
+                    - generic [ref=e1423]: Offered
+                  - cell "9 yrs" [ref=e1424]
+                  - cell "₹24.0 LPA" [ref=e1425]
+                  - cell "15/04/2026" [ref=e1426]
+                  - cell "Actions for Tanvi Rao" [ref=e1427]:
+                    - button "Actions for Tanvi Rao" [ref=e1429]:
+                      - img
+                - row "VR Vikram Reddy Meesho · Mumbai Internal ML Engineer (NLP) 57 Tech1 9 yrs ₹21.0 LPA 24/04/2026 Actions for Vikram Reddy" [ref=e1430]:
+                  - cell "VR Vikram Reddy Meesho · Mumbai" [ref=e1431]:
+                    - link "VR Vikram Reddy Meesho · Mumbai" [ref=e1432] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-324
+                      - generic [ref=e1433]: VR
+                      - generic [ref=e1434]:
+                        - generic [ref=e1435]: Vikram Reddy
+                        - generic [ref=e1436]: Meesho · Mumbai
+                  - cell "Internal" [ref=e1437]:
+                    - generic [ref=e1438]:
+                      - img [ref=e1439]
+                      - text: Internal
+                  - cell "ML Engineer (NLP)" [ref=e1444]
+                  - cell "57" [ref=e1445]:
+                    - generic [ref=e1449]: "57"
+                  - cell "Tech1" [ref=e1450]:
+                    - generic [ref=e1451]: Tech1
+                  - cell "9 yrs" [ref=e1452]
+                  - cell "₹21.0 LPA" [ref=e1453]
+                  - cell "24/04/2026" [ref=e1454]
+                  - cell "Actions for Vikram Reddy" [ref=e1455]:
+                    - button "Actions for Vikram Reddy" [ref=e1457]:
+                      - img
+                - row "MJ Meera Joshi Razorpay · Hyderabad Referral QA Automation Lead 55 Tech2 7 yrs ₹22.0 LPA 09/04/2026 Actions for Meera Joshi" [ref=e1458]:
+                  - cell "MJ Meera Joshi Razorpay · Hyderabad" [ref=e1459]:
+                    - link "MJ Meera Joshi Razorpay · Hyderabad" [ref=e1460] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-337
+                      - generic [ref=e1461]: MJ
+                      - generic [ref=e1462]:
+                        - generic [ref=e1463]: Meera Joshi
+                        - generic [ref=e1464]: Razorpay · Hyderabad
+                  - cell "Referral" [ref=e1465]:
+                    - generic [ref=e1466]:
+                      - img [ref=e1467]
+                      - text: Referral
+                  - cell "QA Automation Lead" [ref=e1472]
+                  - cell "55" [ref=e1473]:
+                    - generic [ref=e1477]: "55"
+                  - cell "Tech2" [ref=e1478]:
+                    - generic [ref=e1479]: Tech2
+                  - cell "7 yrs" [ref=e1480]
+                  - cell "₹22.0 LPA" [ref=e1481]
+                  - cell "09/04/2026" [ref=e1482]
+                  - cell "Actions for Meera Joshi" [ref=e1483]:
+                    - button "Actions for Meera Joshi" [ref=e1485]:
+                      - img
+                - row "VJ Vivek Joshi Razorpay · Hyderabad Naukri QA Automation Lead 54 Sourced 7 yrs ₹10.0 LPA 01/04/2026 Actions for Vivek Joshi" [ref=e1486]:
+                  - cell "VJ Vivek Joshi Razorpay · Hyderabad" [ref=e1487]:
+                    - link "VJ Vivek Joshi Razorpay · Hyderabad" [ref=e1488] [cursor=pointer]:
+                      - /url: /dashboard/candidates/CAND-301
+                      - generic [ref=e1489]: VJ
+                      - generic [ref=e1490]:
+                        - generic [ref=e1491]: Vivek Joshi
+                        - generic [ref=e1492]: Razorpay · Hyderabad
+                  - cell "Naukri" [ref=e1493]:
+                    - generic [ref=e1494]:
+                      - img [ref=e1495]
+                      - text: Naukri
+                  - cell "QA Automation Lead" [ref=e1498]
+                  - cell "54" [ref=e1499]:
+                    - generic [ref=e1503]: "54"
+                  - cell "Sourced" [ref=e1504]:
+                    - generic [ref=e1505]: Sourced
+                  - cell "7 yrs" [ref=e1506]
+                  - cell "₹10.0 LPA" [ref=e1507]
+                  - cell "01/04/2026" [ref=e1508]
+                  - cell "Actions for Vivek Joshi" [ref=e1509]:
+                    - button "Actions for Vivek Joshi" [ref=e1511]:
+                      - img
+            - generic [ref=e1512]:
+              - generic [ref=e1513]: Showing 1–50 of 60
+              - generic [ref=e1514]:
+                - button "Previous page" [disabled]:
+                  - img
+                - generic [ref=e1515]: 1 / 2
+                - button "Next page" [ref=e1516]:
+                  - img
+  - region "Notifications alt+T"

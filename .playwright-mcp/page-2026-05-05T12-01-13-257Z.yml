@@ -1,0 +1,179 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary "Sidebar navigation" [ref=e3]:
+      - generic [ref=e4]:
+        - link "HireJays home" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e6]
+          - generic [ref=e10]:
+            - generic [ref=e11]: HireJays
+            - generic [ref=e12]: Candidate
+        - button "Collapse sidebar" [ref=e13]:
+          - img [ref=e14]
+      - navigation [ref=e18]:
+        - list [ref=e19]:
+          - listitem [ref=e20]:
+            - link "My Application" [ref=e21] [cursor=pointer]:
+              - /url: /portal
+              - img [ref=e23]
+              - generic [ref=e26]: My Application
+          - listitem [ref=e27]:
+            - link "MCQ Test" [ref=e28] [cursor=pointer]:
+              - /url: /portal/round/mcq
+              - img [ref=e29]
+              - generic [ref=e32]: MCQ Test
+          - listitem [ref=e33]:
+            - link "Coding Test" [ref=e34] [cursor=pointer]:
+              - /url: /portal/round/coding
+              - img [ref=e35]
+              - generic [ref=e39]: Coding Test
+          - listitem [ref=e40]:
+            - link "Documents" [ref=e41] [cursor=pointer]:
+              - /url: /portal/documents
+              - img [ref=e42]
+              - generic [ref=e46]: Documents
+      - generic [ref=e50]:
+        - generic [ref=e51]: KI
+        - generic [ref=e52]:
+          - generic [ref=e53]: Karthik Iyer
+          - generic [ref=e54]: Candidate
+    - generic [ref=e55]:
+      - banner [ref=e56]:
+        - generic [ref=e58]:
+          - img
+          - searchbox "Search" [ref=e59]
+          - generic [ref=e60]:
+            - img [ref=e61]
+            - text: K
+        - button "Notifications" [ref=e63]:
+          - img
+      - main [ref=e64]:
+        - generic [ref=e66]:
+          - generic [ref=e67]:
+            - generic [ref=e68]: Welcome back
+            - heading "Hi Karthik, welcome to your HireJays journey." [level=1] [ref=e69]
+            - paragraph [ref=e70]: You're applying for Senior Backend Engineer @ Acme Tech Bangalore. You've cleared 4 of 8 stages.
+          - generic [ref=e72]:
+            - generic [ref=e73]:
+              - img [ref=e75]
+              - generic [ref=e77]:
+                - generic [ref=e78]: Action required
+                - generic [ref=e79]: Confirm Tech-2 interview slot with Vikram
+                - generic [ref=e80]: Due by 6:00 PM today
+            - button "Confirm slot" [ref=e81]:
+              - text: Confirm slot
+              - img
+          - generic [ref=e82]:
+            - generic [ref=e84]:
+              - generic [ref=e85]:
+                - heading "Your journey" [level=2] [ref=e86]
+                - generic [ref=e87]: 63% complete
+              - list [ref=e88]:
+                - listitem [ref=e89]:
+                  - img [ref=e92]
+                  - generic [ref=e95]:
+                    - generic [ref=e96]: Application received
+                    - generic [ref=e97]: Cleared
+                - listitem [ref=e98]:
+                  - img [ref=e101]
+                  - generic [ref=e104]:
+                    - generic [ref=e105]: MCQ test
+                    - generic [ref=e106]: Cleared
+                - listitem [ref=e107]:
+                  - img [ref=e110]
+                  - generic [ref=e113]:
+                    - generic [ref=e114]: Coding test
+                    - generic [ref=e115]: Cleared
+                - listitem [ref=e116]:
+                  - img [ref=e119]
+                  - generic [ref=e122]:
+                    - generic [ref=e123]: Tech-1 with Arjun
+                    - generic [ref=e124]: Cleared
+                - listitem [ref=e125]:
+                  - img [ref=e128]
+                  - generic [ref=e132]:
+                    - generic [ref=e133]: Tech-2 with Vikram
+                    - generic [ref=e134]: In progress · you're here
+                - listitem [ref=e135]:
+                  - img [ref=e138]
+                  - generic [ref=e140]:
+                    - generic [ref=e141]: HR with Ananya
+                    - generic [ref=e142]: Upcoming
+                - listitem [ref=e143]:
+                  - img [ref=e146]
+                  - generic [ref=e148]:
+                    - generic [ref=e149]: Offer
+                    - generic [ref=e150]: Upcoming
+                - listitem [ref=e151]:
+                  - img [ref=e153]
+                  - generic [ref=e155]:
+                    - generic [ref=e156]: Day 1
+                    - generic [ref=e157]: Upcoming
+            - generic [ref=e158]:
+              - generic [ref=e160]:
+                - heading "Past results" [level=2] [ref=e161]
+                - generic [ref=e162]:
+                  - generic [ref=e163]:
+                    - generic [ref=e164]:
+                      - generic [ref=e165]: MCQ round
+                      - generic [ref=e166]: Evaluated by MCQ Generator
+                    - generic [ref=e167]:
+                      - generic [ref=e168]: Passed
+                      - generic "Score 87 out of 100" [ref=e169]: "87"
+                  - generic [ref=e171]:
+                    - generic [ref=e172]:
+                      - generic [ref=e173]: Coding round
+                      - generic [ref=e174]: Evaluated by Coding Evaluator
+                    - generic [ref=e175]:
+                      - generic [ref=e176]: Passed
+                      - generic "Score 92 out of 100" [ref=e177]: "92"
+                  - generic [ref=e179]:
+                    - generic [ref=e180]:
+                      - generic [ref=e181]: Tech1 round
+                      - generic [ref=e182]: Evaluated by Arjun
+                    - generic [ref=e183]:
+                      - generic [ref=e184]: Passed
+                      - generic "Score 88 out of 100" [ref=e185]: "88"
+              - generic [ref=e188]:
+                - heading "Upcoming" [level=2] [ref=e189]
+                - generic [ref=e191]:
+                  - generic [ref=e192]:
+                    - generic [ref=e193]: Tech-2 with Vikram (AI Interviewer)
+                    - generic [ref=e194]:
+                      - generic [ref=e195]:
+                        - img [ref=e196]
+                        - text: 28/04/2026, 14:00 IST
+                      - generic [ref=e198]:
+                        - img [ref=e199]
+                        - text: Google Meet
+                  - button "Join" [ref=e202]:
+                    - text: Join
+                    - img
+          - generic [ref=e203]:
+            - generic [ref=e204]: Jump to
+            - generic [ref=e205]:
+              - link "MCQ test 30 questions · 30 min" [ref=e206] [cursor=pointer]:
+                - /url: /portal/round/mcq
+                - generic [ref=e208]:
+                  - img [ref=e210]
+                  - generic [ref=e213]:
+                    - generic [ref=e214]: MCQ test
+                    - generic [ref=e215]: 30 questions · 30 min
+                  - img [ref=e216]
+              - link "Coding test 2 problems · 90 min" [ref=e218] [cursor=pointer]:
+                - /url: /portal/round/coding
+                - generic [ref=e220]:
+                  - img [ref=e222]
+                  - generic [ref=e226]:
+                    - generic [ref=e227]: Coding test
+                    - generic [ref=e228]: 2 problems · 90 min
+                  - img [ref=e229]
+              - link "Documents 3 of 5 verified" [ref=e231] [cursor=pointer]:
+                - /url: /portal/documents
+                - generic [ref=e233]:
+                  - img [ref=e235]
+                  - generic [ref=e238]:
+                    - generic [ref=e239]: Documents
+                    - generic [ref=e240]: 3 of 5 verified
+                  - img [ref=e241]
+  - region "Notifications alt+T"

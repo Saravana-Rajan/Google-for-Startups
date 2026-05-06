@@ -1,0 +1,140 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary "Sidebar navigation" [ref=e3]:
+      - generic [ref=e4]:
+        - link "HireJays home" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e6]
+          - generic [ref=e10]:
+            - generic [ref=e11]: HireJays
+            - generic [ref=e12]: Candidate
+        - button "Collapse sidebar" [ref=e13]:
+          - img [ref=e14]
+      - navigation [ref=e18]:
+        - list [ref=e19]:
+          - listitem [ref=e20]:
+            - link "My Application" [ref=e21] [cursor=pointer]:
+              - /url: /portal
+              - img [ref=e22]
+              - generic [ref=e25]: My Application
+          - listitem [ref=e26]:
+            - link "MCQ Test" [ref=e27] [cursor=pointer]:
+              - /url: /portal/round/mcq
+              - img [ref=e28]
+              - generic [ref=e31]: MCQ Test
+          - listitem [ref=e32]:
+            - link "Coding Test" [ref=e33] [cursor=pointer]:
+              - /url: /portal/round/coding
+              - img [ref=e35]
+              - generic [ref=e39]: Coding Test
+          - listitem [ref=e40]:
+            - link "Documents" [ref=e41] [cursor=pointer]:
+              - /url: /portal/documents
+              - img [ref=e42]
+              - generic [ref=e46]: Documents
+      - generic [ref=e48]:
+        - button "Switch to dark mode" [ref=e49]:
+          - img [ref=e50]
+        - generic [ref=e52]:
+          - generic [ref=e53]: KI
+          - generic [ref=e54]:
+            - generic [ref=e55]: Karthik Iyer
+            - generic [ref=e56]: Candidate
+    - generic [ref=e57]:
+      - banner [ref=e58]:
+        - generic [ref=e60]:
+          - img
+          - searchbox "Search" [ref=e61]
+          - generic [ref=e62]:
+            - img [ref=e63]
+            - text: K
+        - button "Notifications" [ref=e65]:
+          - img
+      - main [ref=e66]:
+        - generic [ref=e68]:
+          - generic [ref=e69]:
+            - generic [ref=e70]:
+              - img [ref=e71]
+              - generic [ref=e75]: HireJays
+              - generic [ref=e76]: ·
+              - generic [ref=e77]: Two Sum
+              - generic [ref=e78]: Easy
+            - button "Exit" [ref=e80]:
+              - img
+          - main [ref=e81]:
+            - generic [ref=e82]:
+              - generic [ref=e83]: Problem
+              - heading "Two Sum" [level=1] [ref=e84]
+              - article [ref=e85]: "Given an array of integers `nums` and an integer `target`, return the indices of the two numbers such that they add up to target. You may assume that each input would have exactly one solution, and you may not use the same element twice. You can return the answer in any order. **Example 1** ``` Input: nums = [2, 7, 11, 15], target = 9 Output: [0, 1] Explanation: Because nums[0] + nums[1] == 9, we return [0, 1]. ``` **Example 2** ``` Input: nums = [3, 2, 4], target = 6 Output: [1, 2] ``` **Constraints** - 2 <= nums.length <= 10^4 - -10^9 <= nums[i] <= 10^9 - -10^9 <= target <= 10^9"
+            - generic [ref=e86]:
+              - generic [ref=e87]:
+                - generic [ref=e88]:
+                  - img [ref=e89]
+                  - generic [ref=e93]: solution.js
+                - combobox [ref=e94]:
+                  - generic: JavaScript
+                  - img [ref=e95]
+              - generic [ref=e99]: Loading...
+            - complementary [ref=e100]:
+              - generic [ref=e101]:
+                - generic [ref=e102]:
+                  - generic [ref=e103]: Test cases
+                  - generic [ref=e104]: 2/4 passing
+                - generic [ref=e105]: Partial
+              - generic [ref=e106]:
+                - generic [ref=e107]:
+                  - generic [ref=e108]:
+                    - generic [ref=e109]: "Case #1"
+                    - generic [ref=e110]:
+                      - img [ref=e111]
+                      - text: passed
+                  - generic [ref=e114]:
+                    - generic [ref=e115]: "in: nums = [2,7,11,15], target = 9"
+                    - generic [ref=e116]: "exp: [0,1]"
+                - generic [ref=e117]:
+                  - generic [ref=e118]:
+                    - generic [ref=e119]: "Case #2"
+                    - generic [ref=e120]:
+                      - img [ref=e121]
+                      - text: passed
+                  - generic [ref=e124]:
+                    - generic [ref=e125]: "in: nums = [3,2,4], target = 6"
+                    - generic [ref=e126]: "exp: [1,2]"
+                - generic [ref=e127]:
+                  - generic [ref=e128]:
+                    - generic [ref=e129]: "Case #3"
+                    - generic [ref=e130]:
+                      - img [ref=e131]
+                      - text: failed
+                  - generic [ref=e135]:
+                    - generic [ref=e136]: "in: nums = [3,3], target = 6"
+                    - generic [ref=e137]: "exp: [0,1]"
+                - generic [ref=e138]:
+                  - generic [ref=e139]:
+                    - generic [ref=e140]: "Case #4"
+                    - generic [ref=e141]:
+                      - img [ref=e142]
+                      - text: pending
+                  - generic [ref=e145]:
+                    - generic [ref=e146]: "in: nums = [-1,-2,-3,-4,-5], target = -8"
+                    - generic [ref=e147]: "exp: [2,4]"
+          - generic [ref=e148]:
+            - generic [ref=e150]: Senior Backend Engineer
+            - generic [ref=e151]:
+              - button "Run ⌘ ↵" [ref=e152]:
+                - img
+                - text: Run
+                - generic [ref=e153]: ⌘ ↵
+              - button "Submit ⌘ S" [ref=e154]:
+                - img
+                - text: Submit
+                - generic [ref=e155]: ⌘ S
+  - region "Notifications alt+T"
+  - status [ref=e156]:
+    - generic [ref=e157]:
+      - img [ref=e159]
+      - generic [ref=e161]:
+        - text: Static route
+        - button "Hide static indicator" [ref=e162] [cursor=pointer]:
+          - img [ref=e163]
+  - alert [ref=e166]

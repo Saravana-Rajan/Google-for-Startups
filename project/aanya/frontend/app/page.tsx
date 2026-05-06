@@ -1,37 +1,67 @@
 /**
- * @fileoverview HireJays public landing page — premium-SaaS visual style:
- * split hero with a live animated funnel diagram, three named persona cards
- * for the AI interviewers (Arjun, Vikram, Ananya), a horizontal stage
- * timeline of the 8-stage hiring journey, a "built on" trust strip, and a
- * single confident CTA.
+ * @fileoverview HireJays public landing page — premium SaaS layout designed
+ * to read like Linear / Vercel / Stripe rather than a templated dashboard.
+ *
+ * Section flow (top to bottom):
+ *   1. Sticky nav
+ *   2. Dramatic HERO — animated gradient background, big confident headline,
+ *      layered live-pipeline mockup with floating event cards on the right,
+ *      bigger CTAs with mini-stat trust row beneath.
+ *   3. "Built on / Powered by" trust strip — marquee of stack badges.
+ *   4. Persona section — three big persona cards (Arjun, Vikram, Ananya)
+ *      with the Vikram-bug fix in PersonaCard, plus a quoted testimonial.
+ *   5. "How it actually works" — 5 alternating-layout steps with bespoke
+ *      product mockups for each.
+ *   6. Live recruiter dashboard preview — KPI grid + funnel + activity feed
+ *      framed as a browser screenshot.
+ *   7. Comparison table — old way vs HireJays way.
+ *   8. FAQ accordion (5 items).
+ *   9. Big final CTA with founder signature.
+ *  10. Multi-column footer.
+ *
+ * All animations are scroll-driven via framer-motion and respect
+ * `prefers-reduced-motion`. Tailwind v4 + design tokens from globals.css.
  */
 "use client";
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Github,
-  Sparkles,
-  ShieldCheck,
-  Zap,
-  IndianRupee,
-} from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { HMark } from "@/components/h-mark";
-import { HeroFunnelDiagram } from "@/components/hero-funnel-diagram";
 import { PersonaCard } from "@/components/persona-card";
-import { StageTimeline } from "@/components/stage-timeline";
+import { Sparkline } from "@/components/sparkline";
 import { interviewerPersonas } from "@/lib/mock-data";
+
+// Landing-only sections live under components/landing/
+import { HeroBackground } from "@/components/landing/hero-background";
+import { HeroPipelineMockup } from "@/components/landing/hero-pipeline-mockup";
+import { BuiltOnStrip } from "@/components/landing/built-on-strip";
+import { HowItWorksSteps } from "@/components/landing/how-it-works-steps";
+import { DashboardPreview } from "@/components/landing/dashboard-preview";
+import { ComparisonTable } from "@/components/landing/comparison-table";
+import { FAQAccordion } from "@/components/landing/faq-accordion";
+import { FinalCTA } from "@/components/landing/final-cta";
+import { LandingFooter } from "@/components/landing/landing-footer";
+import { PersonaTestimonial } from "@/components/landing/persona-testimonial";
+
+// Tiny sparkline data series for the hero stats — illustrative only.
+const STAT_SPARK_AGENTS = [3, 5, 6, 8, 10, 12, 13, 14, 15];
+const STAT_SPARK_DAYS = [60, 52, 44, 38, 30, 26, 22, 20, 18];
+const STAT_SPARK_HANDS_OFF = [40, 55, 62, 70, 76, 82, 86, 89, 92];
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      {/* Top nav */}
-      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/75 backdrop-blur-xl">
+    <div className="min-h-screen flex flex-col bg-background overflow-x-hidden">
+      {/* ───────── Top nav ───────── */}
+      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/70 backdrop-blur-xl">
         <div className="container flex h-14 items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 font-semibold" aria-label="HireJays home">
+          <Link
+            href="/"
+            className="flex items-center gap-2 font-semibold"
+            aria-label="HireJays home"
+          >
             <HMark size={26} />
             <span className="font-display text-base font-bold tracking-tight">
               HireJays
@@ -41,16 +71,34 @@ export default function LandingPage() {
             </span>
           </Link>
           <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-muted-foreground">
-            <a href="#agents" className="hover:text-foreground transition-colors">Interviewers</a>
-            <a href="#how" className="hover:text-foreground transition-colors">How it works</a>
-            <a href="#cta" className="hover:text-foreground transition-colors">Try the demo</a>
+            <a href="#agents" className="hover:text-foreground transition-colors">
+              Interviewers
+            </a>
+            <a href="#how" className="hover:text-foreground transition-colors">
+              How it works
+            </a>
+            <a href="#faq" className="hover:text-foreground transition-colors">
+              FAQ
+            </a>
+            <a href="#cta" className="hover:text-foreground transition-colors">
+              Try the demo
+            </a>
           </nav>
           <div className="flex items-center gap-1.5">
             <ThemeToggle />
-            <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex h-8">
+            <Button
+              asChild
+              variant="ghost"
+              size="sm"
+              className="hidden sm:inline-flex h-8"
+            >
               <Link href="/portal">Candidate</Link>
             </Button>
-            <Button asChild size="sm" className="h-8 gap-1.5 bg-foreground text-background hover:bg-foreground/90">
+            <Button
+              asChild
+              size="sm"
+              className="h-8 gap-1.5 bg-foreground text-background hover:bg-foreground/90"
+            >
               <Link href="/dashboard">
                 Open dashboard <ArrowRight className="h-3 w-3" />
               </Link>
@@ -59,213 +107,167 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* HERO */}
-      <section className="relative overflow-hidden border-b border-border/60">
-        {/* Background flourishes */}
-        <div aria-hidden className="absolute inset-0 -z-10 bg-grid opacity-[0.35] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_30%,black,transparent)]" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_50%_40%_at_70%_20%,hsl(var(--primary)/0.18),transparent_70%)]" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_40%_30%_at_15%_60%,hsl(var(--accent)/0.12),transparent_70%)]" />
+      {/* ───────── HERO ───────── */}
+      <section className="relative overflow-hidden border-b border-border">
+        <HeroBackground />
 
-        <div className="container py-16 md:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-center">
-            {/* Left: copy */}
+        <div className="container py-14 md:py-20 lg:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-center">
+            {/* Left — copy */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/60 px-3 py-1 text-[11px] font-medium text-muted-foreground backdrop-blur">
-                <Sparkles className="h-3 w-3 text-primary" />
-                Built for the Google for Startups AI Agents Challenge
+              {/* Figma-style chip: rounded-full, border, very light shadow, brand-tinted */}
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/[0.06] px-3 py-1 text-[11px] font-semibold tracking-tight text-primary">
+                <Sparkles className="h-3 w-3" />
+                Google for Startups AI Agents Challenge
               </span>
 
-              <h1 className="font-display mt-6 text-5xl md:text-6xl lg:text-7xl font-bold tracking-tightest leading-[1.02]">
-                Hire in{" "}
-                <span className="text-brand-gradient">18 days</span>,
+              {/* Crisp solid headline — Figma uses heading color #101828 with
+                  tightened tracking. The colored word uses brand primary as
+                  a flat accent (no gradient — that read AI-generated). */}
+              <h1 className="font-display mt-6 text-[44px] md:text-6xl lg:text-[76px] font-bold tracking-[-0.04em] leading-[1.02] text-foreground">
+                Hire in <span className="text-primary">18 days</span>,
                 <br className="hidden sm:block" /> not 60.
               </h1>
 
-              <p className="mt-6 text-lg md:text-xl text-foreground/70 leading-relaxed max-w-xl">
-                HireJays is an autonomous team of 15 AI agents — they source, screen,{" "}
-                <span className="font-medium text-foreground">interview with named personas</span>
-                {" "}(Arjun, Vikram, Ananya), generate offers, and onboard your hires
-                end-to-end. India-first, built on Google ADK + Gemini.
+              <p className="mt-6 text-lg md:text-xl text-[hsl(220,9%,46%)] dark:text-foreground/70 leading-[1.55] max-w-xl">
+                HireJays is an autonomous team of{" "}
+                <span className="font-semibold text-foreground">15 AI agents</span>{" "}
+                that source, screen, interview with named personas (Arjun,
+                Vikram, Ananya), generate offers, and onboard end-to-end.
+                India-first, built on Google ADK + Gemini.
               </p>
 
-              <div className="mt-10 flex flex-col sm:flex-row gap-3">
+              <div className="mt-9 flex flex-col sm:flex-row gap-2.5">
                 <Button
                   asChild
                   size="lg"
-                  className="h-11 gap-2 bg-foreground text-background hover:bg-foreground/90 hover:shadow-glow transition-all"
+                  className="group h-11 gap-2 px-5 text-sm font-semibold bg-primary text-primary-foreground hover:bg-[hsl(225,84%,42%)] rounded-[10px] shadow-figma-sm hover:shadow-figma-md transition-all"
                 >
                   <Link href="/dashboard">
                     Try the demo
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 </Button>
-                <Button asChild size="lg" variant="outline" className="h-11">
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="h-11 px-5 text-sm font-semibold rounded-[10px] border-border bg-background hover:bg-muted/60 shadow-figma-xs"
+                >
                   <Link href="/portal">Candidate portal</Link>
                 </Button>
               </div>
 
-              {/* Trust mini-stats */}
-              <dl className="mt-10 grid grid-cols-3 gap-4 max-w-md">
+              {/* Trust mini-stats — Figma card style: white bg, thin
+                  border, almost-zero shadow, no backdrop-blur. */}
+              <dl className="mt-12 grid grid-cols-3 gap-3 max-w-lg">
                 {[
-                  { label: "agents in concert", value: "15" },
-                  { label: "avg days-to-hire", value: "18" },
-                  { label: "hands-off rate", value: "92%" },
+                  {
+                    label: "agents",
+                    value: "15",
+                    series: STAT_SPARK_AGENTS,
+                    trend: "up" as const,
+                  },
+                  {
+                    label: "days-to-hire",
+                    value: "18",
+                    series: STAT_SPARK_DAYS,
+                    trend: "down" as const,
+                  },
+                  {
+                    label: "hands-off",
+                    value: "92%",
+                    series: STAT_SPARK_HANDS_OFF,
+                    trend: "up" as const,
+                  },
                 ].map((s) => (
-                  <div key={s.label} className="border-l-2 border-border/70 pl-3">
-                    <dt className="text-[10px] uppercase tracking-wider font-medium text-muted-foreground">
+                  <div
+                    key={s.label}
+                    className="rounded-xl border border-border bg-card p-3.5 shadow-figma-xs"
+                  >
+                    <dt className="text-[10px] uppercase tracking-[0.08em] font-semibold text-muted-foreground">
                       {s.label}
                     </dt>
-                    <dd className="font-display text-2xl font-bold tracking-tight tabular-nums mt-0.5">
-                      {s.value}
+                    <dd className="mt-2 flex items-end justify-between gap-2">
+                      <span className="font-display text-[28px] font-bold tracking-[-0.02em] tabular-nums leading-none text-foreground">
+                        {s.value}
+                      </span>
+                      <Sparkline
+                        data={s.series}
+                        trend={s.trend}
+                        width={48}
+                        height={24}
+                      />
                     </dd>
                   </div>
                 ))}
               </dl>
             </motion.div>
 
-            {/* Right: live diagram */}
+            {/* Right — layered live-pipeline mockup */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:pl-6"
+              initial={{ opacity: 0, scale: 0.96, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:pl-4"
             >
-              <HeroFunnelDiagram />
+              <HeroPipelineMockup />
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* INTERVIEWER PERSONAS */}
-      <section id="agents" className="border-b border-border/60">
-        <div className="container py-20 md:py-28">
-          <div className="max-w-2xl">
-            <span className="text-[11px] uppercase tracking-wider font-semibold text-primary">
+      {/* ───────── Built on strip ───────── */}
+      <BuiltOnStrip />
+
+      {/* ───────── Interviewer personas ───────── */}
+      <section id="agents" className="border-b border-border bg-background">
+        <div className="container py-14 md:py-20">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2.5 py-1 text-[11px] font-semibold tracking-tight text-muted-foreground">
               Meet your interviewers
             </span>
-            <h2 className="font-display mt-3 text-4xl md:text-5xl font-bold tracking-tightest leading-[1.05]">
-              Three named personas. <br className="hidden sm:block" />
-              <span className="text-foreground/55">One consistent rubric.</span>
+            <h2 className="font-display mt-5 text-[36px] md:text-5xl lg:text-[56px] font-bold tracking-[-0.035em] leading-[1.05] text-foreground">
+              Three named personas.<br className="hidden sm:block" />
+              <span className="text-muted-foreground">One consistent rubric.</span>
             </h2>
-            <p className="mt-5 text-base text-foreground/70 leading-relaxed">
-              Candidates actually remember our interviewers — because they have
-              names, voices, and personalities. No more "AI bot #4."
+            <p className="mt-5 text-base md:text-lg text-muted-foreground leading-[1.55] max-w-xl mx-auto">
+              Candidates actually remember our interviewers — they have names,
+              voices, and personalities. No more &ldquo;AI bot #4&rdquo;.
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-5">
             {interviewerPersonas.map((p, i) => (
               <PersonaCard key={p.id} persona={p} index={i} />
             ))}
           </div>
+
+          <PersonaTestimonial />
         </div>
       </section>
 
-      {/* HOW IT WORKS */}
-      <section id="how" className="border-b border-border/60 bg-muted/40">
-        <div className="container py-20 md:py-28">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
-            <div className="max-w-2xl">
-              <span className="text-[11px] uppercase tracking-wider font-semibold text-primary">
-                The journey
-              </span>
-              <h2 className="font-display mt-3 text-4xl md:text-5xl font-bold tracking-tightest leading-[1.05]">
-                Eight stages. Zero spreadsheets.
-              </h2>
-            </div>
-            <p className="max-w-md text-sm text-muted-foreground leading-relaxed">
-              Each stage is owned by a specialised agent. Hand-offs are clean,
-              there's a paper trail at every step, and a human is escalated to
-              only on edge cases.
-            </p>
-          </div>
-          <StageTimeline />
-        </div>
-      </section>
+      {/* ───────── How it works (5 steps) ───────── */}
+      <HowItWorksSteps />
 
-      {/* TRUST STRIP */}
-      <section className="border-b border-border/60">
-        <div className="container py-12">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div>
-              <div className="text-[10px] uppercase tracking-wider font-semibold text-muted-foreground">
-                Built on
-              </div>
-              <div className="mt-2 font-display text-lg font-semibold">
-                Google ADK · Gemini · Cloud Run
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-              {[
-                { Icon: ShieldCheck, label: "PCI-DSS aware" },
-                { Icon: Zap, label: "Sub-second routing" },
-                { Icon: IndianRupee, label: "INR-native comp models" },
-              ].map((b) => (
-                <span
-                  key={b.label}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card px-3 py-1.5"
-                >
-                  <b.Icon className="h-3 w-3 text-primary" />
-                  {b.label}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ───────── Live dashboard preview ───────── */}
+      <DashboardPreview />
 
-      {/* CTA */}
-      <section id="cta" className="relative overflow-hidden border-b border-border/60">
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_60%_at_50%_50%,hsl(var(--primary)/0.12),transparent_70%)]" />
-        <div className="container py-20 md:py-28 text-center max-w-3xl mx-auto">
-          <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tightest leading-[1.05]">
-            Stop reading resumes.{" "}
-            <span className="text-brand-gradient">Start meeting hires.</span>
-          </h2>
-          <p className="mt-5 text-base md:text-lg text-foreground/70 leading-relaxed">
-            Open the recruiter dashboard or step into the candidate portal — the
-            full demo runs against live mock data so you can poke at every screen.
-          </p>
-          <div className="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
-            <Button
-              asChild
-              size="lg"
-              className="h-12 gap-2 bg-foreground text-background hover:bg-foreground/90 hover:shadow-glow"
-            >
-              <Link href="/dashboard">
-                Try the demo
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="h-12 gap-2">
-              <a href="https://github.com" target="_blank" rel="noreferrer noopener">
-                <Github className="h-4 w-4" />
-                View on GitHub
-              </a>
-            </Button>
-          </div>
-        </div>
-      </section>
+      {/* ───────── Comparison table ───────── */}
+      <ComparisonTable />
 
-      {/* Footer */}
-      <footer className="py-10">
-        <div className="container flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
-          <div className="flex items-center gap-2">
-            <HMark size={20} />
-            <span>HireJays · made for the Google for Startups AI Agents Challenge</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <a href="https://github.com" className="hover:text-foreground transition-colors inline-flex items-center gap-1.5">
-              <Github className="h-3 w-3" /> GitHub
-            </a>
-            <span>· 2026</span>
-          </div>
-        </div>
-      </footer>
+      {/* ───────── FAQ ───────── */}
+      <FAQAccordion />
+
+      {/* ───────── Final CTA ───────── */}
+      <FinalCTA />
+
+      {/* ───────── Footer ───────── */}
+      <LandingFooter />
     </div>
   );
 }

@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Avatar primitive — matches Figma node 1149:35687. Uses
+ * rounded-full container, bg-neutral-tertiary fallback fill, text-sm
+ * semibold leading-5 for initials, and a 1px border-default ring so the
+ * avatar contrasts cleanly against any surface (including soft cards).
+ */
 "use client";
 
 import * as React from "react";
@@ -11,7 +17,7 @@ const Avatar = React.forwardRef<
   <AvatarPrimitive.Root
     ref={ref}
     className={cn(
-      "relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full",
+      "relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full ring-1 ring-inset ring-[var(--color-border-default)]",
       className
     )}
     {...props}
@@ -25,7 +31,7 @@ const AvatarImage = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <AvatarPrimitive.Image
     ref={ref}
-    className={cn("aspect-square h-full w-full", className)}
+    className={cn("aspect-square h-full w-full object-cover", className)}
     {...props}
   />
 ));
@@ -38,7 +44,7 @@ const AvatarFallback = React.forwardRef<
   <AvatarPrimitive.Fallback
     ref={ref}
     className={cn(
-      "flex h-full w-full items-center justify-center rounded-full bg-muted text-xs font-medium",
+      "flex h-full w-full items-center justify-center rounded-full bg-[var(--color-bg-neutral-tertiary)] text-sm font-semibold leading-5 text-heading",
       className
     )}
     {...props}

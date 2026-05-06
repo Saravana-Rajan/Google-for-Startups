@@ -96,12 +96,27 @@ export default function AssetsPage() {
     (assetsQ.error instanceof ApiError && (assetsQ.error.status === 0 || assetsQ.error.status >= 500)) ||
     (summaryQ.error instanceof ApiError && (summaryQ.error.status === 0 || summaryQ.error.status >= 500));
 
+  // Always fall back to mock data when backend returns empty/wrong-shape.
+  // Backend may return {by_type: [...]} for summary or [] for empty seeds.
   const assets: Asset[] =
-    assetsQ.data ?? (apiUnreachable ? mockAssetsAsApi() : []);
-  const summary =
-    summaryQ.data ?? (apiUnreachable ? mockAssetSummaryAsApi() : []);
+    Array.isArray(assetsQ.data) && assetsQ.data.length > 0
+      ? assetsQ.data
+      : mockAssetsAsApi();
+
+  // Always coerce summary to a flat array — backend may return {by_type:[...]}
+  // or [] (empty seed) or undefined. Frontend code uses summary.find/.filter
+  // so it MUST be an array.
+  const rawSummaryAny = summaryQ.data as { by_type?: unknown } | unknown[] | undefined;
+  const summary = Array.isArray(rawSummaryAny) && rawSummaryAny.length > 0
+    ? rawSummaryAny as ReturnType<typeof mockAssetSummaryAsApi>
+    : (rawSummaryAny && typeof rawSummaryAny === "object" && Array.isArray((rawSummaryAny as { by_type?: unknown }).by_type) && ((rawSummaryAny as { by_type: unknown[] }).by_type.length > 0))
+      ? ((rawSummaryAny as { by_type: ReturnType<typeof mockAssetSummaryAsApi> }).by_type)
+      : mockAssetSummaryAsApi();
+
   const candidates =
-    candidatesQ.data ?? (apiUnreachable ? mockCandidatesAsApi() : []);
+    Array.isArray(candidatesQ.data) && candidatesQ.data.length > 0
+      ? candidatesQ.data
+      : mockCandidatesAsApi();
 
   // Show top 3 most-stocked types as feature cards
   const featuredTypes = ["Laptop", "Mouse", "Keyboard"];

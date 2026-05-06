@@ -31,14 +31,17 @@ interface Stage {
 }
 
 const STAGES: Stage[] = [
-  { label: "Sourced", count: 47, agent: "Sourcer", Icon: Search, tone: "from-indigo-500 to-violet-500" },
-  { label: "MCQ", count: 28, agent: "MCQ Generator", Icon: FileText, tone: "from-violet-500 to-fuchsia-500" },
-  { label: "Coding", count: 14, agent: "Coding Evaluator", Icon: Code2, tone: "from-fuchsia-500 to-pink-500" },
-  { label: "Tech-1", count: 8, agent: "Arjun", Icon: Cpu, tone: "from-pink-500 to-rose-500" },
-  { label: "Tech-2", count: 4, agent: "Vikram", Icon: Server, tone: "from-rose-500 to-orange-500" },
-  { label: "HR", count: 3, agent: "Ananya", Icon: Heart, tone: "from-orange-500 to-amber-500" },
-  { label: "Offered", count: 2, agent: "Offer Generator", Icon: FileSignature, tone: "from-amber-500 to-yellow-500" },
-  { label: "Hired", count: 1, agent: "Onboarding", Icon: PartyPopper, tone: "from-emerald-500 to-teal-500" },
+  // Restrained palette: brand blue for screening rounds, persona-aligned
+  // colors for human-facing rounds (teal Vikram, amber Ananya), green for
+  // success states. Reads as a real product, not a rainbow demo.
+  { label: "Sourced", count: 47, agent: "Sourcer", Icon: Search, tone: "bg-primary" },
+  { label: "MCQ", count: 28, agent: "MCQ Generator", Icon: FileText, tone: "bg-primary" },
+  { label: "Coding", count: 14, agent: "Coding Evaluator", Icon: Code2, tone: "bg-primary" },
+  { label: "Tech-1", count: 8, agent: "Arjun", Icon: Cpu, tone: "bg-blue-600" },
+  { label: "Tech-2", count: 4, agent: "Vikram", Icon: Server, tone: "bg-teal-600" },
+  { label: "HR", count: 3, agent: "Ananya", Icon: Heart, tone: "bg-amber-500" },
+  { label: "Offered", count: 2, agent: "Offer Generator", Icon: FileSignature, tone: "bg-emerald-600" },
+  { label: "Hired", count: 1, agent: "Onboarding", Icon: PartyPopper, tone: "bg-emerald-700" },
 ];
 
 export function HeroFunnelDiagram({ className }: { className?: string }) {
@@ -51,14 +54,10 @@ export function HeroFunnelDiagram({ className }: { className?: string }) {
         className,
       )}
     >
-      {/* Background gradient halo */}
+      {/* Soft brand halo only — no rainbow */}
       <div
         aria-hidden
-        className="absolute -inset-12 -z-10 bg-[radial-gradient(60%_60%_at_50%_30%,hsl(var(--primary)/0.18),transparent_70%)]"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 rounded-3xl bg-gradient-to-br from-primary/[0.04] to-accent/[0.04] border border-border/60"
+        className="absolute -inset-12 -z-10 bg-[radial-gradient(60%_60%_at_50%_30%,hsl(var(--primary)/0.10),transparent_70%)]"
       />
 
       {/* Window chrome */}
@@ -91,13 +90,13 @@ export function HeroFunnelDiagram({ className }: { className?: string }) {
               }}
               style={{ width: `${widthPct}%`, marginLeft: `${(100 - widthPct) / 2}%` }}
               className={cn(
-                "relative flex items-center gap-3 rounded-xl border border-border/70 bg-card/80 backdrop-blur",
-                "px-3 py-2.5 shadow-soft",
+                "relative flex items-center gap-3 rounded-xl border border-border bg-card",
+                "px-3 py-2.5 shadow-figma-xs",
               )}
             >
               <div
                 className={cn(
-                  "grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br text-white shrink-0",
+                  "grid h-7 w-7 place-items-center rounded-lg text-white shrink-0",
                   s.tone,
                 )}
               >

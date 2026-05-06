@@ -1,0 +1,737 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e4]:
+        - link "HireJays home" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e6]
+          - generic [ref=e10]: HireJays
+          - generic [ref=e11]: demo
+        - navigation [ref=e12]:
+          - link "Interviewers" [ref=e13] [cursor=pointer]:
+            - /url: "#agents"
+          - link "How it works" [ref=e14] [cursor=pointer]:
+            - /url: "#how"
+          - link "FAQ" [ref=e15] [cursor=pointer]:
+            - /url: "#faq"
+          - link "Try the demo" [ref=e16] [cursor=pointer]:
+            - /url: "#cta"
+        - generic [ref=e17]:
+          - button "Toggle theme" [ref=e18]
+          - link "Candidate" [ref=e19] [cursor=pointer]:
+            - /url: /portal
+          - link "Open dashboard" [ref=e20] [cursor=pointer]:
+            - /url: /dashboard
+            - text: Open dashboard
+            - img
+    - generic [ref=e23]:
+      - generic [ref=e24]:
+        - generic [ref=e25]:
+          - img [ref=e26]
+          - text: Google for Startups AI Agents Challenge
+        - heading "Hire in 18 days, not 60." [level=1] [ref=e28]:
+          - text: Hire in 18 days,
+          - text: not 60.
+        - paragraph [ref=e29]: HireJays is an autonomous team of 15 AI agents that source, screen, interview with named personas (Arjun, Vikram, Ananya), generate offers, and onboard end-to-end. India-first, built on Google ADK + Gemini.
+        - generic [ref=e30]:
+          - link "Try the demo" [ref=e31] [cursor=pointer]:
+            - /url: /dashboard
+            - text: Try the demo
+            - img
+          - link "Candidate portal" [ref=e32] [cursor=pointer]:
+            - /url: /portal
+        - generic [ref=e33]:
+          - generic [ref=e34]:
+            - term [ref=e35]: agents
+            - definition [ref=e36]:
+              - generic [ref=e37]: "15"
+              - img "Sparkline trend" [ref=e38]
+          - generic [ref=e42]:
+            - term [ref=e43]: days-to-hire
+            - definition [ref=e44]:
+              - generic [ref=e45]: "18"
+              - img "Sparkline trend" [ref=e46]
+          - generic [ref=e50]:
+            - term [ref=e51]: hands-off
+            - definition [ref=e52]:
+              - generic [ref=e53]: 92%
+              - img "Sparkline trend" [ref=e54]
+      - generic [ref=e59]:
+        - generic [ref=e63]:
+          - generic [ref=e69]:
+            - img [ref=e70]
+            - generic [ref=e73]: app.hirejays.in/dashboard
+          - generic [ref=e79]:
+            - generic [ref=e80]:
+              - generic [ref=e81]:
+                - generic [ref=e82]: H
+                - generic [ref=e83]: HireJays
+                - generic [ref=e84]: · live pipeline
+              - generic [ref=e86]: live
+            - generic [ref=e91]:
+              - generic [ref=e93]:
+                - generic [ref=e97]: hirejays · live pipeline
+                - generic [ref=e98]: live
+              - generic [ref=e102]:
+                - generic [ref=e103]:
+                  - img [ref=e105]
+                  - generic [ref=e108]:
+                    - generic [ref=e109]: Sourced
+                    - generic [ref=e110]: Sourcer
+                  - generic [ref=e111]:
+                    - generic [ref=e113]: "0"
+                    - generic [ref=e114]: cand
+                - generic [ref=e116]:
+                  - img [ref=e118]
+                  - generic [ref=e121]:
+                    - generic [ref=e122]: MCQ
+                    - generic [ref=e123]: MCQ Generator
+                  - generic [ref=e124]:
+                    - generic [ref=e126]: "0"
+                    - generic [ref=e127]: cand
+                - generic [ref=e129]:
+                  - img [ref=e131]
+                  - generic [ref=e135]:
+                    - generic [ref=e136]: Coding
+                    - generic [ref=e137]: Coding Evaluator
+                  - generic [ref=e138]:
+                    - generic [ref=e140]: "0"
+                    - generic [ref=e141]: cand
+                - generic [ref=e143]:
+                  - img [ref=e145]
+                  - generic [ref=e148]:
+                    - generic [ref=e149]: Tech-1
+                    - generic [ref=e150]: Arjun
+                  - generic [ref=e151]:
+                    - generic [ref=e153]: "0"
+                    - generic [ref=e154]: cand
+                - generic [ref=e156]:
+                  - img [ref=e158]
+                  - generic [ref=e161]:
+                    - generic [ref=e162]: Tech-2
+                    - generic [ref=e163]: Vikram
+                  - generic [ref=e164]:
+                    - generic [ref=e166]: "0"
+                    - generic [ref=e167]: cand
+                - generic [ref=e169]:
+                  - img [ref=e171]
+                  - generic [ref=e173]:
+                    - generic [ref=e174]: HR
+                    - generic [ref=e175]: Ananya
+                  - generic [ref=e176]:
+                    - generic [ref=e178]: "0"
+                    - generic [ref=e179]: cand
+                - generic [ref=e181]:
+                  - img [ref=e183]
+                  - generic [ref=e186]:
+                    - generic [ref=e187]: Offered
+                    - generic [ref=e188]: Offer Generator
+                  - generic [ref=e189]:
+                    - generic [ref=e191]: "0"
+                    - generic [ref=e192]: cand
+                - generic [ref=e194]:
+                  - img [ref=e196]
+                  - generic:
+                    - generic: Hired
+                    - generic: Onboarding
+                  - generic [ref=e202]:
+                    - generic [ref=e204]: "0"
+                    - generic [ref=e205]: cand
+                - generic [ref=e206]:
+                  - generic [ref=e207]: avg time-to-hire
+                  - generic [ref=e209]: 0 days
+            - generic [ref=e210]:
+              - generic [ref=e211]:
+                - img [ref=e212]
+                - text: Recent activity
+              - generic [ref=e214]:
+                - generic [ref=e215]:
+                  - generic [ref=e216]: KI
+                  - generic [ref=e217]: Karthik I.
+                  - generic [ref=e218]: passed Tech-1
+                - generic [ref=e219]:
+                  - generic [ref=e220]: AR
+                  - generic [ref=e221]: Anjali R.
+                  - generic [ref=e222]: offer accepted
+                - generic [ref=e223]:
+                  - generic [ref=e224]: RM
+                  - generic [ref=e225]: Rahul M.
+                  - generic [ref=e226]: MCQ 26/30
+                - generic [ref=e227]:
+                  - generic [ref=e228]: KI
+                  - generic [ref=e229]: Kavya I.
+                  - generic [ref=e230]: HR scheduled
+        - generic [ref=e233]:
+          - generic [ref=e234]: AR
+          - generic [ref=e235]:
+            - generic [ref=e236]: Anjali Reddy
+            - generic [ref=e237]: accepted offer · ₹18.5 LPA
+        - generic [ref=e240]:
+          - generic [ref=e241]: V
+          - generic [ref=e242]:
+            - generic [ref=e243]: Vikram booked Tech-2
+            - generic [ref=e244]: tomorrow · 14:00 IST
+    - region "Technologies HireJays is built on" [ref=e245]:
+      - generic [ref=e246]:
+        - generic [ref=e248]: Built on · Powered by
+        - generic [ref=e250]:
+          - generic [ref=e252]: Google ADK
+          - generic [ref=e254]: Gemini
+          - generic [ref=e256]: Vertex AI
+          - generic [ref=e258]: Cloud Run
+          - generic [ref=e260]: Firestore
+          - generic [ref=e261]:
+            - generic [ref=e262]: 🇮🇳
+            - generic [ref=e263]: Naukri
+          - generic [ref=e265]: LinkedIn
+          - generic [ref=e267]: HeyGen
+          - generic [ref=e269]: Google ADK
+          - generic [ref=e271]: Gemini
+          - generic [ref=e273]: Vertex AI
+          - generic [ref=e275]: Cloud Run
+          - generic [ref=e277]: Firestore
+          - generic [ref=e278]:
+            - generic [ref=e279]: 🇮🇳
+            - generic [ref=e280]: Naukri
+          - generic [ref=e282]: LinkedIn
+          - generic [ref=e284]: HeyGen
+    - generic [ref=e286]:
+      - generic [ref=e287]:
+        - generic [ref=e288]: Meet your interviewers
+        - heading "Three named personas. One consistent rubric." [level=2] [ref=e289]:
+          - text: Three named personas.
+          - text: One consistent rubric.
+        - paragraph [ref=e290]: "Candidates actually remember our interviewers — they have names, voices, and personalities. No more “AI bot #4”."
+      - generic [ref=e291]:
+        - article [ref=e292]:
+          - generic [ref=e294]:
+            - generic [ref=e295]:
+              - generic [ref=e298]: A
+              - generic [ref=e299]:
+                - generic [ref=e300]: Live
+                - button "Watch a 30-second clip of Arjun" [ref=e304]:
+                  - img [ref=e305]
+                  - text: 30-sec clip
+            - generic [ref=e308]:
+              - heading "Arjun" [level=3] [ref=e309]
+              - generic [ref=e310]: Tech Interviewer · Round 1
+            - paragraph [ref=e311]: Goes deep on fundamentals — clean code, clear thinking.
+            - list [ref=e312]:
+              - listitem [ref=e313]:
+                - img [ref=e315]
+                - generic [ref=e317]: Data structures, algorithms, complexity
+              - listitem [ref=e318]:
+                - img [ref=e320]
+                - generic [ref=e322]: Language fluency and idiomatic style
+              - listitem [ref=e323]:
+                - img [ref=e325]
+                - generic [ref=e327]: Live debugging and code-reading
+        - article [ref=e328]:
+          - generic [ref=e330]:
+            - generic [ref=e331]:
+              - generic [ref=e334]: V
+              - generic [ref=e335]:
+                - generic [ref=e336]: Live
+                - button "Watch a 30-second clip of Vikram" [ref=e340]:
+                  - img [ref=e341]
+                  - text: 30-sec clip
+            - generic [ref=e344]:
+              - heading "Vikram" [level=3] [ref=e345]
+              - generic [ref=e346]: Tech Interviewer · Round 2
+            - paragraph [ref=e347]: Systems thinker — scales, trade-offs, real-world failure modes.
+            - list [ref=e348]:
+              - listitem [ref=e349]:
+                - img [ref=e351]
+                - generic [ref=e353]: Distributed systems, scaling, reliability
+              - listitem [ref=e354]:
+                - img [ref=e356]
+                - generic [ref=e358]: Architecture trade-offs and design judgement
+              - listitem [ref=e359]:
+                - img [ref=e361]
+                - generic [ref=e363]: Production debugging and operational maturity
+        - article [ref=e364]:
+          - generic [ref=e366]:
+            - generic [ref=e367]:
+              - generic [ref=e370]: A
+              - generic [ref=e371]:
+                - generic [ref=e372]: Live
+                - button "Watch a 30-second clip of Ananya" [ref=e376]:
+                  - img [ref=e377]
+                  - text: 30-sec clip
+            - generic [ref=e380]:
+              - heading "Ananya" [level=3] [ref=e381]
+              - generic [ref=e382]: HR & Salary Negotiator
+            - paragraph [ref=e383]: Calm, sharp, fair — closes offers candidates actually accept.
+            - list [ref=e384]:
+              - listitem [ref=e385]:
+                - img [ref=e387]
+                - generic [ref=e389]: Motivation, culture fit, growth signals
+              - listitem [ref=e390]:
+                - img [ref=e392]
+                - generic [ref=e394]: Comp expectations vs. market data
+              - listitem [ref=e395]:
+                - img [ref=e397]
+                - generic [ref=e399]: Notice period, offer logistics, soft-close
+      - figure [ref=e400]:
+        - generic [ref=e401]:
+          - img [ref=e402]
+          - generic [ref=e405]:
+            - blockquote [ref=e406]: “Candidates rated their interview experience 4.8/5 — higher than 78% of human-led panels in our pilot.”
+            - generic [ref=e407]:
+              - generic [ref=e408]:
+                - img [ref=e409]
+                - img [ref=e411]
+                - img [ref=e413]
+                - img [ref=e415]
+                - img [ref=e417]
+              - generic [ref=e419]: Pilot data · n = 312 candidates
+    - generic [ref=e421]:
+      - generic [ref=e422]:
+        - generic [ref=e423]: How it actually works
+        - heading "Five steps. No spreadsheets." [level=2] [ref=e424]
+        - paragraph [ref=e425]: Every step is owned by a specialised agent. Hand-offs are clean, there's a paper trail at each step, and a human is escalated to only on edge cases.
+      - list [ref=e426]:
+        - listitem [ref=e427]:
+          - generic [ref=e430]:
+            - generic [ref=e433]:
+              - generic [ref=e434]:
+                - generic [ref=e435]: Paste JD
+                - generic [ref=e436]: Auto-refining…
+              - generic [ref=e443]:
+                - generic [ref=e444]: Go
+                - generic [ref=e445]: Postgres
+                - generic [ref=e446]: Kafka
+                - generic [ref=e447]: AWS
+                - generic [ref=e448]: 4–7 yrs
+                - generic [ref=e449]: Bengaluru
+            - generic [ref=e450]:
+              - generic [ref=e451]:
+                - img [ref=e453]
+                - generic [ref=e457]: Step 01 · Intake
+              - heading "HR pastes a JD. Gemini refines it." [level=3] [ref=e458]
+              - paragraph [ref=e459]: Drop a paragraph or a 2-page brief — HireJays standardises it into a hiring rubric, salary band, and required skills before a single agent moves.
+              - generic [ref=e460]:
+                - generic [ref=e461]: Hands-off
+                - img [ref=e462]
+        - listitem [ref=e464]:
+          - generic [ref=e467]:
+            - generic [ref=e470]:
+              - generic [ref=e471]:
+                - generic [ref=e472]: Parallel sourcing
+                - generic [ref=e473]: 4 agents · live
+              - generic [ref=e474]:
+                - generic [ref=e475]:
+                  - generic [ref=e476]: Naukri
+                  - generic [ref=e477]: "23"
+                  - generic [ref=e478]: candidates
+                - generic [ref=e482]:
+                  - generic [ref=e483]: LinkedIn
+                  - generic [ref=e484]: "18"
+                  - generic [ref=e485]: candidates
+                - generic [ref=e489]:
+                  - generic [ref=e490]: Referrals
+                  - generic [ref=e491]: "4"
+                  - generic [ref=e492]: candidates
+                - generic [ref=e496]:
+                  - generic [ref=e497]: Career Site
+                  - generic [ref=e498]: "2"
+                  - generic [ref=e499]: candidates
+            - generic [ref=e503]:
+              - generic [ref=e504]:
+                - img [ref=e506]
+                - generic [ref=e510]: Step 02 · Sourcing
+              - heading "Four agents source from four platforms — in parallel." [level=3] [ref=e511]
+              - paragraph [ref=e512]: Naukri, LinkedIn, your career site, and your referral graph. Resumes are de-duped, scored against the rubric, and only the top 30% advance.
+              - generic [ref=e513]:
+                - generic [ref=e514]: Hands-off
+                - img [ref=e515]
+        - listitem [ref=e517]:
+          - generic [ref=e520]:
+            - generic [ref=e523]:
+              - generic [ref=e524]:
+                - generic [ref=e525]: Coding Test · Two Sum
+                - generic [ref=e526]: 12/12 passed
+              - generic [ref=e527]:
+                - generic [ref=e528]: "function twoSum(nums, target) {"
+                - generic [ref=e529]: const map = new Map();
+                - generic [ref=e530]: "for (let i = 0; i < nums.length; i++) {"
+                - generic [ref=e531]: const diff = target - nums[i];
+                - generic [ref=e532]: if (map.has(diff)) return [map.get(diff), i];
+                - generic [ref=e533]: map.set(nums[i], i);
+                - generic [ref=e534]: "}"
+                - generic [ref=e535]: "}"
+              - generic [ref=e536]:
+                - generic [ref=e537]:
+                  - generic [ref=e538]: MCQ
+                  - generic [ref=e539]: 26/30
+                - generic [ref=e540]:
+                  - generic [ref=e541]: Coding
+                  - generic [ref=e542]: 92/100
+                - generic [ref=e543]:
+                  - generic [ref=e544]: Cheat
+                  - generic [ref=e545]: clean
+            - generic [ref=e546]:
+              - generic [ref=e547]:
+                - img [ref=e549]
+                - generic [ref=e554]: Step 03 · Screening
+              - heading "MCQ + coding tests, with cheat-detection on by default." [level=3] [ref=e555]
+              - paragraph [ref=e556]: Auto-generated, role-specific MCQ. Live coding editor with 12 deterministic test cases. Tab-switching, copy-paste, and webcam absence are all logged.
+              - generic [ref=e557]:
+                - generic [ref=e558]: Hands-off
+                - img [ref=e559]
+        - listitem [ref=e561]:
+          - generic [ref=e564]:
+            - generic [ref=e567]:
+              - generic [ref=e568]:
+                - generic [ref=e569]: Tech-1 with Arjun · live
+                - generic [ref=e570]: REC
+              - generic [ref=e572]:
+                - generic [ref=e573]:
+                  - generic [ref=e576]: A
+                  - generic [ref=e577]: Arjun · AI
+                - generic [ref=e578]:
+                  - generic [ref=e580]: KI
+                  - generic [ref=e581]: Karthik I.
+              - generic [ref=e588]: 14:32
+            - generic [ref=e589]:
+              - generic [ref=e590]:
+                - img [ref=e592]
+                - generic [ref=e596]: Step 04 · Interviews
+              - heading "Arjun, Vikram & Ananya conduct live video interviews." [level=3] [ref=e597]
+              - paragraph [ref=e598]: Three named AI personas — voiced via HeyGen, scored against the same rubric. Tech-1, Tech-2 and HR rounds done on Google Meet. Calendar invites auto-sent.
+              - generic [ref=e599]:
+                - generic [ref=e600]: Hands-off
+                - img [ref=e601]
+        - listitem [ref=e603]:
+          - generic [ref=e604]:
+            - generic [ref=e607]:
+              - generic [ref=e608]:
+                - generic [ref=e609]: Offer Letter · drafted
+                - generic [ref=e610]: Ready
+              - generic [ref=e611]:
+                - generic [ref=e612]: Anjali Reddy
+                - generic [ref=e613]: Full-Stack Developer · Acme Tech Bangalore
+                - generic [ref=e614]:
+                  - generic [ref=e615]: ₹18.5
+                  - generic [ref=e616]: LPA fixed
+              - generic [ref=e617]:
+                - generic [ref=e618]:
+                  - img [ref=e620]
+                  - generic [ref=e622]: Bank KYC verified
+                - generic [ref=e623]:
+                  - img [ref=e625]
+                  - generic [ref=e627]: MacBook Pro M3 reserved
+                - generic [ref=e628]:
+                  - img [ref=e630]
+                  - generic [ref=e632]: Slack + email queued for Day 1
+            - generic [ref=e633]:
+              - generic [ref=e634]:
+                - img [ref=e636]
+                - generic [ref=e643]: Step 05 · Offer & Day-1
+              - heading "Offer + onboarding auto-completes." [level=3] [ref=e644]
+              - paragraph [ref=e645]: Offer letter generated against market data. KYC verified. Laptop & assets reserved. Slack + email scheduled for Day 1. Human signs off in one click.
+              - generic [ref=e646]:
+                - generic [ref=e647]: Day 1 ready
+                - img [ref=e648]
+    - generic [ref=e652]:
+      - generic [ref=e653]:
+        - generic [ref=e654]: Recruiter cockpit
+        - heading "Every hire, one screen." [level=2] [ref=e655]
+        - paragraph [ref=e656]: Live KPIs, the full pipeline funnel, and a streaming activity feed from all 15 agents. No dashboards to wire up — it's just on.
+      - generic [ref=e659]:
+        - generic [ref=e665]:
+          - img [ref=e666]
+          - generic [ref=e669]: app.hirejays.in/dashboard
+        - generic [ref=e675]:
+          - generic [ref=e676]:
+            - generic [ref=e677]:
+              - generic [ref=e678]: Hiring overview
+              - generic [ref=e679]: Updated just now · 15 agents online
+            - generic [ref=e681]: All systems green
+          - generic [ref=e683]:
+            - generic [ref=e684]:
+              - generic [ref=e685]:
+                - img [ref=e687]
+                - generic [ref=e690]:
+                  - img [ref=e691]
+                  - text: "+2"
+              - generic [ref=e693]: "7"
+              - generic [ref=e694]: Active jobs
+            - generic [ref=e695]:
+              - generic [ref=e696]:
+                - img [ref=e698]
+                - generic [ref=e703]:
+                  - img [ref=e704]
+                  - text: "+18"
+              - generic [ref=e706]: "107"
+              - generic [ref=e707]: In pipeline
+            - generic [ref=e708]:
+              - generic [ref=e709]:
+                - img [ref=e711]
+                - generic [ref=e717]:
+                  - img [ref=e718]
+                  - text: "+1"
+              - generic [ref=e720]: "4"
+              - generic [ref=e721]: Hires this month
+            - generic [ref=e722]:
+              - generic [ref=e723]:
+                - img [ref=e725]
+                - generic [ref=e728]:
+                  - img [ref=e729]
+                  - text: −3
+              - generic [ref=e731]: "18"
+              - generic [ref=e732]: Avg days-to-hire
+          - generic [ref=e733]:
+            - generic [ref=e734]:
+              - generic [ref=e735]:
+                - generic [ref=e736]: Pipeline funnel · 7 open roles
+                - generic [ref=e737]: Sourced → Hired
+              - generic [ref=e738]:
+                - generic [ref=e739]:
+                  - generic [ref=e740]: Sourced
+                  - generic [ref=e742]: "47"
+                - generic [ref=e743]:
+                  - generic [ref=e744]: MCQ
+                  - generic [ref=e746]: "28"
+                - generic [ref=e747]:
+                  - generic [ref=e748]: Coding
+                  - generic [ref=e750]: "14"
+                - generic [ref=e751]:
+                  - generic [ref=e752]: Tech-1
+                  - generic [ref=e754]: "8"
+                - generic [ref=e755]:
+                  - generic [ref=e756]: Tech-2
+                  - generic [ref=e758]: "4"
+                - generic [ref=e759]:
+                  - generic [ref=e760]: HR
+                  - generic [ref=e762]: "3"
+                - generic [ref=e763]:
+                  - generic [ref=e764]: Offered
+                  - generic [ref=e766]: "2"
+                - generic [ref=e767]:
+                  - generic [ref=e768]: Hired
+                  - generic [ref=e770]: "1"
+            - generic [ref=e771]:
+              - generic [ref=e772]:
+                - generic [ref=e773]: Recent activity
+                - generic [ref=e774]: live
+              - generic [ref=e778]:
+                - generic [ref=e781]:
+                  - generic [ref=e782]: HireJays Scored 5 new resumes for Senior Backend Engineer
+                  - generic [ref=e783]: 2 min ago
+                - generic [ref=e786]:
+                  - generic [ref=e787]: "Cheat Detector Flagged candidate #122 — tab-switching"
+                  - generic [ref=e788]: 12 min ago
+                - generic [ref=e791]:
+                  - generic [ref=e792]: Sourcer Pulled 14 candidates from Naukri
+                  - generic [ref=e793]: 28 min ago
+                - generic [ref=e796]:
+                  - generic [ref=e797]: Coding Eval Karthik Iyer — 87/100
+                  - generic [ref=e798]: 44 min ago
+                - generic [ref=e801]:
+                  - generic [ref=e802]: Scheduler Arjun (Tech-1) booked at 11:00 IST tomorrow
+                  - generic [ref=e803]: 1 hr ago
+    - generic [ref=e805]:
+      - generic [ref=e806]:
+        - generic [ref=e807]: Old way vs HireJays way
+        - heading "One side is a panic. The other is a calendar invite." [level=2] [ref=e808]:
+          - text: One side is a panic.
+          - text: The other is a calendar invite.
+      - generic [ref=e809]:
+        - generic [ref=e810]:
+          - generic [ref=e811]: The old way
+          - generic [ref=e812]: 60-day grind
+        - generic [ref=e813]:
+          - generic [ref=e814]: The HireJays way
+          - generic [ref=e815]: 18 days, end-to-end
+      - generic [ref=e816]:
+        - generic [ref=e817]:
+          - generic [ref=e818]:
+            - img [ref=e820]
+            - generic [ref=e823]: 30–45 days to hire
+          - generic [ref=e824]:
+            - img [ref=e826]
+            - generic [ref=e828]: 4 hours to first interview
+        - generic [ref=e829]:
+          - generic [ref=e830]:
+            - img [ref=e832]
+            - generic [ref=e835]: ₹2,00,000 cost per hire
+          - generic [ref=e836]:
+            - img [ref=e838]
+            - generic [ref=e840]: Under ₹500 in compute
+        - generic [ref=e841]:
+          - generic [ref=e842]:
+            - img [ref=e844]
+            - generic [ref=e847]: 3 HR + 4 interviewers
+          - generic [ref=e848]:
+            - img [ref=e850]
+            - generic [ref=e852]: 0 humans in the loop
+        - generic [ref=e853]:
+          - generic [ref=e854]:
+            - img [ref=e856]
+            - generic [ref=e859]: Inconsistent rubrics across panels
+          - generic [ref=e860]:
+            - img [ref=e862]
+            - generic [ref=e864]: 3 named personas, 1 shared rubric
+        - generic [ref=e865]:
+          - generic [ref=e866]:
+            - img [ref=e868]
+            - generic [ref=e871]: Manual scheduling chaos
+          - generic [ref=e872]:
+            - img [ref=e874]
+            - generic [ref=e876]: Auto-booked on Google Calendar
+        - generic [ref=e877]:
+          - generic [ref=e878]:
+            - img [ref=e880]
+            - generic [ref=e883]: Resume-only screening
+          - generic [ref=e884]:
+            - img [ref=e886]
+            - generic [ref=e888]: MCQ + coding + live video
+        - generic [ref=e889]:
+          - generic [ref=e890]:
+            - img [ref=e892]
+            - generic [ref=e895]: Spreadsheets + WhatsApp + email
+          - generic [ref=e896]:
+            - img [ref=e898]
+            - generic [ref=e900]: Single recruiter cockpit
+    - generic [ref=e902]:
+      - generic [ref=e903]:
+        - generic [ref=e904]: Things people ask
+        - heading "Frequently asked." [level=2] [ref=e905]
+      - generic [ref=e906]:
+        - generic [ref=e907]:
+          - button "Will candidates feel like they're talking to a robot?" [expanded] [ref=e908]:
+            - generic [ref=e909]: Will candidates feel like they're talking to a robot?
+            - img [ref=e911]
+          - generic [ref=e913]:
+            - text: Surprisingly, no. Arjun, Vikram and Ananya are voiced via HeyGen on real human likenesses, with personalities that match the round they run. Candidates rated their interview experience
+            - strong [ref=e914]: 4.8/5
+            - text: — higher than 78% of human-led panels in our pilot.
+        - button "Is this legal? Compliance with India hiring laws?" [ref=e916]:
+          - generic [ref=e917]: Is this legal? Compliance with India hiring laws?
+          - img [ref=e919]
+        - button "What if a candidate's webcam is blocked or they have a bad connection?" [ref=e921]:
+          - generic [ref=e922]: What if a candidate's webcam is blocked or they have a bad connection?
+          - img [ref=e924]
+        - button "Can humans review or override AI decisions?" [ref=e926]:
+          - generic [ref=e927]: Can humans review or override AI decisions?
+          - img [ref=e929]
+        - button "How does it integrate with our existing ATS?" [ref=e931]:
+          - generic [ref=e932]: How does it integrate with our existing ATS?
+          - img [ref=e934]
+    - generic [ref=e940]:
+      - generic [ref=e941]: Demo is live & wired to mock data
+      - heading "Stop reading resumes. Start meeting hires." [level=2] [ref=e945]:
+        - text: Stop reading resumes.
+        - text: Start meeting hires.
+      - paragraph [ref=e946]: Open the recruiter dashboard or step into the candidate portal — the full demo runs against live mock data. Every button works.
+      - generic [ref=e947]:
+        - link "Try the demo" [ref=e948] [cursor=pointer]:
+          - /url: /dashboard
+          - text: Try the demo
+          - img
+        - link "Talk to founder" [ref=e949] [cursor=pointer]:
+          - /url: mailto:hello@hirejays.in
+          - img
+          - text: Talk to founder
+        - link "View on GitHub" [ref=e950] [cursor=pointer]:
+          - /url: https://github.com
+          - img
+          - text: View on GitHub
+      - generic [ref=e951]:
+        - generic [ref=e952]: SR
+        - generic [ref=e953]:
+          - generic [ref=e954]: Saravanarajan & team · Bengaluru
+          - generic [ref=e955]: Built solo in 7 weeks · ships every Tuesday
+    - contentinfo [ref=e956]:
+      - generic [ref=e957]:
+        - generic [ref=e958]:
+          - generic [ref=e959]:
+            - link "HireJays" [ref=e960] [cursor=pointer]:
+              - /url: /
+              - img [ref=e961]
+              - generic [ref=e965]: HireJays
+            - paragraph [ref=e966]: Autonomous AI hiring & onboarding. Built India-first on Google ADK, Gemini and Cloud Run.
+            - generic [ref=e967]:
+              - link "GitHub" [ref=e968] [cursor=pointer]:
+                - /url: https://github.com
+                - img [ref=e969]
+              - link "Twitter" [ref=e972] [cursor=pointer]:
+                - /url: "#"
+                - img [ref=e973]
+              - link "LinkedIn" [ref=e975] [cursor=pointer]:
+                - /url: "#"
+                - img [ref=e976]
+              - link "Email" [ref=e980] [cursor=pointer]:
+                - /url: mailto:hello@hirejays.in
+                - img [ref=e981]
+          - generic [ref=e984]:
+            - generic [ref=e985]:
+              - generic [ref=e986]: Product
+              - list [ref=e987]:
+                - listitem [ref=e988]:
+                  - link "Recruiter dashboard" [ref=e989] [cursor=pointer]:
+                    - /url: /dashboard
+                - listitem [ref=e990]:
+                  - link "Candidate portal" [ref=e991] [cursor=pointer]:
+                    - /url: /portal
+                - listitem [ref=e992]:
+                  - link "Interviewers" [ref=e993] [cursor=pointer]:
+                    - /url: "#agents"
+                - listitem [ref=e994]:
+                  - link "Pricing" [ref=e995] [cursor=pointer]:
+                    - /url: "#"
+            - generic [ref=e996]:
+              - generic [ref=e997]: Company
+              - list [ref=e998]:
+                - listitem [ref=e999]:
+                  - link "About" [ref=e1000] [cursor=pointer]:
+                    - /url: "#"
+                - listitem [ref=e1001]:
+                  - link "Founder note" [ref=e1002] [cursor=pointer]:
+                    - /url: "#cta"
+                - listitem [ref=e1003]:
+                  - link "Careers" [ref=e1004] [cursor=pointer]:
+                    - /url: "#"
+                - listitem [ref=e1005]:
+                  - link "Press kit" [ref=e1006] [cursor=pointer]:
+                    - /url: "#"
+            - generic [ref=e1007]:
+              - generic [ref=e1008]: Resources
+              - list [ref=e1009]:
+                - listitem [ref=e1010]:
+                  - link "How it works" [ref=e1011] [cursor=pointer]:
+                    - /url: "#how"
+                - listitem [ref=e1012]:
+                  - link "FAQ" [ref=e1013] [cursor=pointer]:
+                    - /url: "#faq"
+                - listitem [ref=e1014]:
+                  - link "Changelog" [ref=e1015] [cursor=pointer]:
+                    - /url: "#"
+                - listitem [ref=e1016]:
+                  - link "Status" [ref=e1017] [cursor=pointer]:
+                    - /url: "#"
+            - generic [ref=e1018]:
+              - generic [ref=e1019]: Legal
+              - list [ref=e1020]:
+                - listitem [ref=e1021]:
+                  - link "Privacy" [ref=e1022] [cursor=pointer]:
+                    - /url: "#"
+                - listitem [ref=e1023]:
+                  - link "Terms" [ref=e1024] [cursor=pointer]:
+                    - /url: "#"
+                - listitem [ref=e1025]:
+                  - link "DPDP compliance" [ref=e1026] [cursor=pointer]:
+                    - /url: "#"
+                - listitem [ref=e1027]:
+                  - link "Contact" [ref=e1028] [cursor=pointer]:
+                    - /url: "#"
+        - generic [ref=e1029]:
+          - generic [ref=e1030]:
+            - generic [ref=e1031]: © 2026 HireJays
+            - generic [ref=e1032]: ·
+            - generic [ref=e1033]: Built for the Google for Startups AI Agents Challenge
+          - generic [ref=e1034]:
+            - generic [ref=e1035]: v0.1 · demo
+            - generic [ref=e1036]: Made in Bengaluru 🇮🇳
+  - region "Notifications alt+T"

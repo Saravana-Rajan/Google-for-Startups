@@ -34,56 +34,58 @@ const STEPS: Step[] = [
     detail: "Pulls candidates from Naukri, LinkedIn & referrals — ranked by JD fit.",
     Icon: Search,
     agent: "Sourcer",
-    tone: "from-indigo-500 to-violet-500",
+    // Stage tones flow brand-blue → cyan → teal → emerald → amber → orange,
+    // matching the Figma brand+accent color story.
+    tone: "from-blue-700 to-indigo-600",
   },
   {
     label: "MCQ",
     detail: "Auto-generated MCQ test, auto-graded, with cheat detection on by default.",
     Icon: FileText,
     agent: "MCQ Generator",
-    tone: "from-violet-500 to-fuchsia-500",
+    tone: "from-blue-600 to-blue-500",
   },
   {
     label: "Coding",
     detail: "Live editor + 12 test cases. Scored on correctness, complexity, idiom.",
     Icon: Code2,
     agent: "Coding Evaluator",
-    tone: "from-fuchsia-500 to-pink-500",
+    tone: "from-blue-500 to-cyan-500",
   },
   {
     label: "Tech-1",
     detail: "Arjun goes deep on fundamentals, language fluency and live debugging.",
     Icon: Cpu,
     agent: "Arjun",
-    tone: "from-pink-500 to-rose-500",
+    tone: "from-cyan-500 to-teal-500",
   },
   {
     label: "Tech-2",
     detail: "Vikram pressure-tests system design, scaling, and operational maturity.",
     Icon: Server,
     agent: "Vikram",
-    tone: "from-rose-500 to-orange-500",
+    tone: "from-teal-500 to-emerald-500",
   },
   {
     label: "HR",
     detail: "Ananya reads motivation, comp expectations, notice period — soft-closes.",
     Icon: Heart,
     agent: "Ananya",
-    tone: "from-orange-500 to-amber-500",
+    tone: "from-emerald-500 to-amber-500",
   },
   {
     label: "Offer",
     detail: "Compensation modelled on market data, offer letter ready in one click.",
     Icon: FileSignature,
     agent: "Offer Generator",
-    tone: "from-amber-500 to-yellow-500",
+    tone: "from-amber-500 to-orange-500",
   },
   {
     label: "Day 1",
     detail: "Calendar invites, Slack access, laptop reserved, induction queued.",
     Icon: PartyPopper,
     agent: "Onboarding",
-    tone: "from-emerald-500 to-teal-500",
+    tone: "from-orange-500 to-amber-400",
   },
 ];
 
@@ -100,9 +102,8 @@ export function StageTimeline() {
           {STEPS.map((s, i) => (
             <motion.li
               key={s.label}
-              initial={reduce ? false : { opacity: 0, y: 14 }}
-              whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
+              initial={false}
+              animate={reduce ? undefined : { opacity: 1, y: 0 }}
               transition={{
                 duration: 0.5,
                 delay: i * 0.05,

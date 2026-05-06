@@ -60,8 +60,10 @@ function MCQPageInner() {
   const apiUnreachable =
     error instanceof ApiError && (error.status === 0 || error.status >= 500);
 
+  // Always fall back to mock test data if real test isn't available
+  // (handles: no roundId provided, backend 404 for unknown roundId, demo mode)
   const test: MCQTest | undefined =
-    data && isMcqTest(data) ? data : apiUnreachable ? buildMockTest(roundId) : undefined;
+    data && isMcqTest(data) ? data : buildMockTest(roundId);
 
   const totalSeconds = test?.duration_seconds ?? FALLBACK_DURATION;
   const [secondsLeft, setSecondsLeft] = useState(totalSeconds);

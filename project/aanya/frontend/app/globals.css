@@ -3,7 +3,17 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ============================================================================
+ * Token system — sourced from Figma file "Trial Design System Experimental"
+ * (BW8a1UT5quooZ5tQYdsPsC). The shadcn HSL channel variables (--background,
+ * --foreground, --primary, etc.) are kept so existing primitives keep working.
+ * Layered alongside them are the Figma-named tokens (--color-text-heading,
+ * --color-bg-brand, --spacing-4, --radius-rounded-base, --font-size-text-xl,
+ * etc.) which the refactored components consume directly.
+ * ========================================================================== */
+
 @theme inline {
+  /* shadcn channel-based colors (HSL) */
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
@@ -27,7 +37,7 @@
   --color-warning: hsl(var(--warning));
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-display-jakarta), var(--font-inter), ui-sans-serif, system-ui;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "JetBrains Mono", "SF Mono", Menlo, monospace;
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -36,66 +46,197 @@
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 10px);
 
-  /* Letter spacing scale extensions */
   --tracking-tightest: -0.04em;
   --tracking-extra-tight: -0.025em;
+  --tracking-figma-tight: -0.025em;
 }
 
 @layer base {
   :root {
-    /* Brand colors */
-    --primary: 243 75% 59%;
+    /* ---------- shadcn HSL channels (tuned to the Figma palette) ---------- */
+    /* Brand (#1447e6) → HSL(225, 84%, 49%) */
+    --primary: 225 84% 49%;
     --primary-foreground: 0 0% 100%;
-    --accent: 18 100% 67%;
-    --accent-foreground: 24 9% 10%;
+    /* Accent — warm amber (#fe9a00) for tasteful contrast against deep blue */
+    --accent: 38 100% 50%;
+    --accent-foreground: 222 47% 11%;
 
-    /* Neutrals — warm, not cold */
-    --background: 60 9% 98%;
-    --foreground: 24 9% 10%;
-    --muted: 60 5% 96%;
-    --muted-foreground: 25 5% 45%;
+    /* Neutrals — Figma uses cool gray (gray/050 #f9fafb baseline) */
+    --background: 0 0% 100%;                /* #ffffff */
+    --foreground: 222 47% 11%;              /* #101828 text-heading */
+    --muted: 220 14% 96%;                   /* #f3f4f6 bg-neutral-tertiary */
+    --muted-foreground: 220 9% 46%;         /* #6a7282 text-body-subtle */
     --card: 0 0% 100%;
-    --card-foreground: 24 9% 10%;
+    --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 24 9% 10%;
-    --secondary: 60 5% 94%;
-    --secondary-foreground: 24 9% 10%;
-    --border: 20 6% 90%;
-    --input: 20 6% 90%;
-    --ring: 243 75% 59%;
+    --popover-foreground: 222 47% 11%;
+    --secondary: 210 20% 98%;               /* #f9fafb bg-secondary-medium */
+    --secondary-foreground: 222 47% 11%;
+    --border: 220 13% 91%;                  /* #e5e7eb border-default */
+    --input: 220 13% 91%;
+    --ring: 225 84% 49%;
 
     /* Semantic */
-    --success: 152 60% 45%;
-    --warning: 38 92% 50%;
-    --destructive: 0 72% 51%;
+    --success: 152 100% 31%;                /* #008236 green/700 */
+    --warning: 38 100% 50%;                 /* #fe9a00 amber/500 */
+    --destructive: 348 100% 39%;            /* #c70036 rose/700 */
     --destructive-foreground: 0 0% 100%;
 
-    --radius: 0.625rem;
+    --radius: 0.75rem;                      /* rounded-base = 12px */
+
+    /* ---------- Figma-named tokens ---------- */
+    /* Text */
+    --color-text-heading: #101828;
+    --color-text-body: #4a5565;
+    --color-text-body-subtle: #6a7282;
+    --color-text-white: #ffffff;
+    --color-text-fg-brand: #1447e6;
+    --color-text-fg-brand-strong: #1c398e;
+    --color-text-fg-warning: #771d1d;
+    --color-text-fg-danger: #c70036;
+
+    /* Backgrounds */
+    --color-bg-brand: #1447e6;
+    --color-bg-brand-strong: #193cb8;
+    --color-bg-brand-soft: #dbeafe;
+    --color-bg-brand-softer: #eef6ff;
+    --color-bg-secondary-medium: #f9fafb;
+    --color-bg-neutral-primary-soft: #ffffff;
+    --color-bg-neutral-secondary-medium: #f9fafb;
+    --color-bg-neutral-secondary-strong: #f9fafb;
+    --color-bg-neutral-tertiary: #f3f4f6;
+    --color-bg-neutral-tertiary-medium: #f3f4f6;
+    --color-bg-warning-soft: #fff8f1;
+
+    /* Borders */
+    --color-border-default: #e5e7eb;
+    --color-border-default-medium: #e5e7eb;
+    --color-border-default-strong: #e5e7eb;
+    --color-border-brand: #1447e6;
+    --color-border-brand-subtle: #bedbff;
+    --color-border-warning-subtle: #fcd9bd;
+    --color-border-buffer: #ffffff;
+
+    /* Primary scale (for brand utility) */
+    --color-primary-50: #eff6ff;
+    --color-primary-100: #dbeafe;
+    --color-primary-200: #bedbff;
+    --color-primary-300: #8ec5ff;
+    --color-primary-400: #51a2ff;
+    --color-primary-500: #2b7fff;
+    --color-primary-600: #155dfc;
+    --color-primary-700: #1447e6;
+    --color-primary-800: #193cb8;
+    --color-primary-900: #1c398e;
+    --color-primary-950: #162455;
+
+    /* Spacing — Figma uses Tailwind 4px grid with half-steps */
+    --spacing-0: 0;
+    --spacing-0_5: 2px;
+    --spacing-1: 4px;
+    --spacing-1_5: 6px;
+    --spacing-2: 8px;
+    --spacing-2_5: 10px;
+    --spacing-3: 12px;
+    --spacing-3_5: 14px;
+    --spacing-4: 16px;
+    --spacing-4_5: 18px;
+    --spacing-5: 20px;
+    --spacing-6: 24px;
+    --spacing-7: 28px;
+    --spacing-8: 32px;
+    --spacing-9: 36px;
+
+    /* Typography */
+    --font-size-text-xs: 12px;
+    --font-size-text-sm: 14px;
+    --font-size-text-base: 16px;
+    --font-size-text-xl: 20px;
+    --font-size-text-2xl: 24px;
+    --font-size-text-3xl: 30px;
+    --font-size-text-4xl: 36px;
+
+    --line-height-leading-4: 16px;
+    --line-height-leading-5: 20px;
+    --line-height-leading-6: 24px;
+    --line-height-leading-7: 28px;
+    --line-height-leading-8: 32px;
+    --line-height-leading-9: 36px;
+
+    /* Radii */
+    --radius-rounded-0: 0;
+    --radius-rounded-xs: 4px;
+    --radius-rounded-sm: 6px;
+    --radius-rounded-lg: 8px;
+    --radius-rounded-base: 12px;
+    --radius-rounded-xl: 24px;
+    --radius-rounded-full: 9999px;
+
+    /* Shadows (Figma: shadow-xs and shadow-sm) */
+    --shadow-figma-xs: 0 1px 0.5px 0 rgb(29 41 61 / 0.05);
+    --shadow-figma-sm: 0 1px 2px 0 rgb(29 41 61 / 0.05);
+    --shadow-figma-md: 0 4px 6px -1px rgb(29 41 61 / 0.08), 0 2px 4px -2px rgb(29 41 61 / 0.04);
   }
 
   .dark {
-    /* Rich black with hint of indigo, not pure #000 */
-    --background: 240 10% 4%;
-    --foreground: 60 9% 98%;
-    --card: 240 10% 7%;
-    --card-foreground: 60 9% 98%;
-    --popover: 240 10% 8%;
-    --popover-foreground: 60 9% 98%;
-    --muted: 240 6% 12%;
-    --muted-foreground: 240 5% 65%;
-    --secondary: 240 6% 14%;
-    --secondary-foreground: 60 9% 98%;
-    --border: 240 6% 18%;
-    --input: 240 6% 18%;
-    --primary: 243 75% 65%;
-    --primary-foreground: 240 10% 4%;
-    --accent: 18 100% 70%;
-    --accent-foreground: 240 10% 4%;
-    --ring: 243 75% 65%;
-    --success: 152 60% 55%;
-    --warning: 38 92% 60%;
-    --destructive: 0 72% 60%;
-    --destructive-foreground: 60 9% 98%;
+    /* Dark mode invented to pair well with the #1447e6 brand: rich indigo-tinted
+       neutrals so the primary stays vibrant without buzzing. */
+    --background: 222 47% 6%;
+    --foreground: 210 20% 98%;
+    --card: 222 47% 9%;
+    --card-foreground: 210 20% 98%;
+    --popover: 222 47% 10%;
+    --popover-foreground: 210 20% 98%;
+    --muted: 222 30% 14%;
+    --muted-foreground: 220 9% 65%;
+    --secondary: 222 30% 16%;
+    --secondary-foreground: 210 20% 98%;
+    --border: 222 25% 20%;
+    --input: 222 25% 20%;
+    /* Lift the brand slightly in dark mode for contrast */
+    --primary: 219 95% 65%;
+    --primary-foreground: 222 47% 6%;
+    --accent: 38 100% 60%;
+    --accent-foreground: 222 47% 6%;
+    --ring: 219 95% 65%;
+    --success: 152 70% 45%;
+    --warning: 38 100% 60%;
+    --destructive: 348 95% 60%;
+    --destructive-foreground: 210 20% 98%;
+
+    /* Figma-named token overrides for dark */
+    --color-text-heading: #f9fafb;
+    --color-text-body: #d1d5dc;
+    --color-text-body-subtle: #99a1af;
+    --color-text-white: #ffffff;
+    --color-text-fg-brand: #51a2ff;
+    --color-text-fg-brand-strong: #8ec5ff;
+    --color-text-fg-warning: #fcd9bd;
+    --color-text-fg-danger: #ff637e;
+
+    --color-bg-brand: #2b7fff;
+    --color-bg-brand-strong: #1447e6;
+    --color-bg-brand-soft: #1c398e;
+    --color-bg-brand-softer: #162455;
+    --color-bg-secondary-medium: #18222e;
+    --color-bg-neutral-primary-soft: #0f172b;
+    --color-bg-neutral-secondary-medium: #18222e;
+    --color-bg-neutral-secondary-strong: #1d293d;
+    --color-bg-neutral-tertiary: #1d293d;
+    --color-bg-neutral-tertiary-medium: #1d293d;
+    --color-bg-warning-soft: #441306;
+
+    --color-border-default: #1d293d;
+    --color-border-default-medium: #1d293d;
+    --color-border-default-strong: #314158;
+    --color-border-brand: #2b7fff;
+    --color-border-brand-subtle: #1c398e;
+    --color-border-warning-subtle: #771d1d;
+    --color-border-buffer: #0f172b;
+
+    --shadow-figma-xs: 0 1px 0.5px 0 rgb(0 0 0 / 0.4);
+    --shadow-figma-sm: 0 1px 2px 0 rgb(0 0 0 / 0.45);
+    --shadow-figma-md: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.3);
   }
 }
 
@@ -118,10 +259,10 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Display font helper */
+/* Display font helper — Inter with tighter tracking for headlines */
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 /* Subtle scrollbar */
@@ -139,38 +280,51 @@ body {
   color: hsl(var(--foreground));
 }
 
-/* Focus rings — softer, but visible */
+/* Focus rings */
 :where(button, a, [role="button"], input, textarea, select):focus-visible {
   outline: 2px solid hsl(var(--ring) / 0.6);
   outline-offset: 2px;
   border-radius: calc(var(--radius) - 2px);
 }
 
-/* Brand gradient utility — used in mark, hero CTA */
+/* Brand gradient utility — brand blue gradient (NOT mixed with amber, that
+   read as "AI-generated" template). The Figma design system uses primary/700
+   #1447e6 as the dominant brand expression with primary/500 as a supportive
+   highlight. We mirror that here. */
 .bg-brand-gradient {
   background-image: linear-gradient(
     135deg,
     hsl(var(--primary)) 0%,
-    hsl(var(--accent)) 100%
+    color-mix(in srgb, hsl(var(--primary)) 70%, white 30%) 100%
   );
 }
 .text-brand-gradient {
-  background-image: linear-gradient(
-    135deg,
-    hsl(var(--primary)) 0%,
-    hsl(var(--accent)) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  /* No gradient — flat brand color reads as "real product" not "AI demo".
+     Kept as a class so we don't have to refactor every callsite, but the
+     visual is now restrained. */
+  color: hsl(var(--primary));
+  background-image: none;
+  background-clip: initial;
 }
 
-/* Subtle grid background — used in hero */
+/* Figma-style "shadow-xs" — used on cards, inputs, buttons. ~1px depth. */
+.shadow-figma-xs {
+  box-shadow: var(--shadow-figma-xs);
+}
+.shadow-figma-sm {
+  box-shadow: var(--shadow-figma-sm);
+}
+.shadow-figma-md {
+  box-shadow: var(--shadow-figma-md);
+}
+
+/* Subtle grid background — used in hero. Tightened to 32px (Figma uses 8pt
+   grid, 4× = 32px keeps the grid feeling intentional, not arbitrary). */
 .bg-grid {
   background-image:
-    linear-gradient(to right, hsl(var(--border) / 0.4) 1px, transparent 1px),
-    linear-gradient(to bottom, hsl(var(--border) / 0.4) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, hsl(var(--border) / 0.5) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--border) / 0.5) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 /* Dot pattern — used in cards */
