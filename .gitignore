@@ -26,8 +26,10 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+# (NOTE: removed `lib/` and `lib64/` Python-venv patterns — they were
+# eating `project/aanya/frontend/lib/` which is real source code, not
+# venv output. Real venvs are already covered by `.venv/`, `venv/`,
+# `env/` above.)
 parts/
 sdist/
 var/
