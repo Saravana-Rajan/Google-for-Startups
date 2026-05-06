@@ -83,6 +83,30 @@ except Exception as exc:  # pragma: no cover - exercised when agent in-flight
     _coding_schemas = None
 
 
+_coding_generate: Callable[..., Awaitable[Any]] | None
+try:
+    from agents.coding_test.agent import generate_coding_test as _coding_generate  # type: ignore[no-redef]
+except Exception as exc:  # pragma: no cover - exercised when agent in-flight
+    logger.warning("coding_test.generate_coding_test unavailable (%s); using stub.", exc)
+    _coding_generate = None
+
+
+def _llm_available() -> bool:
+    """Return ``True`` when the live Gemini path should be attempted.
+
+    Stub-mode short-circuits the LLM when no credentials are configured
+    so the demo never blocks on network / quota. We treat the LLM as
+    available when *either* a Google API key is present *or* Vertex AI
+    is enabled — both routes are valid for the ADK ``LlmAgent``.
+    """
+
+    import os
+
+    api_key = (os.getenv("GOOGLE_API_KEY") or "").strip()
+    vertex = (os.getenv("GOOGLE_GENAI_USE_VERTEXAI") or "").strip().lower()
+    return bool(api_key) or vertex in {"1", "true", "yes"}
+
+
 try:
     from agents.cheat_detector import schemas as _cheat_schemas  # type: ignore[attr-defined]
 except Exception as exc:  # pragma: no cover - exercised when agent in-flight
@@ -230,7 +254,11 @@ async def generate_mcq_test(
         Validated ``MCQTest`` payload as a dict.
     """
 
-    if _mcq_generate is None:
+    if _mcq_generate is None or not _llm_available():
+        if _mcq_generate is None:
+            logger.info("MCQ generator import unavailable; using stub fixtures.")
+        else:
+            logger.info("LLM credentials missing; MCQ generator using stub fixtures.")
         return _stub_mcq_test(job_id, num_questions, time_limit_minutes)
     try:
         result = await _mcq_generate(
@@ -277,9 +305,10 @@ async def generate_coding_test(
 ) -> dict[str, Any]:
     """Generate a coding test for a refined JD.
 
-    The Coding Test agent is in-flight; while its ADK ``LlmAgent`` is
-    being built we synthesize a tiny but schema-valid two-problem set
-    so the rest of the funnel can be exercised end-to-end.
+    Drives the real ``coding_test_agent`` (Gemini-backed) when the LLM
+    credentials are present, with a deterministic stub fallback so the
+    demo flow keeps working when the API key is missing or the LLM
+    invocation explodes.
 
     Args:
         refined_jd: Refined JD payload.
@@ -290,7 +319,28 @@ async def generate_coding_test(
         Validated ``CodingTest`` payload as a dict.
     """
 
-    return _stub_coding_test(refined_jd, job_id, num_problems)
+    if _coding_generate is None or not _llm_available():
+        if _coding_generate is None:
+            logger.info(
+                "Coding generator import unavailable; using stub fixtures."
+            )
+        else:
+            logger.info(
+                "LLM credentials missing; coding generator using stub fixtures."
+            )
+        return _stub_coding_test(refined_jd, job_id, num_problems)
+    try:
+        result = await _coding_generate(
+            refined_jd,
+            num_problems=num_problems,
+            job_id=job_id,
+        )
+        return result.model_dump(mode="json")
+    except Exception as exc:  # pragma: no cover - defensive
+        logger.warning(
+            "Coding generator invocation failed (%s); using stub.", exc
+        )
+        return _stub_coding_test(refined_jd, job_id, num_problems)
 
 
 async def grade_coding_submission(
@@ -845,4 +895,5 @@ __all__: list[str] = [
     "notify_candidate",
     "schedule_interview",
     "assign_assets",
+    "_llm_available",
 ]

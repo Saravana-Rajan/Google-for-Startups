@@ -112,6 +112,62 @@ class JobStatusUpdateRequest(_Base):
     status: JobStatus
 
 
+class GenerateJobTestsRequest(_Base):
+    """Body for ``POST /api/jobs/{job_id}/generate-tests``.
+
+    Recruiters call this when they click "Source candidates" or otherwise
+    finalise a job, so the per-role MCQ + coding papers exist *before*
+    the first candidate ever opens a test link.
+    """
+
+    num_mcq_questions: int = Field(default=30, ge=5, le=120)
+    num_coding_problems: int = Field(default=2, ge=1, le=5)
+    mcq_time_limit_minutes: int = Field(default=30, ge=5, le=240)
+    coding_time_limit_minutes: int = Field(default=60, ge=10, le=240)
+    force_regenerate: bool = Field(
+        default=False,
+        description=(
+            "If true, regenerate the tests even if a generated_tests entry "
+            "already exists for this job. Defaults to false (idempotent)."
+        ),
+    )
+
+
+class GenerateJobTestsResponse(_Base):
+    """Result of running the per-role test generators against a job."""
+
+    job_id: str
+    mcq_test_id: str
+    coding_test_id: str
+    generated_at: datetime
+    status: Literal["success", "regenerated", "cached", "stub_mode"]
+    used_stub: bool = Field(
+        default=False,
+        description="True when the LLM was unavailable and stub fixtures were used.",
+    )
+
+
+class JobFullResponse(_Base):
+    """Aggregated job view consumed by the recruiter dashboard.
+
+    Combines the job summary, refined JD, candidate funnel counts and
+    test-generation status into a single payload so the frontend can
+    render the job page with one round-trip.
+    """
+
+    job: JobSummaryResponse
+    refined_jd: dict[str, Any] | None
+    candidate_count: int
+    tests_generated: bool
+    mcq_test_id: str | None = None
+    coding_test_id: str | None = None
+    tests_generated_at: datetime | None = None
+    funnel: dict[str, int] = Field(
+        default_factory=dict,
+        description="Map of ApplicationStatus -> count for this job.",
+    )
+
+
 # ---------------------------------------------------------------------------
 # Candidates
 # ---------------------------------------------------------------------------
@@ -193,6 +249,40 @@ class ApplicationAdvanceResponse(_Base):
     application_id: str
     new_status: ApplicationStatus
     new_round: int
+    previous_round: int = Field(
+        default=0,
+        description="The round_number BEFORE this advance call.",
+    )
+    test_id_if_generated: str | None = Field(
+        default=None,
+        description=(
+            "Newly generated test id (MCQ or coding) when advancing into "
+            "a test-bearing round; None for interview rounds or when the "
+            "job's generated_tests catalogue already had the test."
+        ),
+    )
+
+
+# ---------------------------------------------------------------------------
+# Demo seeding
+# ---------------------------------------------------------------------------
+
+
+class DemoSeedResponse(_Base):
+    """Result of ``POST /api/demo/seed-flow``.
+
+    Returns identifiers the demo UI / curl scripts can use to drive the
+    rest of the flow (open a test, advance a stage, etc.).
+    """
+
+    job_id: str
+    refined_jd_id: str
+    mcq_test_id: str
+    coding_test_id: str
+    candidates: list[dict[str, Any]] = Field(default_factory=list)
+    applications: list[dict[str, Any]] = Field(default_factory=list)
+    rounds: list[dict[str, Any]] = Field(default_factory=list)
+    used_stub: bool = Field(default=False)
 
 
 # ---------------------------------------------------------------------------
@@ -371,6 +461,11 @@ __all__: list[str] = [
     "JobSummaryResponse",
     "JobDetailResponse",
     "JobStatusUpdateRequest",
+    "GenerateJobTestsRequest",
+    "GenerateJobTestsResponse",
+    "JobFullResponse",
+    # Demo
+    "DemoSeedResponse",
     # Candidates
     "CandidateSummaryResponse",
     "CandidateDetailResponse",

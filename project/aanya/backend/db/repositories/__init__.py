@@ -14,6 +14,7 @@ from backend.db.repositories.audit_event_repo import AuditEventRepository
 from backend.db.repositories.candidate_repo import CandidateRepository
 from backend.db.repositories.cheat_flag_repo import CheatFlagRepository
 from backend.db.repositories.document_repo import DocumentRepository
+from backend.db.repositories.generated_test_repo import GeneratedTestRepository
 from backend.db.repositories.job_repo import JobRepository
 from backend.db.repositories.offer_repo import OfferRepository
 from backend.db.repositories.refined_jd_repo import RefinedJDRepository
@@ -27,6 +28,7 @@ __all__: list[str] = [
     "CandidateRepository",
     "CheatFlagRepository",
     "DocumentRepository",
+    "GeneratedTestRepository",
     "JobRepository",
     "OfferRepository",
     "RefinedJDRepository",

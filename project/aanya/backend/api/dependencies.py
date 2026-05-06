@@ -24,6 +24,7 @@ from backend.db.repositories import (
     CandidateRepository,
     CheatFlagRepository,
     DocumentRepository,
+    GeneratedTestRepository,
     JobRepository,
     OfferRepository,
     RefinedJDRepository,
@@ -128,6 +129,17 @@ def get_audit_repo(db: Any = None) -> AuditEventRepository:
     return AuditEventRepository(db or get_firestore_client())
 
 
+def get_generated_test_repo(db: Any = None) -> GeneratedTestRepository:
+    """Return a ``GeneratedTestRepository`` instance.
+
+    Used by the per-job test-generation endpoint to cache MCQ + coding
+    papers so the LLM is invoked once per role rather than once per
+    candidate.
+    """
+
+    return GeneratedTestRepository(db or get_firestore_client())
+
+
 # ---------------------------------------------------------------------------
 # GCS client (optional — used by the resume upload endpoint)
 # ---------------------------------------------------------------------------
@@ -189,6 +201,7 @@ __all__: list[str] = [
     "get_document_repo",
     "get_offer_repo",
     "get_audit_repo",
+    "get_generated_test_repo",
     "get_storage_bucket",
     "get_agent_runners",
 ]

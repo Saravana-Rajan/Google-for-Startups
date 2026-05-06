@@ -24,6 +24,7 @@ import {
   FileSignature,
   PartyPopper,
   Search,
+  Lock,
   type LucideIcon,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -157,16 +158,34 @@ export default function PortalHomePage() {
                     <div className="min-w-0 flex-1 pb-1">
                       <div
                         className={cn(
-                          "text-sm font-medium leading-tight",
+                          "text-sm font-medium leading-tight flex items-center gap-2",
                           current && "text-foreground font-semibold",
                           done && "text-foreground/80",
                           !done && !current && "text-muted-foreground",
                         )}
                       >
                         {meta.label}
+                        {current && (
+                          // Pulsing indigo dot — reinforces the ring on the
+                          // node itself so the active stage is unmissable.
+                          <span className="relative inline-flex h-2 w-2 shrink-0" aria-hidden>
+                            <span className="absolute inline-flex h-full w-full rounded-full bg-primary opacity-60 animate-ping" />
+                            <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+                          </span>
+                        )}
                       </div>
-                      <div className="text-[11px] text-muted-foreground mt-0.5">
-                        {done ? "Cleared" : current ? "In progress · you're here" : "Upcoming"}
+                      <div className="text-[11px] mt-0.5">
+                        {done && (
+                          <span className="text-muted-foreground">Cleared</span>
+                        )}
+                        {current && (
+                          <span className="font-semibold text-primary">
+                            ← Take this round now
+                          </span>
+                        )}
+                        {!done && !current && (
+                          <span className="text-muted-foreground">Upcoming</span>
+                        )}
                       </div>
                     </div>
                   </li>
@@ -236,34 +255,112 @@ export default function PortalHomePage() {
         </div>
       </div>
 
-      {/* Quick links */}
+      {/* Quick links — only the current round is unlocked. Documents stays
+          accessible (it is not a gated assessment). Future rounds show a
+          lock + the recruiter-handoff explainer text. */}
       <div>
         <div className="text-[11px] uppercase tracking-wider font-semibold text-muted-foreground mb-3">
           Jump to
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {[
-            { href: "/portal/round/mcq", title: "MCQ test", subtitle: "30 questions · 30 min", Icon: FileText },
-            { href: "/portal/round/coding", title: "Coding test", subtitle: "2 problems · 90 min", Icon: Code2 },
-            { href: "/portal/documents", title: "Documents", subtitle: "3 of 5 verified", Icon: Clock },
-          ].map((q) => (
-            <Link key={q.href} href={q.href}>
-              <Card className="group h-full border-border/70 hover:border-primary/40 transition-colors hover:shadow-elevated">
+            {
+              href: "/portal/round/mcq",
+              title: "MCQ test",
+              subtitle: "30 questions · 30 min",
+              Icon: FileText,
+              stage: "MCQ" as PipelineStage,
+            },
+            {
+              href: "/portal/round/coding",
+              title: "Coding test",
+              subtitle: "2 problems · 90 min",
+              Icon: Code2,
+              stage: "Coding" as PipelineStage,
+            },
+            {
+              href: "/portal/documents",
+              title: "Documents",
+              subtitle: "3 of 5 verified",
+              Icon: Clock,
+              stage: null,
+            },
+          ].map((q) => {
+            const stageIndex = q.stage ? PIPELINE_STAGES.indexOf(q.stage) : -1;
+            const completed = stageIndex !== -1 && stageIndex < stageIdx;
+            const isCurrent = stageIndex !== -1 && stageIndex === stageIdx;
+            // Always-allowed (documents) OR the current stage OR a stage
+            // the candidate has already cleared (so they can review their
+            // submission). Future stages are locked.
+            const locked = q.stage !== null && !isCurrent && !completed;
+
+            const cardInner = (
+              <Card
+                className={cn(
+                  "group h-full border-border/70 transition-colors",
+                  locked
+                    ? "opacity-60 bg-muted/30"
+                    : "hover:border-primary/40 hover:shadow-elevated",
+                  isCurrent && "border-primary/50 bg-primary/[0.04]",
+                )}
+              >
                 <CardContent className="p-4 flex items-center gap-3">
-                  <div className="grid h-9 w-9 place-items-center rounded-lg bg-muted text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary transition-colors">
-                    <q.Icon className="h-4 w-4" />
+                  <div
+                    className={cn(
+                      "grid h-9 w-9 place-items-center rounded-lg transition-colors",
+                      locked
+                        ? "bg-muted text-muted-foreground"
+                        : isCurrent
+                          ? "bg-primary/15 text-primary"
+                          : "bg-muted text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary",
+                    )}
+                  >
+                    {locked ? (
+                      <Lock className="h-4 w-4" />
+                    ) : (
+                      <q.Icon className="h-4 w-4" />
+                    )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-sm font-medium">{q.title}</div>
+                    <div className="text-sm font-medium flex items-center gap-1.5">
+                      {q.title}
+                      {isCurrent && (
+                        <span className="text-[9px] uppercase tracking-wider font-bold text-primary bg-primary/10 px-1.5 py-0.5 rounded-sm">
+                          Now
+                        </span>
+                      )}
+                    </div>
                     <div className="text-[11px] text-muted-foreground mt-0.5">
-                      {q.subtitle}
+                      {locked
+                        ? "Locked · recruiter will unlock when ready"
+                        : q.subtitle}
                     </div>
                   </div>
-                  <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-foreground group-hover:translate-x-0.5 transition-all" />
+                  {!locked && (
+                    <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-foreground group-hover:translate-x-0.5 transition-all" />
+                  )}
                 </CardContent>
               </Card>
-            </Link>
-          ))}
+            );
+
+            if (locked) {
+              return (
+                <div
+                  key={q.href}
+                  aria-disabled="true"
+                  title="Locked — your recruiter will unlock this when ready."
+                  className="cursor-not-allowed"
+                >
+                  {cardInner}
+                </div>
+              );
+            }
+            return (
+              <Link key={q.href} href={q.href}>
+                {cardInner}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </div>

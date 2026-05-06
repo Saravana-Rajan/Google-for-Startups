@@ -26,6 +26,7 @@ from backend.api.dependencies import (
     get_application_repo,
     get_candidate_repo,
     get_cheat_flag_repo,
+    get_generated_test_repo,
     get_job_repo,
     get_refined_jd_repo,
     get_round_repo,
@@ -47,6 +48,7 @@ from backend.db.repositories import (
     ApplicationRepository,
     CandidateRepository,
     CheatFlagRepository,
+    GeneratedTestRepository,
     JobRepository,
     RefinedJDRepository,
     RoundRepository,
@@ -194,22 +196,93 @@ async def generate_mcq(
 @router.get("/{round_id}/test", response_model=TestForCandidateResponse)
 async def get_test_for_candidate(
     round_id: str,
+    type: RoundType | None = None,
     round_repo: RoundRepository = Depends(get_round_repo),
+    application_repo: ApplicationRepository = Depends(get_application_repo),
+    generated_test_repo: GeneratedTestRepository = Depends(get_generated_test_repo),
 ) -> TestForCandidateResponse:
-    """Return the candidate-safe view of a round's test content."""
+    """Return the candidate-safe view of a round's test content.
+
+    Resolution order:
+        1. If ``round_id`` looks like ``demo`` / ``demo-*`` / ``sample-*``
+           we serve a deterministic stub MCQ test so the frontend's demo
+           mode always has something to render — no DB hit.
+        2. If a real round exists *and* has a test attached, return it.
+        3. If the round exists but has no test attached, fall back to the
+           job-level cached ``generated_tests`` entry.
+        4. Otherwise 404.
+
+    The ``type`` query string is optional and only used to disambiguate
+    when falling back to job-level tests for a round that didn't have
+    one attached (e.g. a demo round id that maps to a job).
+    """
+
+    if _is_demo_round_id(round_id):
+        return _demo_test_response(round_id, type or "mcq")
 
     round_doc = round_repo.get_by_id(round_id)
+    if round_doc is not None:
+        test = round_doc.raw_responses.get("test")
+        if test:
+            sanitised = _strip_test_for_candidate(test, round_doc.type)
+            return TestForCandidateResponse(
+                round_id=round_id,
+                type=round_doc.type,
+                test=sanitised,
+            )
+        # Round exists but no inline test -- look up the job-level cache.
+        application = application_repo.get_by_id(round_doc.application_id)
+        if application is not None:
+            cached = generated_test_repo.find_by_job_and_type(
+                application.job_id, round_doc.type
+            )
+            if cached is not None:
+                sanitised = _strip_test_for_candidate(
+                    cached.payload, round_doc.type
+                )
+                return TestForCandidateResponse(
+                    round_id=round_id,
+                    type=round_doc.type,
+                    test=sanitised,
+                )
+
+    # No round at all: degrade gracefully to demo content so the
+    # frontend's "open the test link from a stale email" path renders
+    # something instead of throwing.
     if round_doc is None:
-        raise HTTPException(status_code=404, detail=f"Round {round_id} not found.")
-    test = round_doc.raw_responses.get("test")
-    if not test:
-        raise HTTPException(
-            status_code=404, detail=f"Round {round_id} has no test content."
+        return _demo_test_response(round_id, type or "mcq")
+
+    raise HTTPException(
+        status_code=404, detail=f"Round {round_id} has no test content."
+    )
+
+
+def _is_demo_round_id(round_id: str) -> bool:
+    """Return ``True`` for opaque ids that should serve demo content."""
+
+    if not round_id:
+        return True
+    lower = round_id.lower()
+    return lower.startswith(("demo", "sample", "stub"))
+
+
+def _demo_test_response(
+    round_id: str, round_type: RoundType
+) -> TestForCandidateResponse:
+    """Build a deterministic candidate-safe test for the demo flow."""
+
+    from backend.api import agent_runners as _runners  # local to avoid cycle
+
+    if round_type == "coding":
+        payload = _runners._stub_coding_test(
+            {"required_skills": ["Python"]}, f"demo-job-{round_id}", 2
         )
-    sanitised = _strip_test_for_candidate(test, round_doc.type)
+    else:
+        payload = _runners._stub_mcq_test(f"demo-job-{round_id}", 5, 10)
+    sanitised = _strip_test_for_candidate(payload, round_type)
     return TestForCandidateResponse(
         round_id=round_id,
-        type=round_doc.type,
+        type=round_type,
         test=sanitised,
     )
 

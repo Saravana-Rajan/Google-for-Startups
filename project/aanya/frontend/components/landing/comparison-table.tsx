@@ -30,71 +30,73 @@ export function ComparisonTable() {
 
   return (
     <section className="relative overflow-hidden border-b border-border bg-background">
-      <div className="container py-14 md:py-20">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2.5 py-1 text-[11px] font-semibold tracking-tight text-muted-foreground">
-            Old way vs HireJays way
-          </span>
-          <h2 className="font-display mt-5 text-[36px] md:text-5xl lg:text-[56px] font-bold tracking-[-0.035em] leading-[1.05] text-foreground">
-            One side is a panic.<br className="hidden sm:block" />
-            <span className="text-primary">The other is a calendar invite.</span>
-          </h2>
-        </div>
-
-        {/* Header bar — only on lg+. Cleaner Figma framing: equal-weight
-            white cards with persona color treatment differing only in border
-            and chip — not a full color flood on the right side. */}
-        <div className="mx-auto mt-14 hidden max-w-5xl grid-cols-2 gap-3 lg:grid">
-          <div className="rounded-2xl border border-border bg-card px-6 py-5 text-center shadow-figma-xs">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2 py-0.5 text-[10px] uppercase tracking-[0.08em] font-semibold text-rose-700 ring-1 ring-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-500/30">
-              The old way
+      <div className="container py-16 md:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2.5 py-1 text-[11px] uppercase tracking-[0.08em] font-semibold text-muted-foreground">
+              Old way vs HireJays way
             </span>
-            <div className="font-display mt-2 text-xl font-bold tracking-[-0.025em] text-foreground/60 line-through decoration-rose-400/60 decoration-2">
-              60-day grind
+            <h2 className="font-display mt-5 text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-bold tracking-[-0.035em] leading-[1.05] text-foreground">
+              One side is a panic.<br className="hidden sm:block" />
+              <span className="text-primary">The other is a calendar invite.</span>
+            </h2>
+          </div>
+
+          {/* Header bar — only on lg+. Cleaner Figma framing: equal-weight
+              white cards with persona color treatment differing only in border
+              and chip — not a full color flood on the right side. */}
+          <div className="mx-auto mt-12 md:mt-14 lg:mt-16 hidden max-w-5xl grid-cols-2 gap-3 lg:grid">
+            <div className="rounded-base border border-border bg-card px-6 py-5 text-center shadow-figma-xs">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2 py-0.5 text-[10px] uppercase tracking-[0.08em] font-semibold text-rose-700 ring-1 ring-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-500/30">
+                The old way
+              </span>
+              <div className="font-display mt-2 text-xl font-bold tracking-[-0.025em] text-foreground/60 line-through decoration-rose-400/60 decoration-2">
+                60-day grind
+              </div>
+            </div>
+            <div className="rounded-base border-2 border-primary bg-card px-6 py-5 text-center shadow-figma-md">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] uppercase tracking-[0.08em] font-semibold text-primary ring-1 ring-primary/30">
+                The HireJays way
+              </span>
+              <div className="font-display mt-2 text-xl font-bold tracking-[-0.025em] text-foreground">
+                18 days, end-to-end
+              </div>
             </div>
           </div>
-          <div className="rounded-2xl border-2 border-primary bg-card px-6 py-5 text-center shadow-figma-md">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] uppercase tracking-[0.08em] font-semibold text-primary ring-1 ring-primary/30">
-              The HireJays way
-            </span>
-            <div className="font-display mt-2 text-xl font-bold tracking-[-0.025em] text-foreground">
-              18 days, end-to-end
-            </div>
-          </div>
-        </div>
 
-        <div className="mx-auto mt-3 max-w-5xl space-y-2.5">
-          {ROWS.map((row, i) => (
-            <motion.div
-              key={row.oldWay}
-              initial={false}
-              animate={reduce ? undefined : { opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className="grid grid-cols-1 gap-2.5 lg:grid-cols-2"
-            >
-              {/* Old way cell — muted, struck-through feel */}
-              <div className={cn(
-                "flex items-center gap-3 rounded-xl border border-border bg-[hsl(220,14%,96%)]/60 px-5 py-4 dark:bg-muted/40",
-                "text-foreground/70",
-              )}>
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-rose-50 text-rose-600 ring-1 ring-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-500/30">
-                  <X className="h-3 w-3" strokeWidth={3.5} />
-                </span>
-                <span className="text-sm leading-snug">{row.oldWay}</span>
-              </div>
-              {/* New way cell — Figma "branded card" pattern: white surface,
-                  brand-tinted left border accent, brand check chip. */}
-              <div className={cn(
-                "relative flex items-center gap-3 rounded-xl border border-border bg-card px-5 py-4 shadow-figma-xs",
-                "border-l-[3px] border-l-primary",
-              )}>
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary/10 text-primary ring-1 ring-primary/20">
-                  <Check className="h-3 w-3" strokeWidth={3.5} />
-                </span>
-                <span className="text-sm font-medium leading-snug text-foreground">{row.newWay}</span>
-              </div>
-            </motion.div>
-          ))}
+          <div className="mx-auto mt-3 max-w-5xl space-y-3">
+            {ROWS.map((row, i) => (
+              <motion.div
+                key={row.oldWay}
+                initial={false}
+                animate={reduce ? undefined : { opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                className="grid grid-cols-1 gap-3 lg:grid-cols-2"
+              >
+                {/* Old way cell — muted, struck-through feel */}
+                <div className={cn(
+                  "flex min-h-[64px] items-center gap-3 rounded-base border border-border bg-muted/60 px-5 py-4 dark:bg-muted/40",
+                  "text-muted-foreground",
+                )}>
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-rose-50 text-rose-600 ring-1 ring-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-500/30">
+                    <X className="h-3 w-3" strokeWidth={3.5} />
+                  </span>
+                  <span className="text-sm leading-snug">{row.oldWay}</span>
+                </div>
+                {/* New way cell — Figma "branded card" pattern: white surface,
+                    brand-tinted left border accent, brand check chip. */}
+                <div className={cn(
+                  "relative flex min-h-[64px] items-center gap-3 rounded-base border border-border bg-card px-5 py-4 shadow-figma-xs",
+                  "border-l-[3px] border-l-primary",
+                )}>
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary/10 text-primary ring-1 ring-primary/20">
+                    <Check className="h-3 w-3" strokeWidth={3.5} />
+                  </span>
+                  <span className="text-sm font-medium leading-snug text-foreground">{row.newWay}</span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -27,6 +27,7 @@ from backend import __version__
 from backend.api.assets import router as assets_router
 from backend.api.applications import router as applications_router
 from backend.api.candidates import router as candidates_router
+from backend.api.demo import router as demo_router
 from backend.api.jobs import router as jobs_router
 from backend.api.middleware import add_error_handling, add_request_logging
 from backend.api.rounds import router as rounds_router
@@ -78,6 +79,7 @@ def create_app() -> FastAPI:
     app.include_router(applications_router)
     app.include_router(rounds_router)
     app.include_router(assets_router)
+    app.include_router(demo_router)
 
     async def _health_payload() -> dict[str, Any]:
         firestore_ok = await _check_firestore()

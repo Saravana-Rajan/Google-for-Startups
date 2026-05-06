@@ -72,18 +72,18 @@ export function PersonaCard({
     <motion.article
       initial={false}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.5, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{ y: -4, transition: { duration: 0.2 } }}
       className={cn(
-        "group relative overflow-hidden rounded-2xl border border-border bg-card text-card-foreground",
+        "group relative flex h-full flex-col overflow-hidden rounded-base border border-border bg-card text-card-foreground",
         "shadow-figma-xs hover:shadow-figma-md transition-shadow duration-300",
         className,
       )}
     >
       {/* Top accent ribbon — 4px, solid, persona color */}
-      <div className={cn("h-1", accent)} />
+      <div className={cn("h-1 w-full", accent)} />
 
-      <div className="px-6 pt-6 pb-6">
+      <div className="flex flex-1 flex-col px-6 pt-6 pb-6">
         {/* Avatar row */}
         <div className="flex items-center justify-between">
           <div className="relative">

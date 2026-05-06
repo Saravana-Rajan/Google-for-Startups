@@ -1,0 +1,36 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - link "HireJays home" [ref=e5] [cursor=pointer]:
+      - /url: /
+      - img [ref=e6]
+      - generic [ref=e16]: HireJays
+    - generic [ref=e17]:
+      - generic [ref=e18]:
+        - heading "Welcome back" [level=1] [ref=e19]
+        - paragraph [ref=e20]: Sign in to your HireJays workspace
+      - generic [ref=e21]:
+        - generic [ref=e22]:
+          - text: Email
+          - generic [ref=e23]:
+            - img
+            - textbox "Email" [ref=e24]:
+              - /placeholder: you@company.com
+        - generic [ref=e25]:
+          - text: Password
+          - generic [ref=e26]:
+            - img
+            - textbox "Password" [ref=e27]:
+              - /placeholder: "********"
+        - generic [ref=e28]:
+          - button "Sign in as Recruiter" [ref=e29]:
+            - text: Sign in as Recruiter
+            - img
+          - button "Continue as Candidate" [ref=e30]:
+            - text: Continue as Candidate
+            - img
+      - note [ref=e31]: "Demo: any email/password works. Pick your role above."
+    - link "Back to home" [ref=e33] [cursor=pointer]:
+      - /url: /
+      - img [ref=e34]
+      - text: Back to home
+  - region "Notifications alt+T"

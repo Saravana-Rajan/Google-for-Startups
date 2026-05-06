@@ -54,33 +54,34 @@ export function DashboardPreview() {
   const max = Math.max(...FUNNEL.map((f) => f.count));
 
   return (
-    <section className="relative overflow-hidden border-b border-border bg-[hsl(220,14%,96%)]/40 dark:bg-muted/30">
+    <section className="relative overflow-hidden border-b border-border bg-muted/40 dark:bg-muted/30">
       {/* Top wash — single restrained brand tint */}
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_50%_30%_at_50%_0%,hsl(var(--primary)/0.06),transparent_70%)]"
       />
 
-      <div className="container py-14 md:py-20">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-2.5 py-1 text-[11px] font-semibold tracking-tight text-muted-foreground shadow-figma-xs">
-            Recruiter cockpit
-          </span>
-          <h2 className="font-display mt-5 text-[36px] md:text-5xl lg:text-[56px] font-bold tracking-[-0.035em] leading-[1.05] text-foreground">
-            Every hire, <span className="text-primary">one screen</span>.
-          </h2>
-          <p className="mt-5 text-base md:text-lg text-muted-foreground leading-[1.55] max-w-xl mx-auto">
-            Live KPIs, the full pipeline funnel, and a streaming activity feed
-            from all 15 agents. No dashboards to wire up — it&apos;s just on.
-          </p>
-        </div>
+      <div className="container py-16 md:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-2.5 py-1 text-[11px] uppercase tracking-[0.08em] font-semibold text-muted-foreground shadow-figma-xs">
+              Recruiter cockpit
+            </span>
+            <h2 className="font-display mt-5 text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-bold tracking-[-0.035em] leading-[1.05] text-foreground">
+              Every hire, <span className="text-primary">one screen</span>.
+            </h2>
+            <p className="mt-5 text-base md:text-lg text-muted-foreground leading-[1.55] max-w-xl mx-auto">
+              Live KPIs, the full pipeline funnel, and a streaming activity feed
+              from all 15 agents. No dashboards to wire up — it&apos;s just on.
+            </p>
+          </div>
 
-        <motion.div
-          initial={false}
-          animate={reduce ? undefined : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto mt-14 max-w-6xl"
-        >
+          <motion.div
+            initial={false}
+            animate={reduce ? undefined : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="relative mx-auto mt-12 md:mt-14 lg:mt-16 max-w-6xl"
+          >
           {/* Soft single-color glow under — subtle, brand-only */}
           <div
             aria-hidden
@@ -129,10 +130,10 @@ export function DashboardPreview() {
                       </span>
                       <span
                         className={cn(
-                          "inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-semibold",
-                          k.up
-                            ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30"
-                            : "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30",
+                          "inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums",
+                          // Both up=true (more pipeline) and up=false on
+                          // days-to-hire are GOOD — both use emerald.
+                          "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30",
                         )}
                       >
                         {k.up ? <ArrowUp className="h-2.5 w-2.5" /> : <ArrowDown className="h-2.5 w-2.5" />}
@@ -162,7 +163,7 @@ export function DashboardPreview() {
                   <div className="space-y-2.5">
                     {FUNNEL.map((f, i) => (
                       <div key={f.label} className="grid grid-cols-[80px_1fr_40px] items-center gap-3">
-                        <div className="text-[11px] font-medium text-foreground/75">{f.label}</div>
+                        <div className="text-right text-[11px] font-medium text-foreground/75 tabular-nums">{f.label}</div>
                         <div className="relative h-5 overflow-hidden rounded-md bg-muted">
                           <motion.div
                             initial={reduce ? false : { width: 0 }}
@@ -219,6 +220,7 @@ export function DashboardPreview() {
             </div>
           </BrowserFrame>
         </motion.div>
+        </div>
       </div>
     </section>
   );

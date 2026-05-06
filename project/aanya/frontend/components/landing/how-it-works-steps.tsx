@@ -2,8 +2,8 @@
  * @fileoverview Five-step "how it actually works" section. Each step is a
  * full-width row with a stylised mini-mockup on the left (alternating sides at
  * lg+) and an explanation on the right. Mockups are pure JSX/SVG so they
- * scale and theme cleanly — no image assets. Reveals are scroll-driven via
- * framer-motion `whileInView`, staggered.
+ * scale and theme cleanly — no image assets. Reveals fire on mount (no
+ * `whileInView` — that caused invisibility bugs at certain viewports).
  */
 "use client";
 
@@ -288,91 +288,93 @@ export function HowItWorksSteps() {
       id="how"
       className="relative overflow-hidden border-b border-border bg-background"
     >
-      <div className="container py-14 md:py-20">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2.5 py-1 text-[11px] font-semibold tracking-tight text-muted-foreground">
-            How it actually works
-          </span>
-          <h2 className="font-display mt-5 text-[36px] md:text-5xl lg:text-[56px] font-bold tracking-[-0.035em] leading-[1.05] text-foreground">
-            Five steps. <span className="text-muted-foreground">No spreadsheets.</span>
-          </h2>
-          <p className="mt-5 text-base md:text-lg text-muted-foreground leading-[1.55] max-w-xl mx-auto">
-            Every step is owned by a specialised agent. Hand-offs are clean,
-            there&apos;s a paper trail at each step, and a human is escalated
-            to only on edge cases.
-          </p>
-        </div>
+      <div className="container py-16 md:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2.5 py-1 text-[11px] uppercase tracking-[0.08em] font-semibold text-muted-foreground">
+              How it actually works
+            </span>
+            <h2 className="font-display mt-5 text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-bold tracking-[-0.035em] leading-[1.05] text-foreground">
+              Five steps. <span className="text-muted-foreground">No spreadsheets.</span>
+            </h2>
+            <p className="mt-5 text-base md:text-lg text-muted-foreground leading-[1.55] max-w-xl mx-auto">
+              Every step is owned by a specialised agent. Hand-offs are clean,
+              there&apos;s a paper trail at each step, and a human is escalated
+              to only on edge cases.
+            </p>
+          </div>
 
-        <ol className="mt-20 space-y-20 lg:space-y-28">
-          {STEPS.map((s, i) => {
-            const reverse = i % 2 === 1;
-            return (
-              <li key={s.num} className="relative">
-                {/* Connector spine on lg+ */}
-                {i < STEPS.length - 1 && (
-                  <div
-                    aria-hidden
-                    className="absolute left-1/2 top-full hidden h-20 -translate-x-1/2 lg:block"
-                  >
-                    <div className="h-full w-px bg-gradient-to-b from-border to-transparent" />
-                  </div>
-                )}
-                <div
-                  className={cn(
-                    "grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center",
-                  )}
-                >
-                  {/* Mockup */}
-                  <motion.div
-                    initial={false}
-                    animate={reduce ? undefined : { opacity: 1, y: 0, scale: 1 }}
-                    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                    className={cn(
-                      "relative",
-                      reverse && "lg:order-2",
-                    )}
-                  >
-                    {/* Soft single brand-tinted glow — no rainbow gradient */}
+          <ol className="mt-12 md:mt-14 lg:mt-16 space-y-16 md:space-y-20 lg:space-y-24">
+            {STEPS.map((s, i) => {
+              const reverse = i % 2 === 1;
+              return (
+                <li key={s.num} className="relative">
+                  {/* Connector spine on lg+ */}
+                  {i < STEPS.length - 1 && (
                     <div
                       aria-hidden
-                      className="absolute -inset-6 -z-10 rounded-3xl blur-2xl opacity-40 bg-[radial-gradient(ellipse_70%_60%_at_50%_50%,hsl(var(--primary)/0.20),transparent_70%)]"
-                    />
-                    <s.Mockup />
-                  </motion.div>
-
-                  {/* Copy */}
-                  <motion.div
-                    initial={false}
-                    animate={reduce ? undefined : { opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                    className={cn(reverse && "lg:order-1")}
+                      className="absolute left-1/2 top-full hidden h-16 -translate-x-1/2 lg:block"
+                    >
+                      <div className="h-full w-px bg-gradient-to-b from-border to-transparent" />
+                    </div>
+                  )}
+                  <div
+                    className={cn(
+                      "grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center",
+                    )}
                   >
-                    <div className="flex items-center gap-3">
-                      <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20 shrink-0">
-                        <s.Icon className="h-5 w-5" />
-                      </span>
-                      <div className="flex flex-col">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                          Step {s.num} · {s.label}
+                    {/* Mockup */}
+                    <motion.div
+                      initial={false}
+                      animate={reduce ? undefined : { opacity: 1, y: 0, scale: 1 }}
+                      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                      className={cn(
+                        "relative",
+                        reverse && "lg:order-2",
+                      )}
+                    >
+                      {/* Soft single brand-tinted glow — no rainbow gradient */}
+                      <div
+                        aria-hidden
+                        className="absolute -inset-6 -z-10 rounded-3xl blur-2xl opacity-40 bg-[radial-gradient(ellipse_70%_60%_at_50%_50%,hsl(var(--primary)/0.20),transparent_70%)]"
+                      />
+                      <s.Mockup />
+                    </motion.div>
+
+                    {/* Copy */}
+                    <motion.div
+                      initial={false}
+                      animate={reduce ? undefined : { opacity: 1, y: 0 }}
+                      transition={{ duration: 0.6, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+                      className={cn(reverse && "lg:order-1")}
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20 shrink-0">
+                          <s.Icon className="h-5 w-5" />
                         </span>
+                        <div className="flex flex-col">
+                          <span className="font-mono text-[11px] uppercase tracking-[0.08em] font-semibold text-muted-foreground">
+                            Step {s.num} · {s.label}
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                    <h3 className="font-display mt-4 text-2xl md:text-[28px] font-bold tracking-[-0.025em] leading-[1.15] text-foreground">
-                      {s.title}
-                    </h3>
-                    <p className="mt-4 text-[16px] text-muted-foreground leading-[1.55]">
-                      {s.body}
-                    </p>
-                    <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
-                      <span>{i === STEPS.length - 1 ? "Day 1 ready" : "Hands-off"}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </div>
-                  </motion.div>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+                      <h3 className="font-display mt-4 text-xl md:text-2xl lg:text-[28px] font-semibold tracking-[-0.02em] leading-[1.2] text-foreground">
+                        {s.title}
+                      </h3>
+                      <p className="mt-4 text-base md:text-lg text-muted-foreground leading-[1.55]">
+                        {s.body}
+                      </p>
+                      <div className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
+                        <span>{i === STEPS.length - 1 ? "Day 1 ready" : "Hands-off"}</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </div>
+                    </motion.div>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       </div>
     </section>
   );

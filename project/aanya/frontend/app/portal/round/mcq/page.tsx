@@ -25,9 +25,10 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { ApiStatusBanner } from "@/components/api-status-banner";
 import { HMark } from "@/components/h-mark";
+import { CheatMonitor, CheatMonitorHeaderBadge } from "@/components/cheat-monitor";
 import { useFetchTest, useSubmitMCQ, isMcqTest } from "@/lib/queries";
 import { ApiError } from "@/lib/api-client";
-import { mcqQuestions as mockQuestions } from "@/lib/mock-data";
+import { currentCandidate, mcqQuestions as mockQuestions } from "@/lib/mock-data";
 import type { MCQResponse, MCQTest } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -161,10 +162,14 @@ function MCQPageInner() {
   };
 
   return (
+    <CheatMonitor
+      roundId={test.round_id}
+      candidateId={test.application_id ?? currentCandidate.id}
+    >
     <div className="fixed inset-0 z-50 flex flex-col bg-background overflow-hidden">
       {/* Top bar with cheat monitor + brand + timer */}
       <header className="flex items-center justify-between gap-4 border-b border-border/60 bg-card/40 backdrop-blur px-4 md:px-6 py-3">
-        {/* Cheat monitor (top-left) */}
+        {/* Cheat monitor (top-left) — live violation counter */}
         <div className="flex items-center gap-3">
           <div className="relative h-9 w-9 rounded-lg border border-emerald-500/40 bg-emerald-500/10 grid place-items-center text-emerald-600 dark:text-emerald-400">
             <ShieldCheck className="h-4 w-4" />
@@ -173,9 +178,9 @@ function MCQPageInner() {
               <span className="relative h-1.5 w-1.5 rounded-full bg-emerald-500" />
             </span>
           </div>
-          <div className="leading-tight hidden sm:block">
+          <div className="leading-tight hidden sm:flex sm:flex-col gap-1">
             <div className="text-xs font-semibold">Proctoring active</div>
-            <div className="text-[10px] text-muted-foreground">Cheat Detector · live</div>
+            <CheatMonitorHeaderBadge />
           </div>
         </div>
 
@@ -354,17 +359,19 @@ function MCQPageInner() {
         </div>
       </footer>
 
-      {/* Decorative bottom-right exit link */}
+      {/* Decorative bottom-right exit link — note: pulled to z-10 so the
+       *  webcam preview / violation panel sit above it. */}
       <Button
         variant="ghost"
         size="icon"
         onClick={() => router.push("/portal")}
-        className="fixed bottom-4 right-4 z-10 h-8 w-8 text-muted-foreground hover:text-foreground"
+        className="fixed bottom-4 left-4 z-10 h-8 w-8 text-muted-foreground hover:text-foreground"
         aria-label="Exit test"
       >
         <X className="h-4 w-4" />
       </Button>
     </div>
+    </CheatMonitor>
   );
 }
 

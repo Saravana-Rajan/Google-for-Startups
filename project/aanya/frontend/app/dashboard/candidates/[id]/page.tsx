@@ -20,16 +20,26 @@ import { use, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  ArrowLeft, Mail, Phone, MapPin, Briefcase, Calendar, AlertTriangle,
+  ArrowLeft, Mail, Phone, MapPin, Briefcase, AlertTriangle,
   CheckCircle2, Clock, XCircle, Loader2, Linkedin, Github, FileText,
   Download, MessageSquare, Send, Globe, Eye, EyeOff, Wallet, Hourglass,
-  ChevronRight, X as XIcon, Check,
+  ChevronRight, X as XIcon, ShieldCheck, ShieldAlert,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { ScoreBadge } from "@/components/score-badge";
 import { AgentAvatar } from "@/components/agent-avatar";
 import { Textarea } from "@/components/ui/textarea";
@@ -40,6 +50,8 @@ import {
   allCandidates as legacyAllCandidates,
   mockExtendedCandidatesAsApi,
   sampleRoundResults,
+  PIPELINE_STAGES,
+  type PipelineStage,
   type RoundResult,
   type AgentName,
   documents as sampleDocs,
@@ -83,6 +95,15 @@ export default function CandidateDetailPage({ params }: { params: Promise<{ id: 
   const [note, setNote] = useState("");
   const [reply, setReply] = useState("");
 
+  // "Advance to next round" dialog state. We default the schedule field to
+  // a date 2 days out so HR isn't typing from scratch.
+  const [advanceOpen, setAdvanceOpen] = useState(false);
+  const [scheduleDate, setScheduleDate] = useState<string>(() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 2);
+    return d.toISOString().slice(0, 10); // YYYY-MM-DD for native date input
+  });
+
   const apiUnreachable =
     error instanceof ApiError && (error.status === 0 || error.status >= 500);
 
@@ -121,6 +142,21 @@ export default function CandidateDetailPage({ params }: { params: Promise<{ id: 
   const flags = legacy?.flags ?? [];
   const SourceIcon = SOURCE_ICON[candidate.source] ?? Globe;
   const phoneMasked = candidate.phone ? `+91 *****${candidate.phone.slice(-4)}` : "—";
+
+  // Compute the next pipeline stage for the Advance dialog. legacy.status
+  // can be "Rejected" or "Withdrawn" too; in those cases we fall back to
+  // "Sourced" so the demo still has a sensible "next stage" to show.
+  const rawStatus = legacy?.status;
+  const currentStage: PipelineStage =
+    rawStatus && PIPELINE_STAGES.includes(rawStatus as PipelineStage)
+      ? (rawStatus as PipelineStage)
+      : "Sourced";
+  const currentStageIdx = PIPELINE_STAGES.indexOf(currentStage);
+  const nextStage: PipelineStage =
+    currentStageIdx >= 0 && currentStageIdx < PIPELINE_STAGES.length - 1
+      ? PIPELINE_STAGES[currentStageIdx + 1]
+      : currentStage;
+  const nextStageLabel = stageDisplayLabel(nextStage);
 
   const decisions = [
     { agent: "Resume Scorer" as AgentName, decision: "ADVANCE" as const, reason: `Strong fit on role. Score ${score}/100.`, ts: "Apr 16, 09:14" },
@@ -195,14 +231,18 @@ export default function CandidateDetailPage({ params }: { params: Promise<{ id: 
           <Button variant="outline" size="sm" className="gap-1.5" onClick={() => toast.success(`Message drafted to ${candidate.name}`)}>
             <MessageSquare className="h-3.5 w-3.5" /> Message
           </Button>
-          <Button variant="outline" size="sm" className="gap-1.5" onClick={() => toast.success("Round scheduled")}>
-            <Calendar className="h-3.5 w-3.5" /> Schedule next round
-          </Button>
           <Button variant="outline" size="sm" className="gap-1.5 text-rose-600 hover:text-rose-700" onClick={() => toast.error(`Rejected ${candidate.name}`)}>
             <XIcon className="h-3.5 w-3.5" /> Reject
           </Button>
-          <Button size="sm" className="gap-1.5" onClick={() => toast.success(`${candidate.name} advanced`)}>
-            <Check className="h-3.5 w-3.5" /> Advance
+          {/* Prominent primary action — the entire flow gating revolves
+              around this button. HR clicks it to unlock the next round in
+              the candidate's portal. */}
+          <Button
+            size="lg"
+            className="gap-1.5 shadow-xs"
+            onClick={() => setAdvanceOpen(true)}
+          >
+            <ChevronRight className="h-4 w-4" /> Advance to next round
           </Button>
         </div>
       </div>
@@ -288,6 +328,12 @@ export default function CandidateDetailPage({ params }: { params: Promise<{ id: 
               </div>
             </CardContent>
           </Card>
+
+          {/* Proctoring history — mock summary so HR can see the cheat-detector
+           *  output per round at a glance. Numbers are demo-only; once the
+           *  backend events endpoint is wired the totals + severity flow in
+           *  from there. */}
+          <ProctoringHistoryCard candidateId={candidate.id ?? ""} />
         </div>
 
         {/* CENTER — Tabs */}
@@ -478,15 +524,84 @@ export default function CandidateDetailPage({ params }: { params: Promise<{ id: 
         <div className="max-w-[1400px] mx-auto px-4 md:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div className="text-xs text-muted-foreground">
             Next recommended action:{" "}
-            <span className="text-foreground font-medium">Send to Tech-2 Interview with Vikram</span>
+            <span className="text-foreground font-medium">
+              Send to {nextStageLabel}
+            </span>
           </div>
-          <Button className="gap-1.5" onClick={() => toast.success(`${candidate.name} sent to Tech-2`)}>
-            <ChevronRight className="h-4 w-4" /> Send to Tech-2 Interview
+          <Button className="gap-1.5" onClick={() => setAdvanceOpen(true)}>
+            <ChevronRight className="h-4 w-4" /> Send to {nextStageLabel}
           </Button>
         </div>
       </div>
+
+      {/* Advance-to-next-round dialog. Mock: clicking Send shows a toast
+          telling the recruiter the candidate's portal will now show the
+          next round unlocked. No real email is sent — this is a UI stub. */}
+      <Dialog open={advanceOpen} onOpenChange={setAdvanceOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>
+              Send {nextStageLabel} invite to {candidate.name}?
+            </DialogTitle>
+            <DialogDescription>
+              The candidate will see the {nextStageLabel} round unlocked in
+              their portal and receive a calendar invite for the time you
+              schedule below.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-2">
+            <Label htmlFor="advance-date">Schedule for</Label>
+            <Input
+              id="advance-date"
+              type="date"
+              value={scheduleDate}
+              onChange={(e) => setScheduleDate(e.target.value)}
+              min={new Date().toISOString().slice(0, 10)}
+            />
+            <p className="text-xs text-body-subtle">
+              {nextStageLabel} typically lasts 45–60 minutes. The candidate
+              can confirm the slot from their portal.
+            </p>
+          </div>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => setAdvanceOpen(false)}
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={() => {
+                setAdvanceOpen(false);
+                toast.success(
+                  `Invite sent — ${candidate.name.split(" ")[0]} will see ${nextStageLabel} unlocked in their portal.`,
+                );
+              }}
+            >
+              <Send className="h-3.5 w-3.5" /> Send
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
+}
+
+/**
+ * Pretty-print pipeline stage names for the recruiter UI. "Tech1" reads as
+ * "Tech-1 Interview", etc. — keeps the dialog copy human.
+ */
+function stageDisplayLabel(stage: PipelineStage): string {
+  switch (stage) {
+    case "Sourced": return "Sourced";
+    case "MCQ": return "MCQ Test";
+    case "Coding": return "Coding Test";
+    case "Tech1": return "Tech-1 Interview";
+    case "Tech2": return "Tech-2 Interview";
+    case "HR": return "HR Round";
+    case "Offered": return "Offer";
+    case "Hired": return "Onboarding";
+  }
 }
 
 function ProfileLink({
@@ -513,5 +628,134 @@ function Note({ author, body, ts }: { author: string; body: string; ts: string }
       </div>
       <p className="text-sm text-muted-foreground leading-relaxed">{body}</p>
     </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Proctoring history — mock summary surfacing the cheat-detector results
+// per round on the recruiter's candidate detail page. Numbers are demo-only;
+// once the backend events endpoint is wired the totals + severity flow in
+// from there. Keyed by `candidateId` so different rows in the table show
+// stable but distinct mock data.
+// ---------------------------------------------------------------------------
+interface ProctoringRoundSummary {
+  round: "MCQ" | "Coding" | "Tech-1" | "Tech-2";
+  total: number;
+  high: number;
+  medium: number;
+  low: number;
+}
+
+function mockProctoringHistory(candidateId: string): ProctoringRoundSummary[] {
+  // Simple deterministic hash so the same candidateId always shows the
+  // same mock numbers across page reloads. Avoids "did the data change?"
+  // confusion during a demo.
+  let h = 0;
+  for (let i = 0; i < candidateId.length; i += 1) {
+    h = (h * 31 + candidateId.charCodeAt(i)) >>> 0;
+  }
+  const pick = (offset: number, max: number) =>
+    ((h >> (offset * 3)) & 0xff) % (max + 1);
+  return [
+    { round: "MCQ", total: pick(0, 6), high: pick(1, 1), medium: pick(2, 2), low: pick(3, 3) },
+    { round: "Coding", total: pick(4, 8), high: pick(5, 2), medium: pick(6, 3), low: pick(7, 3) },
+    { round: "Tech-1", total: pick(0, 4), high: 0, medium: pick(1, 2), low: pick(2, 2) },
+    { round: "Tech-2", total: 0, high: 0, medium: 0, low: 0 },
+  ];
+}
+
+function ProctoringHistoryCard({ candidateId }: { candidateId: string }) {
+  const history = mockProctoringHistory(candidateId);
+  const totalEvents = history.reduce((s, r) => s + r.total, 0);
+  const totalHigh = history.reduce((s, r) => s + r.high, 0);
+  const overallTone = totalHigh > 0
+    ? "border-rose-300 bg-rose-50 text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300"
+    : totalEvents > 4
+      ? "border-amber-300 bg-amber-50 text-amber-700 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-300"
+      : "border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300";
+
+  return (
+    <Card>
+      <CardHeader className="pb-3">
+        <CardTitle className="text-sm flex items-center gap-2">
+          <ShieldCheck className="h-3.5 w-3.5 text-primary" />
+          Proctoring history
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-3">
+        <div
+          className={cn(
+            "rounded-md border px-3 py-2 text-[11px] font-medium flex items-center gap-2",
+            overallTone,
+          )}
+        >
+          {totalHigh > 0 ? (
+            <ShieldAlert className="h-3.5 w-3.5" />
+          ) : (
+            <ShieldCheck className="h-3.5 w-3.5" />
+          )}
+          {totalHigh > 0
+            ? `${totalHigh} high-severity event${totalHigh === 1 ? "" : "s"} flagged`
+            : totalEvents === 0
+              ? "Clean across all rounds"
+              : `${totalEvents} minor event${totalEvents === 1 ? "" : "s"} — no escalations`}
+        </div>
+        <ul className="space-y-1.5">
+          {history.map((row) => (
+            <li
+              key={row.round}
+              className="flex items-center justify-between rounded-md border border-border/60 px-2.5 py-1.5"
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="text-[11px] font-mono font-semibold w-12 shrink-0">
+                  {row.round}
+                </span>
+                <span className="text-[11px] text-muted-foreground truncate">
+                  {row.total === 0 ? "no events recorded" : `${row.total} event${row.total === 1 ? "" : "s"}`}
+                </span>
+              </div>
+              <div className="flex items-center gap-1 shrink-0">
+                {row.high > 0 && (
+                  <SeverityChip dotClass="bg-rose-500" label={String(row.high)} title="High" />
+                )}
+                {row.medium > 0 && (
+                  <SeverityChip dotClass="bg-amber-500" label={String(row.medium)} title="Medium" />
+                )}
+                {row.low > 0 && (
+                  <SeverityChip dotClass="bg-emerald-500" label={String(row.low)} title="Low" />
+                )}
+                {row.total === 0 && (
+                  <span className="text-[10px] text-muted-foreground italic">—</span>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="text-[10px] text-muted-foreground leading-relaxed">
+          Mock summary for the demo. Real totals stream in from the
+          cheat-detector backend once the events endpoint is wired.
+        </p>
+      </CardContent>
+    </Card>
+  );
+}
+
+function SeverityChip({
+  dotClass,
+  label,
+  title,
+}: {
+  dotClass: string;
+  label: string;
+  title: string;
+}) {
+  return (
+    <span
+      className="inline-flex items-center gap-1 rounded-full border border-border/60 bg-muted/30 px-1.5 py-0.5 text-[10px] font-mono tabular-nums"
+      title={title}
+    >
+      <span className={cn("h-1.5 w-1.5 rounded-full", dotClass)} aria-hidden />
+      {label}
+    </span>
   );
 }

@@ -6,7 +6,7 @@
  */
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 interface BuiltOnLogo {
@@ -36,44 +36,52 @@ export function BuiltOnStrip() {
   return (
     <section
       aria-label="Technologies HireJays is built on"
-      className="relative border-y border-border bg-[hsl(220,14%,96%)]/40 dark:bg-muted/30"
+      className="relative border-y border-border bg-muted/40 dark:bg-muted/30"
     >
-      <div className="container py-10">
-        <div className="text-center">
-          <span className="inline-block text-[10px] uppercase tracking-[0.18em] font-semibold text-muted-foreground">
-            Built on · Powered by
-          </span>
-        </div>
+      <div className="container py-10 md:py-12">
+        <div className="mx-auto max-w-7xl">
+          <div className="text-center">
+            <span className="inline-block text-[11px] uppercase tracking-[0.08em] font-semibold text-muted-foreground">
+              Built on · Powered by
+            </span>
+          </div>
 
-        {/* Marquee — gradient-faded edges. Chips now use Figma badge style:
-            crisp white background, 1px border, no blur, tighter padding. */}
-        <div className="relative mt-5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-          <motion.div
-            className="flex w-max items-center gap-2.5"
-            animate={reduce ? undefined : { x: ["0%", "-50%"] }}
-            transition={{ duration: 32, repeat: Infinity, ease: "linear" }}
+          {/* Marquee — gradient-faded edges. CSS-keyframe driven so it pauses
+              on hover via the .marquee-pause-on-hover utility. */}
+          <div
+            className={cn(
+              "marquee-pause-on-hover relative mt-6 overflow-hidden",
+              "[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]",
+            )}
           >
-            {row.map((logo, i) => (
-              <span
-                key={`${logo.name}-${i}`}
-                className={cn(
-                  "inline-flex shrink-0 items-center gap-1.5 rounded-full",
-                  "border border-border bg-background px-3 py-1.5",
-                  "text-[13px] font-semibold tracking-[-0.005em] text-foreground/80",
-                  "shadow-figma-xs",
-                  "hover:text-foreground hover:border-primary/30 transition-colors",
-                )}
-              >
-                {logo.prefix && <span className="text-[13px]">{logo.prefix}</span>}
-                <span>{logo.name}</span>
-                {logo.tag && (
-                  <span className="text-[10px] font-mono text-muted-foreground">
-                    {logo.tag}
-                  </span>
-                )}
-              </span>
-            ))}
-          </motion.div>
+            <div
+              className={cn(
+                "flex w-max items-center gap-3",
+                reduce ? "" : "marquee-row",
+              )}
+            >
+              {row.map((logo, i) => (
+                <span
+                  key={`${logo.name}-${i}`}
+                  className={cn(
+                    "inline-flex shrink-0 items-center gap-1.5 rounded-full",
+                    "border border-border bg-background px-3 py-1.5",
+                    "text-[13px] font-semibold tracking-[-0.005em] text-foreground/80",
+                    "shadow-figma-xs",
+                    "hover:text-foreground hover:border-primary/30 transition-colors",
+                  )}
+                >
+                  {logo.prefix && <span className="text-[13px]">{logo.prefix}</span>}
+                  <span>{logo.name}</span>
+                  {logo.tag && (
+                    <span className="text-[10px] font-mono text-muted-foreground">
+                      {logo.tag}
+                    </span>
+                  )}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

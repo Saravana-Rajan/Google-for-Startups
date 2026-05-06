@@ -352,3 +352,55 @@ body {
   }
   .brand-ping { animation: none !important; }
 }
+
+/* ============================================================================
+ * Landing-page polish utilities (additive — do not replace existing tokens)
+ * ========================================================================== */
+
+/* Marquee row that pauses when hovered. Pair with `animate-marquee` on the
+   inner row. Used by the Built-on strip. */
+.marquee-pause-on-hover:hover .marquee-row {
+  animation-play-state: paused;
+}
+@keyframes marquee-x {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-row {
+  animation: marquee-x 32s linear infinite;
+  will-change: transform;
+}
+
+/* Standard section vertical rhythm — apply via @apply or directly. */
+.section-y {
+  padding-top: 4rem;        /* 64px */
+  padding-bottom: 4rem;
+}
+@media (min-width: 768px) {
+  .section-y {
+    padding-top: 5rem;      /* 80px */
+    padding-bottom: 5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .section-y {
+    padding-top: 6rem;      /* 96px */
+    padding-bottom: 6rem;
+  }
+}
+
+/* Inner content wrapper — caps content width while letting the section
+   background remain edge-to-edge. */
+.section-inner {
+  max-width: 80rem;         /* 1280px = max-w-7xl */
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+/* Fluid text safety — keep long words from causing horizontal overflow on
+   narrow viewports without harming normal flow. */
+.no-overflow-text {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}

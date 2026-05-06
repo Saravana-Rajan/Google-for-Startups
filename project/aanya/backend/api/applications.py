@@ -12,9 +12,12 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from backend.api.dependencies import (
+    get_agent_runners,
     get_application_repo,
     get_candidate_repo,
+    get_generated_test_repo,
     get_job_repo,
+    get_refined_jd_repo,
     get_round_repo,
 )
 from backend.api.models import (
@@ -26,10 +29,18 @@ from backend.api.models import (
 from backend.db.repositories import (
     ApplicationRepository,
     CandidateRepository,
+    GeneratedTestRepository,
     JobRepository,
+    RefinedJDRepository,
     RoundRepository,
 )
-from backend.db.schema import Application, ApplicationStatus
+from backend.db.schema import (
+    Application,
+    ApplicationStatus,
+    GeneratedTest,
+    Round,
+    RoundType,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -46,6 +57,15 @@ _ROUND_ORDER: list[ApplicationStatus] = [
     "hr_scheduled",
     "offered",
 ]
+
+
+# Round-number -> ``RoundType`` literal for the test-bearing rounds. Used
+# by ``POST /api/applications/{id}/advance`` to decide whether a freshly
+# advanced application also needs a Round + cached test attached.
+_ROUND_TYPE_BY_NUMBER: dict[int, RoundType] = {
+    1: "mcq",
+    2: "coding",
+}
 
 
 def _summary(application: Application) -> ApplicationSummaryResponse:
@@ -128,15 +148,38 @@ async def get_application(
     )
 
 
-@router.put(
-    "/{application_id}/advance", response_model=ApplicationAdvanceResponse
-)
-async def advance_application(
+async def _advance_core(
     application_id: str,
-    application_repo: ApplicationRepository = Depends(get_application_repo),
-    round_repo: RoundRepository = Depends(get_round_repo),
+    *,
+    auto_generate_tests: bool,
+    application_repo: ApplicationRepository,
+    round_repo: RoundRepository,
+    job_repo: JobRepository,
+    refined_jd_repo: RefinedJDRepository,
+    generated_test_repo: GeneratedTestRepository,
+    runners: Any,
 ) -> ApplicationAdvanceResponse:
-    """Advance an application to the next round."""
+    """Shared body for both the PUT and POST advance entry points.
+
+    Args:
+        application_id: Application to advance.
+        auto_generate_tests: If ``True`` (POST path), generate or
+            attach a test for the new round when applicable. The PUT
+            path keeps the original write-only behaviour.
+        application_repo: Application repo.
+        round_repo: Round repo.
+        job_repo: Job repo (only consulted when ``auto_generate_tests``).
+        refined_jd_repo: RefinedJD repo (only consulted when
+            ``auto_generate_tests``).
+        generated_test_repo: GeneratedTest repo (only consulted when
+            ``auto_generate_tests``).
+        runners: Agent-runner namespace (only consulted when
+            ``auto_generate_tests``).
+
+    Returns:
+        The advance response with previous_round + new_round +
+        optional test_id_if_generated.
+    """
 
     application = application_repo.get_by_id(application_id)
     if application is None:
@@ -145,8 +188,7 @@ async def advance_application(
         )
 
     rounds = round_repo.list_for_application(application_id)
-    if rounds and any(r.status not in {"completed", "cancelled"} for r in rounds[-1:]):
-        # Only the most recent round needs to be terminal before advancing.
+    if rounds:
         last = rounds[-1]
         if last.status not in {"completed", "cancelled"}:
             raise HTTPException(
@@ -156,18 +198,168 @@ async def advance_application(
                 ),
             )
 
+    previous_round = application.current_round
     # ``Round`` schema caps round_number at 5 so we mirror that here even
     # though the funnel has six terminal labels (5 rounds + offered).
-    next_round = min(application.current_round + 1, 5)
-    new_status = _ROUND_ORDER[min(application.current_round, len(_ROUND_ORDER) - 1)]
+    next_round = min(previous_round + 1, 5)
+    new_status = _ROUND_ORDER[min(previous_round, len(_ROUND_ORDER) - 1)]
     application_repo.update(
         application_id,
         {"current_round": next_round, "status": new_status},
     )
+
+    test_id_if_generated: str | None = None
+    if auto_generate_tests:
+        test_id_if_generated = await _attach_test_for_round(
+            application=application,
+            new_round_number=next_round,
+            round_repo=round_repo,
+            job_repo=job_repo,
+            refined_jd_repo=refined_jd_repo,
+            generated_test_repo=generated_test_repo,
+            runners=runners,
+        )
+
     return ApplicationAdvanceResponse(
         application_id=application_id,
         new_status=new_status,
         new_round=next_round,
+        previous_round=previous_round,
+        test_id_if_generated=test_id_if_generated,
+    )
+
+
+async def _attach_test_for_round(
+    *,
+    application: Application,
+    new_round_number: int,
+    round_repo: RoundRepository,
+    job_repo: JobRepository,
+    refined_jd_repo: RefinedJDRepository,
+    generated_test_repo: GeneratedTestRepository,
+    runners: Any,
+) -> str | None:
+    """Generate (or fetch cached) test + Round for the new stage.
+
+    Returns the underlying ``test_id`` when a test was attached, ``None``
+    for interview rounds (which use the scheduling endpoint instead) or
+    when the parent job / refined JD is missing.
+    """
+
+    round_type = _ROUND_TYPE_BY_NUMBER.get(new_round_number)
+    if round_type is None:
+        return None
+
+    job = job_repo.get_by_id(application.job_id)
+    if job is None:
+        return None
+    refined = refined_jd_repo.get_by_id(job.refined_jd_id)
+    if refined is None:
+        return None
+    refined_dict = refined.model_dump(mode="json")
+
+    cached = generated_test_repo.find_by_job_and_type(application.job_id, round_type)
+    if cached is None:
+        if round_type == "mcq":
+            payload = await runners.generate_mcq_test(
+                refined_dict, job_id=application.job_id
+            )
+        else:
+            payload = await runners.generate_coding_test(
+                refined_dict, job_id=application.job_id
+            )
+        seed = payload.get("generation_seed") or {}
+        used_stub = bool(seed.get("stub"))
+        generated_test_repo.create(
+            GeneratedTest(
+                job_id=application.job_id,
+                type=round_type,
+                test_id=payload["id"],
+                payload=payload,
+                used_stub=used_stub,
+            )
+        )
+        test_payload = payload
+    else:
+        test_payload = cached.payload
+
+    max_score = (
+        float(test_payload.get("total_marks", len(test_payload.get("questions", []))))
+        if round_type == "mcq"
+        else 100.0
+    )
+    round_repo.create(
+        Round(
+            application_id=application.id,
+            round_number=new_round_number,
+            type=round_type,
+            status="scheduled",
+            max_score=max_score,
+            raw_responses={"test": test_payload},
+        )
+    )
+    return str(test_payload.get("id"))
+
+
+@router.put(
+    "/{application_id}/advance", response_model=ApplicationAdvanceResponse
+)
+async def advance_application(
+    application_id: str,
+    application_repo: ApplicationRepository = Depends(get_application_repo),
+    round_repo: RoundRepository = Depends(get_round_repo),
+    job_repo: JobRepository = Depends(get_job_repo),
+    refined_jd_repo: RefinedJDRepository = Depends(get_refined_jd_repo),
+    generated_test_repo: GeneratedTestRepository = Depends(get_generated_test_repo),
+    runners: Any = Depends(get_agent_runners),
+) -> ApplicationAdvanceResponse:
+    """Advance an application to the next round (write-only, no test gen)."""
+
+    return await _advance_core(
+        application_id,
+        auto_generate_tests=False,
+        application_repo=application_repo,
+        round_repo=round_repo,
+        job_repo=job_repo,
+        refined_jd_repo=refined_jd_repo,
+        generated_test_repo=generated_test_repo,
+        runners=runners,
+    )
+
+
+@router.post(
+    "/{application_id}/advance",
+    response_model=ApplicationAdvanceResponse,
+    status_code=200,
+)
+async def advance_application_with_test(
+    application_id: str,
+    application_repo: ApplicationRepository = Depends(get_application_repo),
+    round_repo: RoundRepository = Depends(get_round_repo),
+    job_repo: JobRepository = Depends(get_job_repo),
+    refined_jd_repo: RefinedJDRepository = Depends(get_refined_jd_repo),
+    generated_test_repo: GeneratedTestRepository = Depends(get_generated_test_repo),
+    runners: Any = Depends(get_agent_runners),
+) -> ApplicationAdvanceResponse:
+    """Advance the application AND auto-generate the next round's test.
+
+    Mirrors the PUT endpoint but additionally:
+        * Creates a ``Round`` document for the new stage.
+        * Pulls the cached MCQ / coding test for the parent job (or
+          generates one on the fly if the cache is empty).
+        * Returns the underlying ``test_id`` so the frontend can deep-link
+          straight into the candidate's test page.
+    """
+
+    return await _advance_core(
+        application_id,
+        auto_generate_tests=True,
+        application_repo=application_repo,
+        round_repo=round_repo,
+        job_repo=job_repo,
+        refined_jd_repo=refined_jd_repo,
+        generated_test_repo=generated_test_repo,
+        runners=runners,
     )
 
 

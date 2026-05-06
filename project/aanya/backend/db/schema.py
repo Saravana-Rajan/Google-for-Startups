@@ -491,6 +491,39 @@ class Offer(FirestoreDocument):
 # ---------------------------------------------------------------------------
 
 
+GeneratedTestType = Literal["mcq", "coding"]
+"""Test categories cached in the per-job ``generated_tests`` collection."""
+
+
+class GeneratedTest(FirestoreDocument):
+    """A pre-generated MCQ or coding test cached at the Job level.
+
+    Recruiters trigger generation once (typically on "Source candidates")
+    and every candidate that subsequently applies for the role takes the
+    same paper. Documents are keyed by ``(job_id, type)`` at the repo
+    layer so a job has at most one MCQ and one coding test in this
+    collection.
+
+    Attributes:
+        job_id: FK to ``jobs/{id}``.
+        type: ``"mcq"`` or ``"coding"``.
+        test_id: Caller-assigned id of the underlying ``MCQTest`` /
+            ``CodingTest`` payload.
+        payload: Full ``MCQTest`` / ``CodingTest`` dict (validated by the
+            agent's own pydantic schema before persisting).
+        used_stub: True when the cached test came from the deterministic
+            stub fixtures (LLM unavailable).
+        generated_at: When the LLM (or stub) emitted this test.
+    """
+
+    job_id: str
+    type: GeneratedTestType
+    test_id: str
+    payload: dict[str, Any] = Field(default_factory=dict)
+    used_stub: bool = False
+    generated_at: UtcDatetime = Field(default_factory=_utc_now)
+
+
 class CheatFlag(FirestoreDocument):
     """A single suspicious-behaviour signal raised by the Cheat Detector."""
 
@@ -543,6 +576,8 @@ __all__: list[str] = [
     "Offer",
     "CheatFlag",
     "AuditEvent",
+    "GeneratedTest",
+    "GeneratedTestType",
     # Literals
     "JobStatus",
     "CandidateSource",

@@ -29,6 +29,7 @@ from backend.api.dependencies import (
     get_candidate_repo,
     get_cheat_flag_repo,
     get_firestore_client,
+    get_generated_test_repo,
     get_job_repo,
     get_refined_jd_repo,
     get_round_repo,
@@ -39,6 +40,7 @@ from backend.db.repositories import (
     AssetRepository,
     CandidateRepository,
     CheatFlagRepository,
+    GeneratedTestRepository,
     JobRepository,
     RefinedJDRepository,
     RoundRepository,
@@ -265,6 +267,9 @@ def client(fake_db: FakeFirestore, stub_runners: _StubRunners) -> TestClient:
     app.dependency_overrides[get_asset_repo] = lambda: AssetRepository(fake_db)
     app.dependency_overrides[get_cheat_flag_repo] = (
         lambda: CheatFlagRepository(fake_db)
+    )
+    app.dependency_overrides[get_generated_test_repo] = (
+        lambda: GeneratedTestRepository(fake_db)
     )
     return TestClient(app)
 
@@ -512,8 +517,20 @@ def test_mcq_generate_fetch_submit_round_trip(
     assert "score" in body["result"]
 
 
-def test_get_test_404(client: TestClient) -> None:
-    assert client.get("/api/rounds/missing/test").status_code == 404
+def test_get_test_for_unknown_round_falls_back_to_demo(client: TestClient) -> None:
+    """Unknown round ids degrade to demo content for the demo-mode UX.
+
+    The endpoint used to 404 here, but the frontend now renders a "demo
+    mode" test when it follows a stale link, so the contract is "always
+    return *some* test even if the round isn't in the DB".
+    """
+
+    response = client.get("/api/rounds/missing/test")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["round_id"] == "missing"
+    assert body["type"] == "mcq"
+    assert body["test"]["questions"]
 
 
 def test_coding_round_generate_and_submit(
